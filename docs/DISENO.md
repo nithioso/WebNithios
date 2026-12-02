@@ -131,7 +131,7 @@ Sin props. Solo si `site.gtmId`. Region no modal (`aria-label`), fija abajo (mó
 Cualquier `[data-consent-open]` lo reabre (enlace «Preferencias de cookies» del footer). Textos: `privacy.ts › cookieBanner`. Ver docs/ANALITICA.md.
 
 ### Header / Footer / WhatsAppFab / Seo
-Incluidos por BaseLayout. Header: `path`, `whatsappMessage?`. Footer: `whatsappMessage?`. WhatsAppFab: `message?`.
+Incluidos por BaseLayout. Header: `path`, `whatsappMessage?`. Footer: `whatsappMessage?`. WhatsAppFab: `message?` (en móvil se oculta mientras se ve el hero o el cotizador `[data-quote]`). ConsentBanner reserva su alto (`scroll-padding-bottom` + `padding-bottom` del body) mientras está abierto para que el foco no quede tapado. PageHero: `secondary.variant?: 'glass' | 'gold'` para cuando el enlace secundario es la acción principal.
 Seo: `title`, `description`, `path`, `ogImage?`, `ogImageAlt?`, `ogImageWidth?`/`ogImageHeight?` (por defecto 1200×630), `ogType?`, `noindex?`, `jsonLd?` (documento completo).
 
 ### Componentes de página (específicos)
@@ -139,6 +139,8 @@ Seo: `title`, `description`, `path`, `ogImage?`, `ogImageAlt?`, `ogImageWidth?`/
 - **ServiceDetailContent** — cuerpo de las páginas de detalle de servicio. Props: `service: Service`, `detail: ServiceDetail`, `breadcrumbs: Crumb[]`.
 - **CeoPortrait** — foto de `ceo.photo` con `<Image priority>` o monograma «JO» + isotipo NT en marco premium (respaldo si no hay foto). Props: `size?: 'sm'|'lg'`, `class?`.
 - **ContactForm** — arma el mensaje y abre wa.me (sin JS: GET a wa.me + enlace de respaldo; no guarda datos). Props: `class?`.
+- **QuoteWizard** — asistente del cotizador (`/cotizador-de-software/`): 6 pasos de preguntas + resumen editable, barra de progreso, «Enviar por WhatsApp» (`data-wa-location="cotizador"`) y «Copiar resumen»; tras «Editar» en el resumen aparece «Volver al resumen» (sin recorrer los pasos intermedios); errores con `aria-invalid` y aviso `aria-live` que se repite; emite `nithios:quote-step`/`nithios:quote-submit` (solo ids fijos). Sin JS: pasos apilados con los campos `disabled` (solo de referencia; init() los habilita) + enlace al formulario GET a wa.me con plantilla. En móvil el FAB se oculta mientras el asistente está en pantalla. Textos en `src/data/cotizador.ts`. Props: `class?`.
+- **QuoteOptionCard** — tarjeta de opción con `<input>` radio/checkbox real (foco y marcado con `has-[…]`). Props: `type`, `name`, `option`, `describedBy?`, `class?`.
 - **BrowserFrame** — marco de navegador para capturas (slot). Props: `label?`, `glow?`, `class?`.
 - **PhoneFrame** — marco de teléfono para capturas verticales de móvil (slot; barra de estado propia para que la isla no tape la captura). Props: `glow?`, `class?` (el ancho lo da el contenedor).
 - **ProjectArt** — ÚNICA selección de visual de un proyecto: `cover` → `illustration` (mapa `illustrations = { krystal: KrystalMockup, itsm: ItsmMockup }`) → monograma.
@@ -149,7 +151,7 @@ Seo: `title`, `description`, `path`, `ogImage?`, `ogImageAlt?`, `ogImageWidth?`/
   capturas verticales (`frame: 'phone'` o proporción vertical) en una fila centrada de PhoneFrame (2 / 3 / 5 por fila). Props: `images`, `label?`, `class?`.
 - **ProjectCard** — tarjeta de proyecto. Props: `project`, `size?`, `headingLevel?`, `revealDelay?`, `wide?` (horizontal en ≥lg; con `lg:col-span-2`: la home lo usa en el 1.er proyecto si el total es impar, sin huérfanos), `class?`.
   Chip de estado: «Prototipo» o `statusLabel` («En línea») si `status: 'en-produccion'`.
-- **ServiceHeroArt** — tile de vidrio con borde dorado (ícono + entregables reales) para el `aside` de PageHero. Props: `items: {icon, title, points}[]`, `pointsLabel?`.
+- **ServiceHeroArt** — tile de vidrio con borde dorado (ícono + entregables reales) para el `aside` de PageHero. Props: `items: {icon, title, points}[]`, `pointsLabel?`, `maxPoints?` (por defecto 5 con una tarjeta, 3 con varias).
 - **PortfolioShowcase** — fila de proyecto en /portafolio/ (alterna lado por `index`). Props: `project`, `index?`, `headingLevel?`, `class?`.
 - **ServicePageContent** — cuerpo completo de un servicio específico (hero → qué es → perfil opcional (`sections.profile`, p. ej. Jonathan para la junta) → modalidades opcionales (`sections.modalities`, tarjetas con «Cuándo conviene») → para quién → problemas → qué incluye (bento sin huecos 3–7)
   → señales → proceso → entregables (+ tecnologías) → cuándo NO conviene → casos → guías → FAQ → relacionados → CtaBand). Props: `page: ServicePage`, `breadcrumbs`.

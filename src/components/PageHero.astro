@@ -29,7 +29,8 @@ interface Props {
   /** Mensaje de WhatsApp del CTA principal. Pasa `false` para ocultar el CTA. */
   whatsappMessage?: string | false;
   ctaLabel?: string;
-  secondary?: { label: string; href: string };
+  /** `variant: 'gold'` cuando el enlace secundario es la acción principal (p. ej. sin CTA de WhatsApp). */
+  secondary?: { label: string; href: string; variant?: 'glass' | 'gold' };
   align?: 'left' | 'center';
   size?: 'md' | 'lg';
   class?: string;
@@ -93,7 +94,7 @@ const hasAside = Astro.slots.has('aside');
           >
             {whatsappMessage !== false && <WhatsAppButton message={whatsappMessage} label={ctaLabel} size="lg" location="hero" />}
             {secondary && (
-              <Button href={secondary.href} variant="glass" size="lg" iconRight="arrow-right">
+              <Button href={secondary.href} variant={secondary.variant ?? 'glass'} size="lg" iconRight="arrow-right">
                 {secondary.label}
               </Button>
             )}

@@ -352,7 +352,7 @@ const relatedCards = [...lines, ...relatedServices];
     'Cuéntanos tu situación por WhatsApp. Te respondemos con preguntas concretas y, si tiene sentido, con una propuesta ajustada a tu caso. Atendemos de forma remota a empresas de toda Colombia.'}
   message={p.whatsappMessage}
   ctaLabel={p.ctaLabel}
-  secondary={p.heroSecondary ?? { label: 'Ver todos los servicios', href: '/servicios/' }}
+  secondary={p.cta?.secondary ?? p.heroSecondary ?? { label: 'Ver todos los servicios', href: '/servicios/' }}
 />
 
 <ScrollerSync />

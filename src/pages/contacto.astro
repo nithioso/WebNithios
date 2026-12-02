@@ -12,7 +12,7 @@ import ContactForm from '@/components/ContactForm.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
 import Reveal from '@/components/Reveal.astro';
-import { site, cities, waLink } from '@/data/site';
+import { site, cities, waLink, quoteToolLink } from '@/data/site';
 import { services } from '@/data/services';
 import { contactPage as c } from '@/data/contact';
 import { ids, type Crumb } from '@/lib/schema';
@@ -147,6 +147,6 @@ const og = await pageOgImage('/contacto/');
     title={c.ctaTitle}
     text={c.ctaText}
     message={c.whatsappMessage}
-    secondary={{ label: 'Ver portafolio', href: '/portafolio/' }}
+    secondary={quoteToolLink}
   />
 </BaseLayout>

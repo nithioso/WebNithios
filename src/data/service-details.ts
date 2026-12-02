@@ -6,6 +6,7 @@
  */
 import type { IconName } from '@/lib/icons';
 import type { Faq } from '@/data/faqs';
+import { quoteToolLink } from '@/data/site';
 
 export interface ServiceProblem {
   title: string;
@@ -79,7 +80,8 @@ export interface ServiceDetail {
   faqs: Faq[];
   /** Puente hacia el otro servicio. */
   crossSell: { slug: string; title: string; text: string };
-  cta: { title: string; text: string };
+  /** secondary: botón secundario de la banda de cierre (por defecto «Ver portafolio»). */
+  cta: { title: string; text: string; secondary?: { label: string; href: string } };
 }
 
 export const serviceDetails: ServiceDetail[] = [
@@ -538,7 +540,7 @@ export const serviceDetails: ServiceDetail[] = [
         category: 'desarrollo',
         question: '¿Desarrollan aplicaciones nativas o híbridas?',
         answer:
-          'Elegimos según lo que la app necesite del teléfono: nativa, multiplataforma o una aplicación web preparada para Android e iOS, como Krystal con Capacitor. Ver [desarrollo de aplicaciones móviles](/servicios/desarrollo-de-aplicaciones-moviles/).',
+          'Elegimos según lo que la app necesite del teléfono: nativa, multiplataforma o una aplicación web preparada para Android e iOS, como Krystal con Capacitor. Ver [desarrollo de aplicaciones móviles](/servicios/desarrollo-de-aplicaciones-moviles/) y, para la publicación, [cómo publicar y distribuir una app móvil](/guias/como-publicar-y-distribuir-una-app-movil/).',
       },
       {
         category: 'desarrollo',
@@ -561,6 +563,7 @@ export const serviceDetails: ServiceDetail[] = [
     cta: {
       title: 'Tu software, construido alrededor de tu operación.',
       text: 'Cuéntanos qué quieres construir. Te respondemos por WhatsApp para entender tu idea y proponerte cómo llevarla a producción.',
+      secondary: quoteToolLink,
     },
   },
 ];

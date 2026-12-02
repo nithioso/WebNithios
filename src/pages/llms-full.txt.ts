@@ -10,6 +10,7 @@ import { serviceDetails } from '@/data/service-details';
 import { servicePages, servicePagePath } from '@/data/servicios';
 import { sortedProjects } from '@/data/projects';
 import { faqs, faqCategories, type FaqCategory } from '@/data/faqs';
+import { quotePage } from '@/data/cotizador';
 import { ceo } from '@/data/ceo';
 import { getGuides, guidePath, formatDate } from '@/lib/guias';
 import { lineLabels } from '@/data/mapa-contenido';
@@ -152,6 +153,17 @@ export const GET: APIRoute = async () => {
     ...(ceo.certifications.length ? ['### Certificaciones', list(ceo.certifications.map((c) => `${c.name} — ${c.issuer}`))] : []),
     '### Idiomas',
     list(ceo.languages.map((l) => l.name)),
+  );
+
+  /* ---------- Cotizador de software (herramienta) ---------- */
+  push(
+    `## ${quotePage.heroTitle}`,
+    `URL: ${absoluteUrl(quotePage.path)}`,
+    quotePage.intro,
+    `### ${quotePage.why.title}`,
+    [quotePage.why.answer, ...quotePage.why.paragraphs].join('\n\n'),
+    '#### Preguntas frecuentes',
+    qa(quotePage.faqs).replace(/^### /gm, '##### '),
   );
 
   /* ---------- Preguntas frecuentes generales ---------- */

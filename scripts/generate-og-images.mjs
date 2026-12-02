@@ -416,6 +416,17 @@ async function buildPages() {
       }),
     },
     {
+      out: 'nithios-cotizador-de-software-brief-por-whatsapp-og.png',
+      html: card({
+        eyebrow: 'Cotizador de software',
+        title: 'Arma el brief de <em>tu proyecto</em>',
+        sub: 'Siete pasos y lo envías por WhatsApp.',
+        cta: 'Arma tu brief',
+        wa: true,
+        visual: panel('TU BRIEF', ['Tipo de solución', 'Funciones clave', 'Integraciones', 'Plazo y presupuesto']),
+      }),
+    },
+    {
       // Chelato Toons: producto en línea y abierto. Sin personajes (propiedad de terceros): tabla de puntajes + fin de partida.
       out: 'chelato-toons-videojuego-activacion-de-marca-og.png',
       html: card({

@@ -17,9 +17,9 @@ relatedServices:
   - desarrollo-de-plataformas-web
   - cto-externo
 relatedGuides:
+  - cuanto-cuesta-desarrollar-una-app-en-colombia
   - como-elegir-una-empresa-de-desarrollo-de-software-en-colombia
   - software-a-medida-vs-software-empaquetado
-  - transformacion-digital-para-pymes-por-donde-empezar
 faqs:
   - question: '¿Por qué dos cotizaciones para el mismo software pueden ser tan diferentes?'
     answer: 'Casi siempre porque no cotizan lo mismo. Una puede incluir diseño, pruebas, despliegue y soporte, y la otra solo la programación. También influyen las suposiciones de cada proveedor sobre lo que no está escrito. Antes de comparar valores, pide el detalle de alcance, entregables y exclusiones de cada propuesta.'
@@ -89,7 +89,7 @@ Una cotización solo es comparable si todos los proveedores cotizan sobre la mis
 6. **Restricciones**: fechas límite reales, presupuesto de referencia si lo tienes, normas que debas cumplir.
 7. **Lo que esperas después de la entrega**: soporte, mantenimiento, capacitación.
 
-Pide además que cada propuesta detalle alcance, entregables, exclusiones, supuestos, cronograma por etapas, forma de pago y condiciones de garantía y soporte. Si no tienes a nadie que pueda preparar o revisar ese documento, un [CTO externo](/servicios/cto-externo/) puede hacerlo por ti sin estar del lado de ningún proveedor.
+Pide además que cada propuesta detalle alcance, entregables, exclusiones, supuestos, cronograma por etapas, forma de pago y condiciones de garantía y soporte. Si no tienes a nadie que pueda preparar o revisar ese documento, un [CTO externo](/servicios/cto-externo/) puede hacerlo por ti sin estar del lado de ningún proveedor. Si quieres un punto de partida, el [cotizador de software](/cotizador-de-software/) te hace estas preguntas paso a paso y arma un resumen del proyecto que puedes copiar o enviar por WhatsApp.
 
 ## Cómo comparar propuestas sin quedarte solo con la más barata
 

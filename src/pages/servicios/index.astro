@@ -16,7 +16,7 @@ import Icon from '@/components/Icon.astro';
 import Reveal from '@/components/Reveal.astro';
 import ServiceHeroArt from '@/components/ServiceHeroArt.astro';
 import GuidesBlock from '@/components/GuidesBlock.astro';
-import { cities, coverage } from '@/data/site';
+import { cities, coverage, quoteToolLink } from '@/data/site';
 import { services, getService } from '@/data/services';
 import { sortedProjects } from '@/data/projects';
 import { faqs } from '@/data/faqs';
@@ -289,6 +289,6 @@ const og = await pageOgImage('/servicios/');
     title={hub.cta.title}
     text={hub.cta.text}
     message={hub.whatsappMessage}
-    secondary={{ label: 'Ver portafolio', href: '/portafolio/' }}
+    secondary={quoteToolLink}
   />
 </BaseLayout>

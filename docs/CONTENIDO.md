@@ -27,6 +27,9 @@ Los slugs están registrados en `src/data/mapa-contenido.ts`. Solo se escriben a
 | Guía | `como-empezar-con-inteligencia-artificial-en-tu-empresa` | — |
 | Guía | `como-elegir-una-empresa-de-desarrollo-de-software-en-colombia` | — |
 | Guía | `transformacion-digital-para-pymes-por-donde-empezar` | — |
+| Guía | `que-es-un-cto` (dic 2026; definicional: «cto», «qué es un CTO», «cto significado») | — |
+| Guía | `cuanto-cuesta-desarrollar-una-app-en-colombia` (dic 2026; costo de APPS, sin cifras) | — |
+| Guía | `como-publicar-y-distribuir-una-app-movil` (dic 2026; datos de Apple/Google solo con enlace oficial) | — |
 
 Líneas existentes (también enlazables): `consultoria-tecnologica`, `desarrollo-de-software-a-medida`.
 Casos: `chelato-toons`, `software-itsm-mesa-de-servicio`, `plataforma-comercio-internacional`, `plataforma-logistica-acero`, `plataforma-transporte-audiovisual`, `krystal`.

@@ -400,7 +400,7 @@ const heroChips = [
   title={d.cta.title}
   text={d.cta.text}
   message={s.whatsappMessage}
-  secondary={{ label: 'Ver portafolio', href: '/portafolio/' }}
+  secondary={d.cta.secondary ?? { label: 'Ver portafolio', href: '/portafolio/' }}
 />
 
 <ScrollerSync />

@@ -120,6 +120,16 @@ La página `/jonathan-osorio/` oculta cada bloque mientras su campo esté vacío
 - [ ] **Perfiles de empresa para `sameAs`**: página de empresa en LinkedIn y Perfil de Negocio de Google (sin dirección). Cuando existan,
   añadirlos a `organization().sameAs` y a `public/llms.txt`. No inventar URL.
 - [ ] Confirmar como servicios propios los 5 nuevos (IA, automatización, apps móviles, plataformas web, modernización): la UI ya los publica.
+- [ ] **Contenido de Search Console (dic 2026):** revisión del CEO de las 3 guías nuevas (`que-es-un-cto`, `cuanto-cuesta-desarrollar-una-app-en-colombia`,
+  `como-publicar-y-distribuir-una-app-movil`), del cotizador (`src/data/cotizador.ts`) y de los cambios de title/h1/intro en `cto-externo` y
+  `desarrollo-de-aplicaciones-moviles`.
+- [ ] **Rangos de precios REALES** (dados por el usuario, con qué incluyen y su vigencia) para enriquecer las dos guías de costo y el cotizador.
+  Mientras no existan, ambos explican factores SIN cifras y el cotizador NO calcula precios (prohibido inventar tarifas).
+- [ ] Reglas de Apple/Google citadas en `como-publicar-y-distribuir-una-app-movil` (pruebas, privacidad, eliminación de cuentas, target API,
+  distribución privada): revisar sus enlaces oficiales cada 6 meses; cambian a menudo.
+- [ ] GTM: crear variables, activadores y etiquetas de `quote_step` y `quote_submit` (docs/ANALITICA.md › B) y, si se quiere, marcar `quote_submit` como evento clave.
+- [ ] Search Console: revisar a los 30–60 días las consultas de docs/SEO-GEO.md › «Consultas observadas en Search Console (dic 2026)»
+  y solicitar indexación de las 4 URL nuevas tras el despliegue.
 - [ ] IndexNow: crear la clave y el envío tras cada despliegue (docs/SEO-GEO.md › Checklist).
 
 ## Contacto, privacidad y técnico (`src/data/privacy.ts`, `public/.htaccess`)

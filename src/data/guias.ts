@@ -5,7 +5,7 @@ import type { GuideSlug } from './mapa-contenido';
 export const guidesHub = {
   seoTitle: 'Guías de tecnología para empresas en Colombia',
   seoDescription:
-    'Guías de Nithios para decidir mejor sobre tecnología: software a medida, CTO externo, inteligencia artificial y transformación digital en empresas de Colombia.',
+    'Guías de Nithios para decidir mejor sobre tecnología: software a medida, apps, qué es un CTO, inteligencia artificial y transformación digital en Colombia.',
   eyebrow: 'Guías',
   title: 'Guías para decidir mejor sobre tecnología',
   titleHighlight: 'decidir mejor',
@@ -40,7 +40,7 @@ export const featuredGuides = {
     slugs: [
       'como-elegir-una-empresa-de-desarrollo-de-software-en-colombia',
       'que-es-un-cto-externo',
-      'transformacion-digital-para-pymes-por-donde-empezar',
+      'cuanto-cuesta-desarrollar-una-app-en-colombia',
     ],
   },
   'consultoria-tecnologica': {
@@ -48,8 +48,8 @@ export const featuredGuides = {
     intro: 'Para ordenar decisiones antes de contratar: por dónde empezar y qué tipo de acompañamiento necesitas.',
     slugs: [
       'que-es-un-cto-externo',
+      'que-es-un-cto',
       'transformacion-digital-para-pymes-por-donde-empezar',
-      'como-empezar-con-inteligencia-artificial-en-tu-empresa',
     ],
   },
   'desarrollo-de-software-a-medida': {
@@ -57,10 +57,18 @@ export const featuredGuides = {
     intro: 'Qué mueve el costo, cuándo conviene construir a la medida y cómo elegir con quién hacerlo.',
     slugs: [
       'cuanto-cuesta-desarrollar-software-a-medida-en-colombia',
+      'cuanto-cuesta-desarrollar-una-app-en-colombia',
       'software-a-medida-vs-software-empaquetado',
-      'como-elegir-una-empresa-de-desarrollo-de-software-en-colombia',
     ],
   },
 } as const satisfies Record<string, { title: string; intro: string; slugs: readonly GuideSlug[] }>;
+
+/** Guías cuya banda de cierre ofrece el cotizador como botón secundario (en vez de «Ver todas las guías»). */
+export const quoteCtaGuides: readonly GuideSlug[] = [
+  'cuanto-cuesta-desarrollar-software-a-medida-en-colombia',
+  'cuanto-cuesta-desarrollar-una-app-en-colombia',
+  'como-elegir-una-empresa-de-desarrollo-de-software-en-colombia',
+  'software-a-medida-vs-software-empaquetado',
+];
 
 export type FeaturedGuidesKey = keyof typeof featuredGuides;

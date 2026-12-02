@@ -100,6 +100,18 @@ import { cookieBanner as cb } from '@/data/privacy';
   let returnFocus: HTMLElement | null = null;
   const get = () => document.getElementById('consent-banner');
 
+  function reserveSpace(banner: HTMLElement) {
+    const h = banner.offsetHeight;
+    if (!h) return;
+    document.documentElement.style.scrollPaddingBottom = `${h + 24}px`;
+    document.body.style.paddingBottom = `${h}px`;
+  }
+
+  function releaseSpace() {
+    document.documentElement.style.removeProperty('scroll-padding-bottom');
+    document.body.style.removeProperty('padding-bottom');
+  }
+
   function open(fromUser: boolean) {
     const banner = get();
     if (!banner) return;
@@ -110,6 +122,9 @@ import { cookieBanner as cb } from '@/data/privacy';
       status.classList.toggle('hidden', !current);
     }
     banner.hidden = false;
+    // El banner es fijo abajo: reserva su alto para que el foco por teclado no quede oculto (WCAG 2.4.11)
+    // y para poder desplazar el final de la página por encima de él.
+    reserveSpace(banner);
     // Abierto a petición (footer): el foco va al banner; en la primera visita NO se roba el foco.
     if (fromUser) banner.focus();
   }
@@ -119,6 +134,7 @@ import { cookieBanner as cb } from '@/data/privacy';
     if (!banner || banner.hidden) return;
     const hadFocus = banner.contains(document.activeElement);
     banner.hidden = true;
+    releaseSpace();
     if (hadFocus) (returnFocus?.isConnected ? returnFocus : document.getElementById('contenido'))?.focus();
     returnFocus = null;
   }
@@ -147,6 +163,8 @@ import { cookieBanner as cb } from '@/data/privacy';
     const banner = get();
     if (!banner) return;
     bind(banner);
+    // transition:persist: el banner sobrevive a la navegación, pero el <body> nuevo no trae el espacio reservado.
+    if (!banner.hidden) reserveSpace(banner);
     if (!readConsent() && (analyticsEnabled() || import.meta.env.DEV)) open(false);
   }
 

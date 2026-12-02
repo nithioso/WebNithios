@@ -58,6 +58,9 @@ export interface NavItem {
 }
 
 /** Navegación principal (Header y menú móvil). */
+/** Botón secundario hacia el cotizador (CtaBand de home, /servicios/, /contacto/, desarrollo y guías de costo). */
+export const quoteToolLink = { label: 'Usar el cotizador', href: '/cotizador-de-software/' } as const;
+
 export const nav: NavItem[] = [
   { label: 'Servicios', href: '/servicios/', description: 'Consultoría tecnológica y desarrollo a medida' },
   { label: 'Portafolio', href: '/portafolio/', description: 'Plataformas y aplicaciones desarrolladas' },

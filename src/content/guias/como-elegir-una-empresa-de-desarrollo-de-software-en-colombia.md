@@ -18,8 +18,8 @@ relatedServices:
   - consultoria-tecnologica
 relatedGuides:
   - cuanto-cuesta-desarrollar-software-a-medida-en-colombia
+  - cuanto-cuesta-desarrollar-una-app-en-colombia
   - que-es-un-cto-externo
-  - software-a-medida-vs-software-empaquetado
 relatedProjects:
   - plataforma-comercio-internacional
 faqs:
@@ -89,7 +89,7 @@ El contrato debe dejar claro que **el software es tuyo** y que puedes seguir ade
 | --- | --- |
 | Propiedad del código | Los derechos sobre lo desarrollado pasan a tu empresa al pagar |
 | Repositorio y accesos | El código vive en un repositorio a tu nombre, con acceso desde el inicio |
-| Cuentas y servicios | Nube, dominios y tiendas de apps registrados a nombre de tu empresa |
+| Cuentas y servicios | Nube, dominios y tiendas de apps registrados a nombre de tu empresa ([cómo se publica una app](/guias/como-publicar-y-distribuir-una-app-movil/)) |
 | Componentes de terceros | Qué librerías o módulos se usan bajo licencia y en qué condiciones |
 | Confidencialidad y datos | Uso de tu información solo para el proyecto y tratamiento de datos personales |
 | Entregables y aceptación | Qué se entrega en cada etapa y cómo se aprueba |

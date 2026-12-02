@@ -37,6 +37,9 @@ export const guideSlugs = [
   'como-empezar-con-inteligencia-artificial-en-tu-empresa',
   'como-elegir-una-empresa-de-desarrollo-de-software-en-colombia',
   'transformacion-digital-para-pymes-por-donde-empezar',
+  'que-es-un-cto',
+  'cuanto-cuesta-desarrollar-una-app-en-colombia',
+  'como-publicar-y-distribuir-una-app-movil',
 ] as const;
 export type GuideSlug = (typeof guideSlugs)[number];
 

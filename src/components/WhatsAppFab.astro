@@ -34,25 +34,35 @@ const { message } = Astro.props;
 </a>
 
 <script>
-  /** Móvil: oculta el FAB mientras el primer <section> de <main> (hero con CTA de WhatsApp) es visible. */
+  /**
+   * Móvil: oculta el FAB mientras es visible el primer <section> de <main> (hero con CTA de WhatsApp)
+   * o el cotizador ([data-quote]), que ya termina en su propio envío por WhatsApp y cuyas tarjetas taparía.
+   */
   let io: IntersectionObserver | undefined;
 
   function initFab() {
     io?.disconnect();
     const fab = document.querySelector<HTMLElement>('.wa-fab');
-    const hero = document.querySelector<HTMLElement>('main section');
-    if (!fab || !hero || !('IntersectionObserver' in window)) return;
+    const targets = [document.querySelector<HTMLElement>('main section'), document.querySelector<HTMLElement>('[data-quote]')].filter(
+      (el): el is HTMLElement => !!el,
+    );
+    if (!fab || !targets.length || !('IntersectionObserver' in window)) return;
     const mobile = window.matchMedia('(max-width: 47.99rem)');
+    const visible = new Set<Element>();
     io = new IntersectionObserver(
-      ([entry]) => {
-        const hide = mobile.matches && entry.isIntersecting;
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        const hide = mobile.matches && visible.size > 0;
         fab.classList.toggle('wa-fab--hidden', hide);
         if (hide) fab.setAttribute('tabindex', '-1');
         else fab.removeAttribute('tabindex');
       },
       { threshold: 0, rootMargin: '0px 0px -35% 0px' },
     );
-    io.observe(hero);
+    targets.forEach((t) => io?.observe(t));
   }
 
   document.addEventListener('astro:page-load', initFab);

@@ -12,9 +12,11 @@ interface Props {
   items: { icon: IconName; title: string; points: string[] }[];
   /** Encabezado pequeño sobre la lista de puntos. */
   pointsLabel?: string;
+  /** Máximo de puntos por tarjeta (por defecto 5 con una tarjeta y 3 con varias). */
+  maxPoints?: number;
 }
 
-const { items, pointsLabel = 'Lo que recibes' } = Astro.props;
+const { items, pointsLabel = 'Lo que recibes', maxPoints } = Astro.props;
 const single = items.length === 1;
 ---
 
@@ -41,7 +43,7 @@ const single = items.length === 1;
               <>
                 <p class="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-gold-300">{pointsLabel}</p>
                 <ul class="mt-4 space-y-3">
-                  {it.points.slice(0, single ? 5 : 3).map((pt) => (
+                  {it.points.slice(0, maxPoints ?? (single ? 5 : 3)).map((pt) => (
                     <li class="flex items-start gap-3 text-[0.9375rem] leading-snug text-mist">
                       <Icon name="check" size={16} class="mt-0.5 shrink-0 text-gold-400" />
                       {pt}

@@ -20,16 +20,20 @@ lo entienda en una frase y escriba por WhatsApp.
 | `/servicios/` | servicios de tecnología para empresas | consultoría + desarrollo, cuál necesito |
 | `/servicios/consultoria-tecnologica/` | consultoría tecnológica en Colombia | asesoría tecnológica para empresas, transformación digital, diagnóstico tecnológico, hoja de ruta tecnológica (la IA se enlaza a su servicio y a su guía; no se optimiza aquí) |
 | `/servicios/desarrollo-de-software-a-medida/` | desarrollo de software a medida en Colombia | empresa de desarrollo de software Bogotá/Medellín, aplicaciones web y móviles, apps a la medida |
-| `/servicios/cto-externo/` | CTO externo en Colombia | CTO por horas, CTO fraccional, director de tecnología por horas, CTO as a service |
+| `/servicios/cto-externo/` | CTO externo en Colombia | **cto externo** (Search Console), CTO por horas, CTO fraccional, director de tecnología por horas, CTO as a service |
 | `/servicios/miembro-de-junta-directiva-tecnologia/` | miembro de junta directiva experto en tecnología | asesor de junta directiva en tecnología, consejero independiente tecnología, Board Member tecnología, gobierno corporativo de TI, comité de tecnología junta directiva (Jonathan Osorio como candidato; GOBIERNA y aconseja; «dirigir la tecnología» es de `cto-externo`) |
 | `/servicios/inteligencia-artificial-para-empresas/` | inteligencia artificial para empresas en Colombia | implementar IA en la empresa, consultoría en IA, casos de uso de IA |
 | `/servicios/automatizacion-de-procesos/` | automatización de procesos empresariales | automatizar procesos, integración de sistemas, RPA/low-code (genérico) |
-| `/servicios/desarrollo-de-aplicaciones-moviles/` | desarrollo de aplicaciones móviles en Colombia | apps a medida iOS y Android, empresa de desarrollo de apps |
+| `/servicios/desarrollo-de-aplicaciones-moviles/` | empresa de desarrollo de aplicaciones móviles en Colombia | **empresa(s) de desarrollo de aplicaciones móviles (en Colombia)** (Search Console; h1 y title), desarrollo de apps a medida iOS y Android (la intención de COSTO es de la guía de costo de apps) |
 | `/servicios/desarrollo-de-plataformas-web/` | desarrollo de plataformas web a medida | sistemas de gestión web, software de gestión a la medida |
 | `/servicios/modernizacion-de-sistemas/` | modernización de sistemas legacy | migración de software heredado, migración de datos, renovar sistema |
 | `/guias/` | guías de tecnología para empresas | software a medida, CTO externo, IA, transformación digital |
-| `/guias/que-es-un-cto-externo/` | qué es un CTO externo | qué hace un CTO, cuándo contratar un CTO (intención informativa; «CTO por horas» y «CTO fraccional» son del servicio; la guía enlaza al servicio para el «cuándo no» y el proceso, sin repetirlos) |
+| `/guias/que-es-un-cto/` | qué es un CTO | **cto**, **que es un cto**, **cto significado** (Search Console), qué hace un CTO, diferencia entre CTO y CIO, funciones de un CTO (definicional; enlaza a la guía y al servicio de CTO externo para la intención comercial) |
+| `/guias/que-es-un-cto-externo/` | qué es un CTO externo | cuándo contratar un CTO externo (intención informativa; «qué es un CTO» y «qué hace un CTO» son de `/guias/que-es-un-cto/`; «CTO por horas» y «CTO fraccional» son del servicio; la guía enlaza al servicio para el «cuándo no» y el proceso, sin repetirlos) |
 | `/guias/cuanto-cuesta-desarrollar-software-a-medida-en-colombia/` | cuánto cuesta desarrollar software a medida en Colombia | precio de software a medida (se responde con factores, SIN cifras), cotización de software |
+| `/guias/cuanto-cuesta-desarrollar-una-app-en-colombia/` | cuánto cuesta desarrollar una app en Colombia | **cuanto vale desarrollar una app en colombia** (Search Console), costo de una aplicación móvil, cotización de app (factores, SIN cifras; el costo de software en general es de la guía de software a medida) |
+| `/guias/como-publicar-y-distribuir-una-app-movil/` | distribución de aplicaciones móviles | **distribucion de aplicaciones**, **gestion de aplicaciones moviles** (Search Console), cómo publicar una app en Google Play / App Store, distribución privada, pruebas beta (datos de Apple/Google solo con enlace oficial) |
+| `/cotizador-de-software/` | cotizador de desarrollo de software | **cotizador desarrollo de software** (Search Console), cotizar software, brief de proyecto (herramienta: NO calcula precios; arma el brief y lo envía por WhatsApp) |
 | `/guias/software-a-medida-vs-software-empaquetado/` | software a medida vs software empaquetado | comprar o desarrollar software, software enlatado |
 | `/guias/como-empezar-con-inteligencia-artificial-en-tu-empresa/` | cómo empezar con inteligencia artificial en tu empresa | primer caso de uso de IA, IA para pymes |
 | `/guias/como-elegir-una-empresa-de-desarrollo-de-software-en-colombia/` | cómo elegir una empresa de desarrollo de software | criterios para elegir proveedor de software, preguntas a un proveedor de software, propiedad del código (intención INFORMATIVA; la comercial «empresa de desarrollo de software en Colombia/Bogotá/Medellín» es de `/servicios/desarrollo-de-software-a-medida/`) |
@@ -52,9 +56,13 @@ Las `keywords` de cada servicio en `services.ts` guían el copy (no se imprimen 
 | contratar dirección de tecnología por horas | `/servicios/cto-externo/` | junta y consultoría la mencionan y enlazan |
 | criterio tecnológico en la junta / consejero / Board Member | `/servicios/miembro-de-junta-directiva-tecnologia/` | CTO externo (párrafo + relacionado), guía CTO (tabla) y CEO (bloque + FAQ) enlazan |
 | diagnóstico y hoja de ruta tecnológica | `/servicios/consultoria-tecnologica/` | servicios específicos la enlazan como línea madre |
-| qué es / cuándo contratar un CTO (informativa) | `/guias/que-es-un-cto-externo/` | el servicio enlaza a la guía («Leer la guía») |
+| qué es un CTO / CTO significado / qué hace un CTO (definicional) | `/guias/que-es-un-cto/` | guía y servicio de CTO externo enlazan en el texto; no repiten la definición |
+| qué es / cuándo contratar un CTO externo (informativa) | `/guias/que-es-un-cto-externo/` | el servicio enlaza a la guía («Leer la guía») |
 | empresa de desarrollo de software en Colombia (comercial) | `/servicios/desarrollo-de-software-a-medida/` | la guía «cómo elegir» es informativa y enlaza |
 | precio de software a medida | `/guias/cuanto-cuesta-desarrollar-software-a-medida-en-colombia/` | FAQs responden en 1–2 frases y enlazan |
+| cuánto cuesta / vale una app | `/guias/cuanto-cuesta-desarrollar-una-app-en-colombia/` | el servicio de apps NO tiene FAQ de costo: enlaza a la guía; la guía general de costo la enlaza como relacionada |
+| publicar, distribuir y gestionar una app | `/guias/como-publicar-y-distribuir-una-app-movil/` | servicio de apps (FAQ de cuentas en tiendas), plataformas web (PWA) y la línea de desarrollo enlazan |
+| cotizador / cotizar desarrollo de software | `/cotizador-de-software/` | guías de costo, FAQ de costo, `/contacto/`, home, `/servicios/`, línea de desarrollo y servicios web/apps enlazan (CtaBand secundario «Usar el cotizador», `site.ts › quoteToolLink`); footer |
 | quién es Jonathan Osorio | `/jonathan-osorio/` | Person completo solo allí; el resto, `personRef()` |
 
 **Anti-canibalización.** Cada intención tiene UNA URL dueña (tabla de arriba). Las demás páginas que tocan el tema responden en 1–2 frases
@@ -204,6 +212,25 @@ prometer un puesto ni una cita.
   serios del sector (cámaras de comercio, gremios TI) con NAP idéntico: «Nithios · WhatsApp +57 305 302 7559 · Colombia (dirigida desde Medellín)».
 - [ ] Publicar contenido propio de forma regular (guías nuevas) y compartirlo; pedir menciones a aliados reales.
 - [ ] Revisar cada mes en GSC: páginas indexadas, consultas, Core Web Vitals reales (CrUX) y mejoras (breadcrumbs, FAQ).
+
+## Consultas observadas en Search Console (dic 2026)
+
+Dominio nithios.com, últimos 3 meses (sitio nuevo, 0 clics). Impresiones y acción tomada (una intención = una URL):
+
+| Consulta | Impr. | URL dueña | Acción |
+|---|---|---|---|
+| cto externo | 10 | `/servicios/cto-externo/` (+ guía `/guias/que-es-un-cto-externo/`) | title/description más clicables, respuesta directa arriba, enlaces a la guía nueva «qué es un CTO» |
+| empresa de desarrollo de aplicaciones moviles | 3 | `/servicios/desarrollo-de-aplicaciones-moviles/` | h1 y title «Empresa de desarrollo de aplicaciones móviles en Colombia», intro con la frase |
+| cto | 2 | `/guias/que-es-un-cto/` | guía nueva (definición, funciones, tabla CTO/CIO/CEO/gerente de TI) |
+| que es un cto | 2 | `/guias/que-es-un-cto/` | ídem |
+| cto significado | 2 | `/guias/que-es-un-cto/` | ídem (la sigla se responde en la primera frase) |
+| empresas de desarrollo de aplicaciones moviles en colombia | 2 | `/servicios/desarrollo-de-aplicaciones-moviles/` | ídem + FAQ «qué revisar al elegir una empresa de desarrollo de apps» |
+| gestion de aplicaciones moviles | 1 | `/guias/como-publicar-y-distribuir-una-app-movil/` | guía nueva (sección de gestión después de publicar) |
+| distribucion de aplicaciones | 1 | `/guias/como-publicar-y-distribuir-una-app-movil/` | guía nueva (tiendas, pruebas, distribución privada, PWA; fuentes oficiales de Apple y Google) |
+| cotizador desarrollo de software | 1 | `/cotizador-de-software/` | herramienta nueva: arma el brief y lo envía por WhatsApp; explica por qué no da un precio automático |
+| cuanto vale desarrollar una app en colombia | 1 | `/guias/cuanto-cuesta-desarrollar-una-app-en-colombia/` | guía nueva (factores, sin cifras; enlaza al cotizador) |
+
+Revisar de nuevo en Search Console a los 30–60 días: impresiones, posición media y CTR de estas URL.
 
 ## Auditoría nov 2026 (dist/ + producción)
 - Producción (build anterior): 200/301/404 correctos; HTTPS, HSTS, CSP, COOP, nosniff; brotli en HTML/CSS/JS/TXT/XML; `/_astro/*` 1 año

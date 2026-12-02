@@ -5,6 +5,7 @@
  * Logística y transporte audiovisual: prototipos navegables con datos ficticios.
  */
 import type { ServicePage } from './types';
+import { quoteToolLink } from '../site';
 
 export default {
   slug: 'desarrollo-de-aplicaciones-moviles',
@@ -13,17 +14,17 @@ export default {
   name: 'Aplicaciones móviles',
   icon: 'phone',
   eyebrow: 'Aplicaciones móviles · Desarrollo',
-  h1: 'Desarrollo de aplicaciones móviles a medida para iOS y Android',
-  h1Highlight: 'para iOS y Android',
+  h1: 'Empresa de desarrollo de aplicaciones móviles en Colombia',
+  h1Highlight: 'aplicaciones móviles en Colombia',
   summary:
     'Diseñamos y desarrollamos apps móviles a medida para Android e iOS, conectadas con tus sistemas, desde la definición del alcance hasta la publicación en las tiendas y su evolución.',
-  seoTitle: 'Desarrollo de apps móviles en Colombia',
+  seoTitle: 'Empresa de desarrollo de apps móviles en Colombia',
   seoDescription:
-    'Desarrollo de aplicaciones móviles a medida en Colombia para iOS y Android: alcance claro, prototipo, integración con tus sistemas y publicación. Hablemos.',
+    'Empresa de desarrollo de aplicaciones móviles en Colombia: apps a medida para iOS y Android con backend, integraciones y publicación en tiendas. Hablemos.',
   ogDescription: 'Apps a medida para Android e iOS con su backend y panel de administración, pensadas para tu operación.',
   ogTagline: 'Apps Android e iOS hechas para tu operación',
   intro:
-    'El desarrollo de aplicaciones móviles a medida es crear una app para Android e iOS alrededor de los procesos, los usuarios y los sistemas de tu empresa. En Nithios lo hacemos de forma remota para empresas de toda Colombia.',
+    'El desarrollo de aplicaciones móviles a medida es crear una app para Android e iOS alrededor de los procesos, los usuarios y los sistemas de tu empresa. Nithios es una empresa de desarrollo de aplicaciones móviles que trabaja de forma remota con empresas de toda Colombia, desde la definición del alcance hasta la publicación en las tiendas y el mantenimiento.',
 
   sections: {
     whatIs: {
@@ -210,14 +211,14 @@ export default {
         'Necesitas una app instalable cuando tus usuarios la abren con frecuencia, cuando debe funcionar sin conexión o cuando usa a fondo funciones del teléfono como cámara, ubicación o notificaciones. Si el uso es ocasional, una aplicación web responsive suele bastar y es más fácil de mantener. Lo revisamos contigo antes de proponer cualquier desarrollo.',
     },
     {
-      question: '¿De qué depende el costo de desarrollar una app móvil en Colombia?',
+      question: '¿Qué debo revisar al elegir una empresa de desarrollo de aplicaciones móviles en Colombia?',
       answer:
-        'Depende sobre todo del número de funciones y de perfiles de usuario, de las integraciones con otros sistemas, de si se necesita backend y panel de administración, del trabajo sin conexión y de las exigencias de seguridad. Por eso no hay un precio de lista: definimos primero el alcance y con eso preparamos una propuesta que puedas comparar con otras.',
+        'Que entienda tu operación antes de hablar de tecnología, que cotice app, backend, panel e integraciones por separado y que publique la app en cuentas a nombre de tu empresa, con el código entregado. Pide también su plan de mantenimiento. En la guía sobre [cuánto cuesta desarrollar una app en Colombia](/guias/cuanto-cuesta-desarrollar-una-app-en-colombia/) verás qué debe incluir una cotización comparable.',
     },
     {
       question: '¿A nombre de quién quedan publicadas la app y sus cuentas en las tiendas?',
       answer:
-        'Lo recomendable es que la app se publique en cuentas de desarrollador de Google Play y de la App Store a nombre de tu empresa, y que tu empresa conserve el control de esas cuentas. Así la app sigue siendo tuya aunque cambies de proveedor. Lo dejamos acordado por escrito al inicio del proyecto.',
+        'Lo recomendable es que la app se publique en cuentas de desarrollador de Google Play y de la App Store a nombre de tu empresa, y que tu empresa conserve el control de esas cuentas. Así la app sigue siendo tuya aunque cambies de proveedor. Lo dejamos acordado por escrito al inicio; la guía sobre [cómo publicar y distribuir una app móvil](/guias/como-publicar-y-distribuir-una-app-movil/) explica el resto del proceso.',
     },
     {
       question: '¿Una app puede funcionar sin conexión a internet?',
@@ -239,9 +240,9 @@ export default {
   related: {
     services: ['desarrollo-de-plataformas-web', 'automatizacion-de-procesos', 'inteligencia-artificial-para-empresas'],
     guides: [
-      'cuanto-cuesta-desarrollar-software-a-medida-en-colombia',
+      'cuanto-cuesta-desarrollar-una-app-en-colombia',
+      'como-publicar-y-distribuir-una-app-movil',
       'como-elegir-una-empresa-de-desarrollo-de-software-en-colombia',
-      'software-a-medida-vs-software-empaquetado',
     ],
     projects: ['krystal', 'plataforma-logistica-acero'],
   },
@@ -249,12 +250,13 @@ export default {
   cta: {
     title: '¿Tienes en mente una app para tu empresa?',
     text: 'Cuéntanos por WhatsApp quién la usaría y qué debe resolver. Te decimos con honestidad si una app es el mejor camino o si otra opción te sirve mejor.',
+    secondary: quoteToolLink,
   },
   whatsappMessage: 'Hola Nithios, quiero desarrollar una aplicación móvil para mi empresa.',
   keywords: [
     'desarrollo de aplicaciones móviles Colombia',
     'desarrollo de apps a medida',
-    'empresa de desarrollo de apps',
+    'empresa de desarrollo de aplicaciones móviles en Colombia',
     'desarrollo de apps iOS y Android',
     'crear una app para mi empresa',
     'desarrollo de aplicaciones móviles Medellín',

@@ -328,8 +328,8 @@ export default {
     services: ['cto-externo', 'inteligencia-artificial-para-empresas', 'modernizacion-de-sistemas'],
     guides: [
       'que-es-un-cto-externo',
+      'que-es-un-cto',
       'como-empezar-con-inteligencia-artificial-en-tu-empresa',
-      'transformacion-digital-para-pymes-por-donde-empezar',
     ],
     projects: [],
   },

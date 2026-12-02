@@ -113,7 +113,7 @@ export interface ServicePage {
   /** Keywords objetivo (no se imprimen; guían el copy y docs/SEO-GEO.md). 4–8. */
   keywords: string[];
   /** Banda de cierre (opcional; hay un texto genérico por defecto). title ≤ 60 car., text 1–2 frases. */
-  cta?: { title: string; text: string };
+  cta?: { title: string; text: string; secondary?: { label: string; href: string } };
   /** Texto del botón de WhatsApp (hero y banda de cierre). Por defecto «Hablemos por WhatsApp». */
   ctaLabel?: string;
   /** Botón secundario del hero. Por defecto «Leer la guía» (primera guía relacionada). */

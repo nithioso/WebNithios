@@ -4,6 +4,7 @@
  * Comercio internacional, logística y transporte audiovisual: prototipos navegables con datos ficticios (nunca productos en producción).
  */
 import type { ServicePage } from './types';
+import { quoteToolLink } from '../site';
 
 export default {
   slug: 'desarrollo-de-plataformas-web',
@@ -32,7 +33,7 @@ export default {
       paragraphs: [
         'No es lo mismo que una página web. Una página web informa y atrae visitantes; una plataforma web hace trabajo: registra pedidos, asigna tareas, controla inventarios, aprueba solicitudes o calcula liquidaciones. Por eso tiene usuarios con contraseña, permisos según el rol de cada persona, una base de datos propia y reglas de negocio que reflejan cómo opera tu empresa.',
         'Los sistemas de gestión a medida son el caso más común: un CRM para la relación con clientes, un sistema de pedidos y despachos, un portal para proveedores o una herramienta para coordinar personal en campo. A menudo conviven con un ERP o un software contable que ya existe, y la plataforma se conecta con ellos en lugar de reemplazarlos.',
-        'Que sea web tiene ventajas prácticas: no hay que instalar nada, se actualiza para todos al mismo tiempo y funciona en cualquier equipo con navegador. Si una parte de la operación necesita una app instalable, por ejemplo para trabajar sin señal, puede complementarse con una aplicación móvil que comparte el mismo backend.',
+        'Que sea web tiene ventajas prácticas: no hay que instalar nada, se actualiza para todos al mismo tiempo y funciona en cualquier equipo con navegador. Si una parte de la operación necesita una app instalable, por ejemplo para trabajar sin señal, puede complementarse con una aplicación móvil que comparte el mismo backend; en la guía sobre [cómo publicar y distribuir una app móvil](/guias/como-publicar-y-distribuir-una-app-movil/) comparamos las tiendas, la distribución privada y las aplicaciones web progresivas.',
       ],
     },
 
@@ -246,7 +247,7 @@ export default {
     guides: [
       'software-a-medida-vs-software-empaquetado',
       'cuanto-cuesta-desarrollar-software-a-medida-en-colombia',
-      'como-elegir-una-empresa-de-desarrollo-de-software-en-colombia',
+      'como-publicar-y-distribuir-una-app-movil',
     ],
     projects: ['plataforma-comercio-internacional', 'software-itsm-mesa-de-servicio'],
   },
@@ -254,6 +255,7 @@ export default {
   cta: {
     title: '¿Tu operación ya necesita su propio sistema?',
     text: 'Cuéntanos por WhatsApp cómo trabaja tu empresa hoy y qué te gustaría ordenar. Te ayudamos a definir si conviene una plataforma a medida y por dónde empezar.',
+    secondary: quoteToolLink,
   },
   whatsappMessage: 'Hola Nithios, quiero desarrollar una plataforma web a medida para mi empresa.',
   keywords: [

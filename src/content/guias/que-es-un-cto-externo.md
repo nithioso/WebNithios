@@ -1,22 +1,22 @@
 ---
 title: '¿Qué es un CTO externo y cuándo lo necesita tu empresa?'
-seoTitle: 'Qué es un CTO externo y cuándo lo necesitas'
-description: 'Qué es un CTO externo, qué hace, en qué se diferencia de un CTO de planta o de un consultor, cuándo conviene a una empresa en Colombia y cómo elegir uno.'
+seoTitle: 'CTO externo: qué es, qué hace y cuándo conviene'
+description: 'Qué es un CTO externo, qué hace, en qué se diferencia de un CTO de planta o de un consultor y cuándo le conviene a tu empresa en Colombia. Guía sin jerga.'
 ogDescription: 'Qué hace un CTO externo, en qué se diferencia de un CTO de planta y cuándo le conviene a tu empresa.'
-summary: 'Un CTO externo es un director de tecnología que trabaja para tu empresa con dedicación parcial: define prioridades, toma decisiones técnicas, supervisa proveedores y responde ante la gerencia. Conviene cuando la tecnología ya pesa en el negocio, pero nadie la dirige y aún no se justifica un CTO de tiempo completo.'
+summary: 'Un CTO externo es un director de tecnología que trabaja para tu empresa con dedicación parcial, sin ser empleado de planta: define prioridades, toma decisiones técnicas, supervisa proveedores y responde ante la gerencia. Conviene cuando la tecnología ya pesa en el negocio, pero nadie la dirige y aún no se justifica un CTO de tiempo completo.'
 publishedAt: 2026-11-17
+updatedAt: 2026-12-02
 keywords:
   - qué es un CTO externo
-  - qué hace un CTO
-  - cuándo contratar un CTO
+  - cuándo contratar un CTO externo
   - director de tecnología externo
 relatedServices:
   - cto-externo
   - consultoria-tecnologica
 relatedGuides:
+  - que-es-un-cto
   - como-elegir-una-empresa-de-desarrollo-de-software-en-colombia
   - transformacion-digital-para-pymes-por-donde-empezar
-  - software-a-medida-vs-software-empaquetado
 faqs:
   - question: '¿Un CTO externo es lo mismo que un CTO fraccional?'
     answer: 'En la práctica, sí. «CTO externo», «CTO fraccional», «CTO por horas» y «CTO as a service» describen la misma idea: una persona o firma que ejerce la dirección de tecnología de una empresa con dedicación parcial. Lo importante no es el nombre, sino que el acuerdo deje claro qué decisiones asume y cómo rinde cuentas.'
@@ -34,7 +34,7 @@ Cada vez más empresas en Colombia dependen del software para vender, operar y a
 
 ## Qué es un CTO externo, en palabras simples
 
-Un CTO externo es un **director de tecnología con dedicación parcial**. Asume las responsabilidades de un CTO (chief technology officer) —estrategia, arquitectura, proveedores, seguridad, equipo—, pero en lugar de ser un empleado de tiempo completo trabaja para tu empresa con una dedicación acordada.
+Un CTO externo es un **director de tecnología con dedicación parcial**. Asume las responsabilidades de un [CTO (chief technology officer)](/guias/que-es-un-cto/) —estrategia, arquitectura, proveedores, seguridad, equipo—, pero en lugar de ser un empleado de tiempo completo trabaja para tu empresa con una dedicación acordada.
 
 También lo vas a encontrar como *CTO fraccional*, *CTO por horas* o *CTO as a service*. El nombre cambia; la idea es la misma: tener criterio técnico de nivel directivo sin crear todavía un cargo de planta.
 

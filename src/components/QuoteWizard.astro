@@ -1,0 +1,635 @@
+---
+/**
+ * Cotizador de software (/cotizador-de-software/): asistente de varios pasos que arma el BRIEF de un proyecto.
+ * NO calcula precios. No envía nada a ningún servidor: compone el resumen en el navegador y el visitante lo envía por WhatsApp.
+ * - Con JS: un paso a la vez, barra de progreso, validación amable (solo el tipo de solución es obligatorio), resumen editable,
+ *   «Enviar mi brief por WhatsApp» (wa.me con el texto codificado, data-wa-location="cotizador" → whatsapp_click) y «Copiar resumen».
+ * - Sin JS: todas las preguntas visibles como formulario largo de referencia + mensaje plantilla que se envía por GET a wa.me
+ *   (solo el campo `text`) + enlace directo de respaldo.
+ * Analítica (src/scripts/analytics.ts, docs/ANALITICA.md): eventos DOM `nithios:quote-step` {step, step_name} y
+ * `nithios:quote-submit` {solution, platforms}. Solo ids fijos de src/data/cotizador.ts; NUNCA texto libre.
+ * <QuoteWizard />
+ * Contenido: src/data/cotizador.ts.
+ */
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+import QuoteOptionCard from './QuoteOptionCard.astro';
+import { site, waLink } from '@/data/site';
+import { quotePage, quoteTotalSteps, quoteNoJsTemplate, type QuoteQuestion, type QuoteField } from '@/data/cotizador';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const t = quotePage.tool;
+const steps = quotePage.steps;
+const total = quoteTotalSteps;
+
+const cols: Record<NonNullable<QuoteQuestion['columns']>, string> = {
+  2: 'sm:grid-cols-2',
+  3: 'sm:grid-cols-2 lg:grid-cols-3',
+  4: 'sm:grid-cols-2 lg:grid-cols-4',
+};
+
+const field =
+  'block w-full min-h-12 rounded-2xl border border-white/35 bg-ink-800/80 px-4 py-3 text-base text-pearl placeholder:text-smoke transition-[border-color,box-shadow] duration-300 ease-(--ease-apple) hover:border-white/50 focus:border-gold-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/50';
+const label = 'mb-2 block text-sm font-medium text-pearl';
+const hint = 'font-normal text-smoke';
+const legend = 'mb-1 block text-base font-semibold tracking-[-0.01em] text-pearl md:text-lg';
+// Sin JS los pasos se apilan separados por un filete; con JS (data-ready) se muestra uno a la vez (ver <style>).
+const stepClass = 'quote-step scroll-mt-[calc(var(--header-h)+1.5rem)]';
+
+const fieldsOf = (f: QuoteField[] | undefined) => f ?? [];
+---
+
+<section id="cotizador" class:list={['relative scroll-mt-[calc(var(--header-h)+1rem)] pb-20 md:pb-28', className]} aria-labelledby="cotizador-titulo">
+  <div class="container-x">
+    <div
+      class="group/quote gold-ring relative scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-(--radius-card) bg-ink-850 p-5 sm:p-8 md:p-12"
+      data-quote
+      data-reveal="fade"
+      data-msg-greeting={t.message.greeting}
+      data-msg-intro={t.message.intro}
+      data-msg-outro={t.message.outro}
+      data-empty={t.empty}
+      data-edit-label={t.summary.editLabel}
+      data-total={total}
+      data-step-event={t.stepEvent}
+      data-submit-event={t.submitEvent}
+      data-copied={t.summary.copied}
+      data-copy-error={t.summary.copyError}
+      data-sent={t.summary.sent}
+    >
+      <header class="max-w-3xl">
+        <p class="eyebrow mb-4">{t.eyebrow}</p>
+        <h2 id="cotizador-titulo" class="text-display-md font-semibold">{t.title}</h2>
+        <p class="mt-4 text-mist">{t.intro}</p>
+        <noscript>
+          <p class="mt-6 rounded-2xl border border-line-gold bg-gold-500/5 p-4 text-sm text-mist">
+            {t.noJsNote} <a href="#q-nojs-text" class="link-inline">{t.noJsJump}</a>
+          </p>
+        </noscript>
+      </header>
+
+      <!-- Progreso (solo con JS) -->
+      <div data-quote-progress hidden class="mt-10">
+        <p class="text-sm font-medium text-pearl">
+          <span data-quote-count>Paso 1 de {total}</span><span class="text-smoke" aria-hidden="true"> · </span><span data-quote-name class="text-gold-200">{steps[0].short}</span>
+        </p>
+        <div
+          class="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"
+          role="progressbar"
+          aria-label={t.progressLabel}
+          aria-valuemin="1"
+          aria-valuemax={total}
+          aria-valuenow="1"
+          aria-valuetext={`Paso 1 de ${total}: ${steps[0].short}`}
+          data-quote-progressbar
+        >
+          <div
+            data-quote-bar
+            class="h-full w-full origin-left rounded-full bg-gold motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-(--ease-apple)"
+            style={`transform:scaleX(${(1 / total).toFixed(4)})`}
+          >
+          </div>
+        </div>
+        <ol class="mt-4 hidden gap-2 lg:grid lg:grid-cols-7" aria-hidden="true">
+          {/* 7 = quoteTotalSteps (6 preguntas + resumen); Tailwind necesita la clase literal. */}
+          {
+            [...steps.map((s) => s.short), t.summary.short].map((name, i) => (
+              <li
+                data-quote-dot={i + 1}
+                class="border-t-2 border-white/10 pt-2 text-xs leading-snug text-smoke transition-colors data-[state=done]:border-gold-500/60 data-[state=done]:text-mist data-[state=current]:border-gold-400 data-[state=current]:text-gold-200"
+              >
+                {name}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <p class="sr-only" role="status" aria-live="polite" data-quote-status></p>
+
+      <div class="mt-10 md:mt-12">
+        {
+          steps.map((step, i) => (
+            <div id={`paso-${step.id}`} class={stepClass} data-quote-step={i + 1} data-step-id={step.id} data-step-short={step.short}>
+              <p class="eyebrow quote-step-eyebrow mb-3">
+                Paso {i + 1} de {total}
+              </p>
+              <h3 tabindex="-1" data-quote-heading class="text-display-sm font-semibold outline-none">
+                {step.title}
+              </h3>
+              <p class="mt-3 max-w-2xl text-mist">{step.intro}</p>
+
+              <div class="mt-8 grid gap-10">
+                {step.questions.map((q: QuoteQuestion) => {
+                  const errId = `q-${q.id}-error`;
+                  return (
+                    <fieldset
+                      data-quote-item="question"
+                      data-name={q.id}
+                      data-summary-label={q.summaryLabel}
+                      data-required={q.required}
+                      data-analytics={q.analytics}
+                      class="min-w-0"
+                    >
+                      <legend class={legend}>
+                        {q.legend} {q.required && <span class={hint}>(obligatorio)</span>}
+                      </legend>
+                      {q.help && <p class="text-sm text-smoke">{q.help}</p>}
+                      <div class:list={['mt-4 grid gap-3', cols[q.columns ?? 2]]}>
+                        {q.options.map((o) => (
+                          <QuoteOptionCard type={q.type} name={q.id} option={o} describedBy={q.required ? errId : undefined} />
+                        ))}
+                      </div>
+                      {q.required && <p id={errId} class="mt-3 hidden text-sm text-red-300" data-quote-error />}
+                    </fieldset>
+                  );
+                })}
+
+                {fieldsOf(step.fields).length > 0 && (
+                  <div class:list={['grid gap-6', fieldsOf(step.fields).length > 1 && 'sm:grid-cols-2']}>
+                    {fieldsOf(step.fields).map((f) => (
+                      <div data-quote-item="field" data-summary-label={f.summaryLabel} class:list={[f.multiline && 'sm:col-span-2']}>
+                        <label for={`q-${f.id}`} class={label}>
+                          {f.label} <span class={hint}>{t.optional}</span>
+                        </label>
+                        {f.multiline ? (
+                          <textarea
+                            id={`q-${f.id}`}
+                            rows="3"
+                            maxlength={f.maxlength}
+                            placeholder={f.placeholder}
+                            disabled
+                            class:list={[field, 'min-h-28 resize-y leading-relaxed']}
+                          />
+                        ) : (
+                          <input
+                            id={`q-${f.id}`}
+                            type="text"
+                            maxlength={f.maxlength}
+                            placeholder={f.placeholder}
+                            autocomplete={f.autocomplete ?? 'off'}
+                            disabled
+                            class={field}
+                          />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          ))
+        }
+
+        <!-- Último paso: resumen del brief (solo con JS) -->
+        <div id="paso-brief" class={stepClass} data-quote-step={total} data-step-id="brief" data-step-short={t.summary.short} hidden>
+          <p class="eyebrow quote-step-eyebrow mb-3">Paso {total} de {total}</p>
+          <h3 tabindex="-1" data-quote-heading class="text-display-sm font-semibold outline-none">{t.summary.title}</h3>
+          <p class="mt-3 max-w-2xl text-mist">{t.summary.intro}</p>
+
+          <fieldset class="mt-8 min-w-0">
+            <legend class={legend}>{t.summary.contactLegend} <span class={hint}>{t.optional}</span></legend>
+            <div class="mt-4 grid gap-5 sm:grid-cols-3">
+              {
+                quotePage.contactFields.map((f) => (
+                  <div>
+                    <label for={`q-${f.id}`} class={label}>
+                      {f.label}
+                    </label>
+                    <input
+                      id={`q-${f.id}`}
+                      type="text"
+                      maxlength={f.maxlength}
+                      placeholder={f.placeholder}
+                      autocomplete={f.autocomplete}
+                      class={field}
+                      data-quote-contact={f.contact}
+                    />
+                  </div>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <div class="mt-8 rounded-2xl border border-line bg-ink-900/70 p-5 sm:p-7">
+            <p class="eyebrow" id="quote-summary-label">{t.summary.listLabel}</p>
+            <dl data-quote-summary aria-labelledby="quote-summary-label" class="mt-3 divide-y divide-line"></dl>
+          </div>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Button href={waLink(quotePage.whatsappMessage)} variant="gold" size="lg" icon="whatsapp" data-quote-send="" data-wa-location="cotizador">
+              {t.summary.sendLabel}
+            </Button>
+            <Button variant="glass" size="lg" icon="clipboard" data-quote-copy="">{t.summary.copyLabel}</Button>
+          </div>
+          <p class="mt-4 min-h-6 text-sm text-gold-200" role="status" aria-live="polite" data-quote-feedback></p>
+          <p class="mt-4 flex items-start gap-2 text-sm text-smoke">
+            <Icon name="lock" size={16} class="mt-0.5 shrink-0 text-gold-400" />
+            <span>{t.summary.privacy} <a href="/politica-de-privacidad/" class="link-inline">Política de privacidad</a>.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Navegación (solo con JS) -->
+      <div data-quote-nav hidden class="mt-12 flex flex-col-reverse gap-3 border-t border-line pt-8 sm:flex-row sm:items-center">
+        <div data-quote-prev-wrap hidden>
+          <Button variant="glass" icon="arrow-left" data-quote-prev="" fullWidth>{t.prevLabel}</Button>
+        </div>
+        <div data-quote-next-wrap class="sm:ml-auto">
+          <Button variant="gold" iconRight="arrow-right" data-quote-next="" fullWidth>{t.nextLabel}</Button>
+        </div>
+        <div data-quote-review-wrap hidden>
+          <Button variant="gold" iconRight="arrow-right" data-quote-review="" fullWidth>{t.reviewLabel}</Button>
+        </div>
+      </div>
+
+      <!-- Sin JavaScript: mensaje plantilla a wa.me (GET, solo `text`) + enlace directo -->
+      <div data-quote-nojs class="mt-14 border-t border-line pt-12">
+        <h3 class="text-display-sm font-semibold">{t.noJs.title}</h3>
+        <p class="mt-3 max-w-2xl text-mist">{t.noJs.text}</p>
+        <form
+          action={`https://wa.me/${site.whatsapp.number}`}
+          method="get"
+          target="_blank"
+          {...{ rel: 'noopener noreferrer' } /* rel es válido en <form> (HTML), pero falta en los tipos de Astro */}
+          class="mt-6 grid gap-5"
+          data-wa-location="cotizador-sin-js"
+          data-astro-reload
+        >
+          <div>
+            <label for="q-nojs-text" class={label}>{t.noJs.label}</label>
+            <textarea id="q-nojs-text" name="text" rows="14" maxlength="1500" class:list={[field, 'min-h-72 resize-y leading-relaxed']}>{quoteNoJsTemplate()}</textarea>
+          </div>
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button type="submit" variant="gold" size="lg" icon="whatsapp">{t.noJs.submit}</Button>
+            <WhatsAppButton message={quotePage.whatsappMessage} label="Abrir WhatsApp directo" variant="outline" size="lg" location="cotizador-respaldo" />
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .quote-step + .quote-step {
+    margin-top: 3.5rem;
+    padding-top: 3.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  /* Con JS la barra de progreso ya dice «Paso N de 7»; sin JS el eyebrow sigue orientando. */
+  [data-quote][data-ready] .quote-step-eyebrow {
+    display: none;
+  }
+  [data-quote][data-ready] .quote-step + .quote-step {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  @keyframes quote-step-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.quote-step.is-entering) {
+      animation: quote-step-in 0.45s var(--ease-apple) both;
+    }
+  }
+</style>
+
+<script>
+  import { waLink } from '@/data/site';
+
+  let controller: AbortController | undefined;
+
+  const clean = (v: string) => v.trim().replace(/\s+/g, ' ');
+
+  function init() {
+    controller?.abort();
+    const root = document.querySelector<HTMLElement>('[data-quote]');
+    if (!root) return;
+    controller = new AbortController();
+    const { signal } = controller;
+
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-quote-step]'));
+    const total = steps.length;
+    const progress = root.querySelector<HTMLElement>('[data-quote-progress]');
+    const bar = root.querySelector<HTMLElement>('[data-quote-bar]');
+    const progressbar = root.querySelector<HTMLElement>('[data-quote-progressbar]');
+    const count = root.querySelector<HTMLElement>('[data-quote-count]');
+    const name = root.querySelector<HTMLElement>('[data-quote-name]');
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-quote-dot]'));
+    const nav = root.querySelector<HTMLElement>('[data-quote-nav]');
+    const prevWrap = root.querySelector<HTMLElement>('[data-quote-prev-wrap]');
+    const nextWrap = root.querySelector<HTMLElement>('[data-quote-next-wrap]');
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-quote-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-quote-next]');
+    const reviewWrap = root.querySelector<HTMLElement>('[data-quote-review-wrap]');
+    const reviewBtn = root.querySelector<HTMLButtonElement>('[data-quote-review]');
+    const status = root.querySelector<HTMLElement>('[data-quote-status]');
+    const summary = root.querySelector<HTMLElement>('[data-quote-summary]');
+    const send = root.querySelector<HTMLAnchorElement>('[data-quote-send]');
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-quote-copy]');
+    const feedback = root.querySelector<HTMLElement>('[data-quote-feedback]');
+    const nojs = root.querySelector<HTMLElement>('[data-quote-nojs]');
+    const d = root.dataset;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let current = 1;
+    let started = false;
+    let returnToSummary = false;
+
+    // Sin JS los campos de las preguntas van deshabilitados (solo de referencia; se envía el mensaje del final).
+    root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-quote-step] :disabled').forEach((i) => (i.disabled = false));
+
+    // Modo asistente: un paso a la vez.
+    root.dataset.ready = '';
+    nojs?.setAttribute('hidden', '');
+    progress?.removeAttribute('hidden');
+    nav?.removeAttribute('hidden');
+
+    function emit(type: string | undefined, detail: Record<string, unknown>) {
+      if (type) document.dispatchEvent(new CustomEvent(type, { detail }));
+    }
+
+    function trackStep(n: number) {
+      const id = steps[n - 1]?.dataset.stepId ?? '';
+      emit(d.stepEvent, { step: n, step_name: id });
+    }
+
+    function start() {
+      if (started) return;
+      started = true;
+      trackStep(1);
+    }
+
+    /* ---------- lectura de respuestas ---------- */
+
+    interface Row {
+      label: string;
+      value: string;
+      step: number;
+      optional: boolean;
+    }
+
+    function rows(): Row[] {
+      const out: Row[] = [];
+      steps.forEach((step, i) => {
+        step.querySelectorAll<HTMLElement>('[data-quote-item]').forEach((item) => {
+          const label = item.dataset.summaryLabel ?? '';
+          if (!label) return;
+          if (item.dataset.quoteItem === 'question') {
+            const checked = Array.from(item.querySelectorAll<HTMLInputElement>('input:checked'));
+            out.push({ label, value: checked.map((c) => c.dataset.label ?? c.value).join(', '), step: i + 1, optional: false });
+          } else {
+            const input = item.querySelector<HTMLInputElement | HTMLTextAreaElement>('input, textarea');
+            out.push({ label, value: clean(input?.value ?? ''), step: i + 1, optional: true });
+          }
+        });
+      });
+      return out;
+    }
+
+    function contact(key: string): string {
+      return clean(root!.querySelector<HTMLInputElement>(`[data-quote-contact="${key}"]`)?.value ?? '');
+    }
+
+    function compose(): string {
+      const nombre = contact('nombre');
+      const empresa = contact('empresa');
+      const ciudad = contact('ciudad');
+      let hello = d.msgGreeting ?? 'Hola Nithios';
+      if (nombre) hello += `, soy ${nombre}`;
+      if (empresa) hello += nombre ? ` de ${empresa}` : `, te escribo de ${empresa}`;
+      if (ciudad) hello += ` (${ciudad})`;
+      hello += '.';
+      const lines = [`${hello} ${d.msgIntro ?? ''}`.trim(), ''];
+      for (const r of rows()) if (r.value) lines.push(`- ${r.label}: ${r.value}`);
+      lines.push('', d.msgOutro ?? '');
+      return lines.join('\n').trim();
+    }
+
+    function checkedValues(analytics: string): string[] {
+      const set = root!.querySelector<HTMLElement>(`[data-analytics="${analytics}"]`);
+      return set ? Array.from(set.querySelectorAll<HTMLInputElement>('input:checked')).map((i) => i.value) : [];
+    }
+
+    /* ---------- resumen ---------- */
+
+    function renderSummary() {
+      if (summary) {
+        const frag = document.createDocumentFragment();
+        for (const r of rows()) {
+          if (r.optional && !r.value) continue;
+          const row = document.createElement('div');
+          row.className = 'grid gap-1 py-4 sm:grid-cols-[11rem_1fr_auto] sm:items-baseline sm:gap-6';
+          const dt = document.createElement('dt');
+          dt.className = 'text-sm font-medium text-gold-300';
+          dt.textContent = r.label;
+          const dd = document.createElement('dd');
+          dd.className = r.value ? 'text-pearl break-words' : 'text-smoke italic';
+          dd.textContent = r.value || d.empty || '';
+          const ddEdit = document.createElement('dd');
+          const edit = document.createElement('button');
+          edit.type = 'button';
+          edit.dataset.goto = String(r.step);
+          edit.className =
+            'inline-flex min-h-11 min-w-11 items-center rounded-md text-sm font-medium text-gold-300 underline decoration-gold-500/50 underline-offset-4 hover:text-gold-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400';
+          edit.textContent = d.editLabel ?? 'Editar';
+          const sr = document.createElement('span');
+          sr.className = 'sr-only';
+          sr.textContent = ` ${r.label.toLowerCase()}`;
+          edit.appendChild(sr);
+          ddEdit.appendChild(edit);
+          row.append(dt, dd, ddEdit);
+          frag.appendChild(row);
+        }
+        summary.replaceChildren(frag);
+      }
+      if (send) send.href = waLink(compose());
+    }
+
+    /* ---------- navegación ---------- */
+
+    function show(n: number, focus = true) {
+      current = Math.min(Math.max(n, 1), total);
+      steps.forEach((step, i) => {
+        const active = i + 1 === current;
+        step.toggleAttribute('hidden', !active);
+        step.classList.remove('is-entering');
+        if (active && focus && !reduce) {
+          void step.offsetWidth; // reinicia la animación de entrada (finita)
+          step.classList.add('is-entering');
+        }
+      });
+      const short = steps[current - 1]?.dataset.stepShort ?? '';
+      if (count) count.textContent = `Paso ${current} de ${total}`;
+      if (name) name.textContent = short;
+      if (bar) bar.style.transform = `scaleX(${(current / total).toFixed(4)})`;
+      if (progressbar) {
+        progressbar.setAttribute('aria-valuenow', String(current));
+        progressbar.setAttribute('aria-valuetext', `Paso ${current} de ${total}: ${short}`);
+      }
+      dots.forEach((dot) => {
+        const k = Number(dot.dataset.quoteDot);
+        dot.dataset.state = k === current ? 'current' : k < current ? 'done' : 'todo';
+      });
+      prevWrap?.toggleAttribute('hidden', current === 1);
+      if (current === total) returnToSummary = false;
+      nextWrap?.toggleAttribute('hidden', current === total);
+      reviewWrap?.toggleAttribute('hidden', !(returnToSummary && current < total));
+      if (current === total) renderSummary();
+      if (feedback) feedback.textContent = '';
+
+      if (!focus) return;
+      const heading = steps[current - 1]?.querySelector<HTMLElement>('[data-quote-heading]');
+      if (root!.getBoundingClientRect().top < 0) root!.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      heading?.focus({ preventScroll: true });
+      if (started) trackStep(current);
+    }
+
+    function setError(set: HTMLElement, message: string) {
+      const out = set.querySelector<HTMLElement>('[data-quote-error]');
+      if (!out) return;
+      out.textContent = message;
+      out.classList.toggle('hidden', !message);
+      set.querySelectorAll('input').forEach((i) => i.toggleAttribute('aria-invalid', !!message));
+    }
+
+    function validate(): boolean {
+      const step = steps[current - 1];
+      const missing = Array.from(step?.querySelectorAll<HTMLElement>('fieldset[data-required]') ?? []).filter(
+        (set) => !set.querySelector('input:checked'),
+      );
+      for (const set of missing) setError(set, set.dataset.required ?? '');
+      if (!missing.length) return true;
+      if (status) {
+        // Se vacía primero para que el lector de pantalla repita el aviso si se pulsa «Siguiente» otra vez.
+        const msg = missing[0].dataset.required ?? '';
+        status.textContent = '';
+        requestAnimationFrame(() => (status.textContent = msg));
+      }
+      missing[0].querySelector<HTMLInputElement>('input')?.focus();
+      return false;
+    }
+
+    nextBtn?.addEventListener(
+      'click',
+      () => {
+        start();
+        if (validate()) show(current + 1);
+      },
+      { signal },
+    );
+    prevBtn?.addEventListener('click', () => show(current - 1), { signal });
+    reviewBtn?.addEventListener(
+      'click',
+      () => {
+        if (validate()) show(total);
+      },
+      { signal },
+    );
+
+    // Enter en un campo de una línea = «Siguiente» (no hay <form> que enviar).
+    root.addEventListener(
+      'keydown',
+      (e) => {
+        const target = e.target as HTMLElement;
+        if (e.key !== 'Enter' || !(target instanceof HTMLInputElement) || target.type !== 'text') return;
+        e.preventDefault();
+        if (current === total) renderSummary();
+        else nextBtn?.click();
+      },
+      { signal },
+    );
+
+    root.addEventListener(
+      'change',
+      (e) => {
+        start();
+        const input = e.target as HTMLInputElement;
+        if (input.type === 'checkbox' && input.checked) {
+          // Opciones excluyentes («Ninguna», «No lo sé»).
+          const group = Array.from(root.querySelectorAll<HTMLInputElement>(`input[type="checkbox"][name="${input.name}"]`));
+          const exclusive = input.hasAttribute('data-exclusive');
+          group.forEach((o) => {
+            if (o !== input && (exclusive || o.hasAttribute('data-exclusive'))) o.checked = false;
+          });
+        }
+        const set = input.closest<HTMLElement>('fieldset[data-required]');
+        if (set && set.querySelector('input:checked')) setError(set, '');
+      },
+      { signal },
+    );
+
+    root.addEventListener(
+      'input',
+      (e) => {
+        if ((e.target as HTMLElement).hasAttribute('data-quote-contact')) renderSummary();
+      },
+      { signal },
+    );
+
+    summary?.addEventListener(
+      'click',
+      (e) => {
+        const btn = (e.target as Element).closest<HTMLButtonElement>('[data-goto]');
+        if (!btn) return;
+        returnToSummary = true;
+        show(Number(btn.dataset.goto));
+      },
+      { signal },
+    );
+
+    send?.addEventListener(
+      'click',
+      () => {
+        renderSummary(); // asegura el href con lo último escrito
+        const platforms = checkedValues('platforms');
+        // Solo ids fijos: nunca texto libre (docs/ANALITICA.md).
+        emit(d.submitEvent, { solution: checkedValues('solution')[0] ?? '', platforms: platforms.join(',') });
+        if (feedback) feedback.textContent = d.sent ?? '';
+      },
+      { signal },
+    );
+
+    copyBtn?.addEventListener(
+      'click',
+      async () => {
+        const text = compose();
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        } catch {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          try {
+            ok = document.execCommand('copy');
+          } catch {
+            ok = false;
+          }
+          area.remove();
+          copyBtn?.focus();
+        }
+        if (feedback) feedback.textContent = (ok ? d.copied : d.copyError) ?? '';
+      },
+      { signal },
+    );
+
+    show(1, false);
+  }
+
+  document.addEventListener('astro:page-load', init);
+</script>

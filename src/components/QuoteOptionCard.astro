@@ -1,0 +1,70 @@
+---
+/**
+ * Opción del cotizador como tarjeta seleccionable con un radio/checkbox REAL (visualmente oculto, accesible por teclado).
+ * El foco visible y el estado marcado se pintan en la tarjeta con `has-[…]`. Sin JS funciona como un input normal.
+ * <QuoteOptionCard type="radio" name="tipo" option={{ value: 'app-movil', label: 'App móvil', hint: '…', icon: 'phone' }} />
+ * Datos: src/data/cotizador.ts.
+ */
+import Icon from './Icon.astro';
+import type { QuoteOption } from '@/data/cotizador';
+
+interface Props {
+  type: 'radio' | 'checkbox';
+  name: string;
+  option: QuoteOption;
+  /** aria-describedby del input (mensaje de error del grupo). */
+  describedBy?: string;
+  class?: string;
+}
+
+const { type, name, option, describedBy, class: className } = Astro.props;
+const id = `q-${name}-${option.value}`;
+const compact = !option.hint && !option.icon;
+---
+
+<label
+  for={id}
+  class:list={[
+    'group/opt relative flex h-full cursor-pointer items-start gap-3.5 rounded-2xl border border-line bg-ink-900/70 transition-[border-color,background-color,box-shadow] duration-300 ease-(--ease-apple)',
+    'hover:border-line-strong hover:bg-white/[0.03]',
+    'has-[:checked]:border-gold-400/80 has-[:checked]:bg-gold-500/[0.07] has-[:checked]:shadow-[inset_0_0_0_1px_rgb(212_175_55/0.35)]',
+    'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-400',
+    'has-[[aria-invalid]]:border-red-300/60',
+    compact ? 'min-h-14 items-center p-4 sm:p-5' : 'min-h-16 p-4 sm:p-5',
+    className,
+  ]}
+>
+  <input
+    id={id}
+    type={type}
+    name={name}
+    value={option.value}
+    class="sr-only"
+    data-label={option.label}
+    data-exclusive={option.exclusive ? '' : undefined}
+    aria-describedby={describedBy}
+    disabled
+  />
+  {
+    option.icon && (
+      <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-line-gold text-gold-300 transition-colors group-has-[:checked]/opt:bg-gold-500/15">
+        <Icon name={option.icon} size={20} />
+      </span>
+    )
+  }
+  <span class="min-w-0 flex-1">
+    <span class="block font-medium leading-snug text-pearl">{option.label}</span>
+    {option.hint && <span class="mt-1 block text-sm leading-relaxed text-mist">{option.hint}</span>}
+  </span>
+  <span
+    class:list={[
+      'mt-0.5 inline-flex size-5 shrink-0 items-center justify-center border border-white/45 text-ink-950 transition-[background-color,border-color] duration-300',
+      'group-has-[:checked]/opt:border-gold-400 group-has-[:checked]/opt:bg-gold-400',
+      type === 'radio' ? 'rounded-full' : 'rounded-md',
+      compact && 'mt-0',
+    ]}
+    aria-hidden="true"
+  >
+    <Icon name="check" size={14} strokeWidth={2.4} class="opacity-0 transition-opacity group-has-[:checked]/opt:opacity-100" />
+  </span>
+</label>

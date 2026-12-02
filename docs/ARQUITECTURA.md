@@ -32,10 +32,11 @@ src/
 | `/servicios/` | `pages/servicios/index.astro` (contenido en `servicesHub`) | hecha |
 | `/servicios/consultoria-tecnologica/` · `/servicios/desarrollo-de-software-a-medida/` | archivos sueltos en `pages/servicios/` → `components/ServiceDetailContent.astro` + `data/service-details.ts` | hechas |
 | `/servicios/<slug>/` (servicios específicos) | `pages/servicios/[slug].astro` → `components/ServicePageContent.astro`; datos: un archivo por página en `data/servicios/<slug>.ts` (tipo `ServicePage`, `data/servicios/types.ts`), reunidos por `data/servicios/index.ts` (import.meta.glob + validación) | hechas (7): cto-externo, miembro-de-junta-directiva-tecnologia (Jonathan Osorio como candidato a junta; sección `profile`), inteligencia-artificial-para-empresas, automatizacion-de-procesos, desarrollo-de-aplicaciones-moviles, desarrollo-de-plataformas-web, modernizacion-de-sistemas |
-| `/guias/` · `/guias/<slug>/` | `pages/guias/index.astro` + `pages/guias/[slug].astro`; colección `guias` (`src/content/guias/*.md`, esquema zod en `src/content.config.ts`) | hechas (índice + 6 guías del mapa) |
+| `/guias/` · `/guias/<slug>/` | `pages/guias/index.astro` + `pages/guias/[slug].astro`; colección `guias` (`src/content/guias/*.md`, esquema zod en `src/content.config.ts`) | hechas (índice + 9 guías: las 6 del mapa inicial + `que-es-un-cto`, `cuanto-cuesta-desarrollar-una-app-en-colombia` y `como-publicar-y-distribuir-una-app-movil`, dic 2026) |
 | `/portafolio/` | `pages/portafolio/index.astro` | hecha |
 | `/portafolio/<slug>/` | `pages/portafolio/[slug].astro` (getStaticPaths desde `projects`) | hechas (chelato-toons [en línea], software-itsm-mesa-de-servicio, plataforma-comercio-internacional, plataforma-logistica-acero, plataforma-transporte-audiovisual, krystal; comercio internacional, logística, transporte y software ITSM están anonimizados, ver docs/PENDIENTES.md; ITSM y Krystal usan ilustración conceptual: `ItsmMockup`/`KrystalMockup` vía `illustration`) |
 | `/jonathan-osorio/` | `pages/jonathan-osorio.astro` + `components/CeoPortrait.astro` | hecha |
+| `/cotizador-de-software/` | `pages/cotizador-de-software.astro` + `components/QuoteWizard.astro` (+ `QuoteOptionCard.astro`); contenido en `data/cotizador.ts` (`quotePage`). Herramienta que arma el brief (6 pasos + resumen) y lo envía por WhatsApp; NO calcula precios. Sin JS: formulario GET a wa.me con plantilla. Eventos `quote_step`/`quote_submit` (docs/ANALITICA.md) | hecha |
 | `/contacto/` · `/preguntas-frecuentes/` · `/politica-de-privacidad/` | `pages/*.astro` (+ `components/ContactForm.astro`) | hechas |
 | 404 | `pages/404.astro` | hecha |
 | `/llms-full.txt` | `pages/llms-full.txt.ts` (endpoint estático): contenido completo en Markdown generado en el build desde `src/data` y las guías | hecha |
@@ -44,7 +45,8 @@ src/
 - Home: tarjetas de línea + lista «Servicios específicos» (`servicePages`) + bloque de guías (`GuidesBlock set="home"`).
 - `/servicios/` y páginas de línea: servicios específicos de la línea + `GuidesBlock` (slugs en `src/data/guias.ts › featuredGuides`).
 - Caso de portafolio: sección «Servicios relacionados» desde `projects.ts › relatedServicePages`.
-- Servicio específico ↔ guía: `related` del `.ts` y `relatedServices`/`relatedGuides` del frontmatter. Footer: todos los servicios + Guías.
+- Servicio específico ↔ guía: `related` del `.ts` y `relatedServices`/`relatedGuides` del frontmatter. Footer: todos los servicios + Guías + Cotizador de software.
+- Cotizador: botón secundario «Usar el cotizador» (`site.ts › quoteToolLink`) en la CtaBand de home, `/servicios/`, `/contacto/`, línea de desarrollo, servicios de apps y plataformas web (`cta.secondary`) y guías de `guias.ts › quoteCtaGuides`; enlaces en el texto de las dos guías de costo y en la FAQ de costo.
 - Peso del HTML: el logo dorado (sm/md) y los íconos repetidos viven una vez por página en el sprite (`IconSprite.astro`, ids `#nl-*` e `#i-*`);
   los atributos de trazo de los íconos salen de `.ico`/`.ico-f` (global.css); Person completo en JSON-LD solo en `/jonathan-osorio/`
   (`personRef()` en el resto).

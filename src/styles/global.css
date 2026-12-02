@@ -199,7 +199,7 @@
 /* Contenedor estándar con gutter de 20px en móvil */
 /* Enlace del footer (se repite ~20 veces por página: una clase en vez de seis utilidades). */
 @utility footer-link {
-  @apply inline-flex min-h-10 items-center text-[0.9375rem] text-smoke transition-colors hover:text-pearl lg:whitespace-nowrap;
+  @apply inline-flex min-h-11 items-center text-[0.9375rem] text-smoke transition-colors hover:text-pearl;
 }
 
 @utility container-x {

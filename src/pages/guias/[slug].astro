@@ -16,7 +16,8 @@ import FaqList from '@/components/FaqList.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import WhatsAppButton from '@/components/WhatsAppButton.astro';
 import Icon from '@/components/Icon.astro';
-import { site } from '@/data/site';
+import { site, quoteToolLink } from '@/data/site';
+import { quoteCtaGuides } from '@/data/guias';
 import { getGuides, guidePath, readingMinutes, wordCount, formatDate, isoDate, enhanceGuideHtml, type Guide } from '@/lib/guias';
 import { serviceLinks, guideLinks, projectLinks } from '@/lib/enlaces';
 import { guideOgImage } from '@/lib/images';
@@ -266,7 +267,7 @@ const jsonLd = [
     title="¿Lo aterrizamos a tu empresa?"
     text="Cuéntanos por WhatsApp qué estás evaluando. Te ayudamos a ordenar las preguntas y a decidir el siguiente paso. Atendemos de forma remota a empresas de toda Colombia."
     message={message}
-    secondary={{ label: 'Ver todas las guías', href: '/guias/' }}
+    secondary={(quoteCtaGuides as readonly string[]).includes(guide.id) ? quoteToolLink : { label: 'Ver todas las guías', href: '/guias/' }}
   />
 </BaseLayout>
 

@@ -41,7 +41,14 @@ Guías informativas del equipo de Nithios (sin precios ni cifras inventadas: exp
 - [Cómo empezar con inteligencia artificial en tu empresa](https://nithios.com/guias/como-empezar-con-inteligencia-artificial-en-tu-empresa/): cómo elegir el primer caso de uso, ejemplos por área, datos y seguridad, y cómo medir resultados.
 - [¿Cómo elegir una empresa de desarrollo de software en Colombia?](https://nithios.com/guias/como-elegir-una-empresa-de-desarrollo-de-software-en-colombia/): criterios verificables, preguntas clave y qué revisar en el contrato y la propiedad del código.
 - [Transformación digital para pymes: por dónde empezar](https://nithios.com/guias/transformacion-digital-para-pymes-por-donde-empezar/): diagnóstico, priorización, qué digitalizar primero y errores que conviene evitar.
+- [Qué es un CTO: significado, funciones y diferencias con CIO, CEO y gerente de TI](https://nithios.com/guias/que-es-un-cto/): qué significa la sigla CTO (chief technology officer, director de tecnología), qué hace en el día a día, en qué se diferencia de un CIO, un CEO y un gerente de TI, tipos de CTO según la etapa de la empresa y cuándo hace falta uno.
+- [¿Cuánto cuesta desarrollar una app móvil en Colombia?](https://nithios.com/guias/cuanto-cuesta-desarrollar-una-app-en-colombia/): qué mueve el costo de una app (nativa o multiplataforma, backend, integraciones, funciones del teléfono, diseño, pruebas, publicación y mantenimiento) y cómo pedir cotizaciones comparables. Sin precios inventados.
+- [Cómo publicar, distribuir y gestionar una app móvil](https://nithios.com/guias/como-publicar-y-distribuir-una-app-movil/): publicación en App Store y Google Play, pruebas antes del lanzamiento, distribución privada para empresas, aplicaciones web progresivas y gestión después de publicar (versiones, actualizaciones, monitoreo y soporte), con enlaces a la documentación oficial de Apple y Google.
 - [Todas las guías](https://nithios.com/guias/)
+
+## Herramientas
+
+- [Cotizador de software](https://nithios.com/cotizador-de-software/): asistente de siete pasos que arma el brief de un proyecto de software (tipo de solución, usuarios, funcionalidades, integraciones, plataformas, estado actual, plazo y presupuesto opcional) y lo envía por WhatsApp para recibir una propuesta con alcance, plazos y valor. No calcula precios automáticos: Nithios no publica tarifas genéricas.
 
 ## Portafolio
 

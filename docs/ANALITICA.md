@@ -38,12 +38,15 @@ la vista previa de GitHub Pages… Allí no existe `dataLayer` ni se pide gtm.js
 | `whatsapp_click` | Clic (o clic central) en cualquier enlace a `https://wa.me/573053027559…`, incluido el que abre el formulario | `page_path`, `link_location` |
 | `outbound_click` | Clic en enlace `http(s)` a otro dominio que NO sea WhatsApp (p. ej. LinkedIn, Chelato Toons) | `page_path`, `link_url` (sin query), `link_domain`, `link_location` |
 | `contact_form_submit` | Envío VÁLIDO del formulario de `/contacto/` (evento `nithios:contact-form-submit` de `ContactForm`) | `page_path`, `form_id` (`contact-form`), `service` (servicio elegido o `(sin especificar)`). Nunca nombre, empresa ni mensaje. |
+| `quote_step` | Cada paso mostrado del cotizador (`/cotizador-de-software/`, evento `nithios:quote-step` de `QuoteWizard`), desde la primera interacción; atrás y «Editar» también cuentan | `page_path`, `quote_step` (1–7), `quote_step_name` (id fijo: `solucion`, `usuarios`, `funciones`, `plataformas`, `punto-de-partida`, `plazo-y-presupuesto`, `brief`) |
+| `quote_submit` | Clic en «Enviar mi brief por WhatsApp» (evento `nithios:quote-submit`) | `page_path`, `quote_solution` (id del tipo de solución, p. ej. `app-movil`), `quote_platforms` (ids separados por coma, p. ej. `web,android`). NUNCA texto libre, nombre, empresa, monto ni el resumen. |
 | `consent_update` | Al aceptar o rechazar en el banner | `consent_analytics` (`granted`/`denied`) |
 
 `link_location` sale de `data-wa-location` (prop `location` de `WhatsAppButton`): `header`, `menu-movil`, `hero`, `cta-band`, `footer`,
-`footer-telefono`, `fab`, `formulario` (envío y enlace «Abre WhatsApp aquí»), `formulario-respaldo`, `contacto-canal`. Sin atributo se usa el
+`footer-telefono`, `fab`, `formulario` (envío y enlace «Abre WhatsApp aquí»), `formulario-respaldo`, `contacto-canal`, `cotizador` (envío del brief),
+`cotizador-respaldo` (WhatsApp directo bajo la versión sin JS); el formulario sin JS del cotizador va a wa.me por GET y no genera `whatsapp_click`. Sin atributo se usa el
 `id` de la `<section>` contenedora (p. ej. `perfil`, `hablemos`) o el landmark (`header`/`footer`/`contenido`).
-Un envío del formulario produce `contact_form_submit` **y** `whatsapp_click` (`link_location=formulario`).
+Un envío del formulario produce `contact_form_submit` **y** `whatsapp_click` (`link_location=formulario`). Un envío del cotizador produce `quote_submit` **y** `whatsapp_click` (`link_location=cotizador`).
 
 ## CSP (`public/.htaccess`)
 Variante oficial «GA4 sin funciones de Ads» + «modo de vista previa». Sin nonce ni `'unsafe-inline'`/`'unsafe-eval'` en `script-src`
@@ -63,6 +66,7 @@ solo hacen falta con funciones de Ads / Google Signals, que están desactivados.
 **Por diseño NO funcionan:** etiquetas «HTML personalizado» (scripts en línea) y variables «JavaScript personalizado» (necesitan
 `'unsafe-eval'`). Usa plantillas de la Galería de plantillas de la comunidad o etiquetas nativas. Cualquier etiqueta de otro proveedor exige
 ampliar la CSP a propósito (y actualizar la política de privacidad).
+La política (`privacy.ts`, sección 4) enumera lo que se mide, incluido el cotizador (`quote_step`/`quote_submit`: paso, tipo de solución y plataformas; nunca texto libre ni monto): todo evento nuevo debe añadirse allí.
 
 ## Configuración paso a paso (el usuario, en las interfaces de Google)
 **Estado detectado (20 nov 2026, descargando el gtm.js publicado):** el contenedor ya trae la configuración de Google Analytics para el ID de
@@ -83,17 +87,18 @@ formularios, desplazamiento, búsqueda en el sitio, video, descargas) y **recopi
    `ad_user_data` siempre va en `denied` y la política no la contempla. **Google Signals**: déjalo desactivado.
 4. **Retención de datos** (Administrar → Recopilación de datos → Retención): elige 2 o 14 meses (decisión tuya; anótala en la política si cambias).
 5. **Dimensiones personalizadas** (Administrar → Definiciones personalizadas → Crear dimensiones personalizadas, alcance **Evento**):
-   `link_location` («Ubicación del enlace»), `service` («Servicio del formulario»). (`link_url` y `link_domain` ya existen como dimensiones predefinidas.)
+   `link_location` («Ubicación del enlace»), `service` («Servicio del formulario»), `quote_step_name` («Paso del cotizador»), `quote_solution` («Solución cotizada»), `quote_platforms` («Plataformas cotizadas»); métrica personalizada opcional `quote_step` (estándar). (`link_url` y `link_domain` ya existen como dimensiones predefinidas.)
 6. **Evento clave (conversión):** Administrar → Visualización de datos → Eventos clave → **Nuevo evento clave** → `whatsapp_click`
-   (y, si quieres, `contact_form_submit`). También puedes marcarlo con la estrella en Administrar → Eventos cuando ya aparezca.
+   (y, si quieres, `contact_form_submit` y `quote_submit`). También puedes marcarlo con la estrella en Administrar → Eventos cuando ya aparezca.
 
 ### B. Google Tag Manager (tagmanager.google.com → contenedor `GTM-TQBGPNW3`)
 1. **Variables integradas:** Variables → Configurar → activa *Page URL*, *Page Path*, *Page Hostname*, *Event*.
 2. **Variables de capa de datos** (Variables → Nueva → Configuración de la variable → **Variable de capa de datos**, versión 2), una por fila:
    `DLV - page_location` → `page_location` · `DLV - page_title` → `page_title` · `DLV - page_path` → `page_path` ·
-   `DLV - link_location` → `link_location` · `DLV - link_url` → `link_url` · `DLV - link_domain` → `link_domain` · `DLV - service` → `service`.
+   `DLV - link_location` → `link_location` · `DLV - link_url` → `link_url` · `DLV - link_domain` → `link_domain` · `DLV - service` → `service` ·
+   `DLV - quote_step` → `quote_step` · `DLV - quote_step_name` → `quote_step_name` · `DLV - quote_solution` → `quote_solution` · `DLV - quote_platforms` → `quote_platforms`.
 3. **Activadores** (Activadores → Nuevo → **Evento personalizado**, «Todos los eventos personalizados»):
-   `CE - page_view` (nombre del evento `page_view`) · `CE - whatsapp_click` · `CE - outbound_click` · `CE - contact_form_submit`.
+   `CE - page_view` (nombre del evento `page_view`) · `CE - whatsapp_click` · `CE - outbound_click` · `CE - contact_form_submit` · `CE - quote_step` · `CE - quote_submit`.
    Usa además el integrado **Initialization - All Pages** («Inicialización: todas las páginas»). No uses «Cambio de historial».
 4. **Etiqueta de Google** (Etiquetas): abre la etiqueta de Google existente con `G-JF8YP2TR0V`; si no hay ninguna, Nueva → **Etiqueta de Google**
    → ID de la etiqueta `G-…`. En «Configuración» añade el parámetro **`send_page_view` = `false`** (evita el page_view automático; lo envía la
@@ -106,6 +111,8 @@ formularios, desplazamiento, búsqueda en el sitio, video, descargas) y **recopi
    | `GA4 - whatsapp_click` | `whatsapp_click` | `link_location` = `{{DLV - link_location}}` | `CE - whatsapp_click` |
    | `GA4 - outbound_click` | `outbound_click` | `link_url`, `link_domain`, `link_location` (sus DLV) | `CE - outbound_click` |
    | `GA4 - contact_form_submit` | `contact_form_submit` | `service` = `{{DLV - service}}` | `CE - contact_form_submit` |
+   | `GA4 - quote_step` | `quote_step` | `quote_step` = `{{DLV - quote_step}}`, `quote_step_name` = `{{DLV - quote_step_name}}` | `CE - quote_step` |
+   | `GA4 - quote_submit` | `quote_submit` | `quote_solution` = `{{DLV - quote_solution}}`, `quote_platforms` = `{{DLV - quote_platforms}}` | `CE - quote_submit` |
    No crees etiquetas «HTML personalizado» ni variables «JavaScript personalizado» (la CSP las bloquea).
 6. **Vista previa / depuración:** botón **Vista previa** → URL `https://nithios.com/` → Conectar. Comprueba en Tag Assistant:
    `Consent` con todo en *Denied* al inicio; tras **Aceptar**, `analytics_storage: Granted`; un `page_view` por página al navegar
@@ -119,6 +126,8 @@ formularios, desplazamiento, búsqueda en el sitio, video, descargas) y **recopi
 - `npm run verify:analytics` (tras el build): módulo presente en todas las páginas, banner y enlace en todas, sin snippet en línea ni
   `<noscript>`; EJECUTA el módulo publicado con un DOM simulado y comprueba el orden (consent default → [update] → gtm.js → page_view →
   inyección tras `load`), el ID, que no carga en localhost/vistas previas, la CSP y que no queden frases «sin cookies/analítica».
+  También dispara `nithios:quote-step`/`nithios:quote-submit`/`nithios:contact-form-submit` y comprueba los eventos empujados (solo ids
+  fijos en `quote_submit`), y que `/cotizador-de-software/` declare esos eventos y `data-wa-location="cotizador"`.
 - Pruebas manuales/Playwright realizadas (nov 2026): banner, aceptar/rechazar persistentes, borrado de `_ga`, `page_view` por navegación,
   `whatsapp_click`/`outbound_click`/`contact_form_submit`, foco y teclado, 0 violaciones de CSP y 0 errores de consola con el contenedor real.
 - Rendimiento: gtm.js pesa ~180 KB transferidos y se carga tras `load`; Lighthouse móvil de la home 98–99 antes y 99 después (TBT 0 → ~100 ms, LCP y CLS sin cambio).

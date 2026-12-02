@@ -15,13 +15,13 @@ export default {
   h1Highlight: 'dirección de tecnología por horas',
   summary:
     'Dirección de tecnología a tiempo parcial: un CTO externo que decide contigo qué construir, con quién y en qué orden, y supervisa la ejecución sin que tengas que contratar un CTO de planta.',
-  seoTitle: 'CTO externo en Colombia: dirección de tecnología',
+  seoTitle: 'CTO externo por horas para tu empresa en Colombia',
   seoDescription:
-    'CTO externo para empresas en Colombia: dirección de tecnología por horas para priorizar inversiones, supervisar proveedores y decidir con criterio. Hablemos.',
+    'CTO externo en Colombia: un director de tecnología por horas que prioriza inversiones, supervisa proveedores y decide contigo, sin un CTO de planta. Hablemos.',
   ogDescription: 'Un director de tecnología por horas que prioriza inversiones y supervisa proveedores, sin contratar un CTO de planta.',
   ogTagline: 'Dirección de tecnología sin un CTO de planta',
   intro:
-    'Un CTO externo es un director de tecnología con dedicación parcial que prioriza inversiones, supervisa proveedores y responde ante la gerencia. En Nithios lo ofrecemos de forma remota a empresas de toda Colombia.',
+    'Un CTO externo es un director de tecnología que trabaja para tu empresa con dedicación parcial: prioriza inversiones, supervisa proveedores y responde ante la gerencia, sin que tengas que crear un cargo de planta. En Nithios lo ofrecemos de forma remota a empresas de toda Colombia, y empezamos con una conversación por WhatsApp.',
 
   sections: {
     whatIs: {
@@ -29,7 +29,7 @@ export default {
       answer:
         'Asumimos la dirección de tecnología de tu empresa con una dedicación parcial y acordada: decidimos contigo, hacemos seguimiento y respondemos ante la gerencia, sin que tengas que crear un cargo de planta.',
       paragraphs: [
-        'Está pensado para empresas que necesitan criterio técnico de nivel directivo, pero todavía no justifican, o no encuentran, un CTO de tiempo completo. Si quieres la explicación general del rol, lee [qué es un CTO externo y cuándo lo necesita tu empresa](/guias/que-es-un-cto-externo/).',
+        'Está pensado para empresas que necesitan criterio técnico de nivel directivo, pero todavía no justifican, o no encuentran, un CTO de tiempo completo. Si quieres la explicación general del rol, lee [qué es un CTO externo y cuándo lo necesita tu empresa](/guias/que-es-un-cto-externo/); y si antes quieres entender el cargo en sí, [qué es un CTO y qué funciones tiene](/guias/que-es-un-cto/).',
         'La diferencia con un consultor tradicional está en la responsabilidad. Un consultor entrega un diagnóstico o una recomendación y se va; un CTO externo se sienta en la mesa de decisiones, participa en el comité o en las reuniones de gerencia, hace seguimiento a lo que se acordó y responde por la coherencia de la tecnología de la empresa a lo largo del tiempo.',
         'La diferencia con un proveedor de desarrollo también es clara: el CTO externo no vende horas de programación ni defiende un producto. Su trabajo es representar los intereses de tu empresa frente a proveedores, plataformas y equipos, incluido cuando la mejor decisión es no construir nada o comprar una herramienta que ya existe.',
         'En la práctica, el rol se adapta a tu etapa: en una empresa que apenas empieza a digitalizarse se concentra en ordenar prioridades y elegir bien; en una que ya tiene software propio, en arquitectura, seguridad, calidad y gestión del equipo o del proveedor; y en una que prepara un proyecto grande, en definir el alcance y vigilar la ejecución.',
@@ -249,7 +249,7 @@ export default {
     services: ['modernizacion-de-sistemas', 'inteligencia-artificial-para-empresas', 'miembro-de-junta-directiva-tecnologia'],
     guides: [
       'que-es-un-cto-externo',
-      'como-elegir-una-empresa-de-desarrollo-de-software-en-colombia',
+      'que-es-un-cto',
       'transformacion-digital-para-pymes-por-donde-empezar',
     ],
     projects: [],

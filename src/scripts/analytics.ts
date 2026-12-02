@@ -188,6 +188,20 @@ function init(): void {
     const detail = (e as CustomEvent<{ service?: string }>).detail ?? {};
     push({ event: 'contact_form_submit', page_path: location.pathname, form_id: 'contact-form', service: detail.service || '(sin especificar)' });
   });
+  // Cotizador (/cotizador-de-software/, QuoteWizard): solo ids fijos de src/data/cotizador.ts, nunca texto libre.
+  document.addEventListener('nithios:quote-step', (e) => {
+    const detail = (e as CustomEvent<{ step?: number; step_name?: string }>).detail ?? {};
+    push({ event: 'quote_step', page_path: location.pathname, quote_step: detail.step ?? 0, quote_step_name: detail.step_name || '(sin especificar)' });
+  });
+  document.addEventListener('nithios:quote-submit', (e) => {
+    const detail = (e as CustomEvent<{ solution?: string; platforms?: string }>).detail ?? {};
+    push({
+      event: 'quote_submit',
+      page_path: location.pathname,
+      quote_solution: detail.solution || '(sin especificar)',
+      quote_platforms: detail.platforms || '(sin especificar)',
+    });
+  });
 
   scheduleGtm();
 }

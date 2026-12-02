@@ -95,7 +95,7 @@ export const faqs: Faq[] = [
     category: 'proceso',
     question: '¿Cuánto cuesta un proyecto con Nithios?',
     answer:
-      'El costo depende del alcance, la complejidad y los tiempos de cada proyecto, por eso no manejamos precios genéricos. Escríbenos por WhatsApp, cuéntanos qué necesitas y te preparamos una propuesta con alcance, etapas y valor ajustados a tu caso. Qué factores mueven el costo te lo explicamos en la guía [cuánto cuesta desarrollar software a medida en Colombia](/guias/cuanto-cuesta-desarrollar-software-a-medida-en-colombia/).',
+      'El costo depende del alcance, la complejidad y los tiempos de cada proyecto, por eso no manejamos precios genéricos. Escríbenos por WhatsApp, cuéntanos qué necesitas y te preparamos una propuesta con alcance, etapas y valor ajustados a tu caso. Qué factores mueven el costo te lo explicamos en la guía [cuánto cuesta desarrollar software a medida en Colombia](/guias/cuanto-cuesta-desarrollar-software-a-medida-en-colombia/), y para describir tu proyecto paso a paso puedes usar el [cotizador de software](/cotizador-de-software/).',
   },
   {
     category: 'proceso',

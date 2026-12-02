@@ -17,7 +17,7 @@ relatedServices:
   - automatizacion-de-procesos
   - cto-externo
 relatedGuides:
-  - software-a-medida-vs-software-empaquetado
+  - que-es-un-cto
   - como-empezar-con-inteligencia-artificial-en-tu-empresa
   - que-es-un-cto-externo
 faqs:

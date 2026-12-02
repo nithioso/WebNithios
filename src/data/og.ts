@@ -18,6 +18,8 @@ import ceo from '@/assets/og/jonathan-osorio-ceo-fundador-nithios-og.png';
 import contacto from '@/assets/og/nithios-contacto-whatsapp-og.png';
 import preguntas from '@/assets/og/nithios-preguntas-frecuentes-og.png';
 import guias from '@/assets/og/nithios-guias-de-tecnologia-para-empresas-og.png';
+import cotizador from '@/assets/og/nithios-cotizador-de-software-brief-por-whatsapp-og.png';
+import { quotePage } from './cotizador';
 import privacidad from '@/assets/og/nithios-politica-de-privacidad-datos-personales-og.png';
 
 export interface PageOg {
@@ -58,6 +60,10 @@ export const pageOg = {
   '/politica-de-privacidad/': {
     src: privacidad,
     alt: 'Política de privacidad de Nithios según la Ley 1581 de 2012: analítica solo si la aceptas y datos solo para responderte',
+  },
+  '/cotizador-de-software/': {
+    src: cotizador,
+    alt: quotePage.ogAlt,
   },
   '/preguntas-frecuentes/': {
     src: preguntas,

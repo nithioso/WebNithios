@@ -11,6 +11,8 @@
  *      con decisión guardada, el consent update va antes de gtm.js; un page_view inicial (uno solo).
  *    - en localhost / vista previa: no crea dataLayer ni inyecta nada.
  *    - el ID inyectado = `gtmId` de src/data/site.ts.
+ *    - eventos propios: nithios:quote-step / nithios:quote-submit / nithios:contact-form-submit → quote_step / quote_submit
+ *      (solo ids fijos) / contact_form_submit; /cotizador-de-software/ declara esos eventos y data-wa-location="cotizador".
  * 3. CSP (public/.htaccess): script-src permite www.googletagmanager.com sin 'unsafe-inline' ni 'unsafe-eval';
  *    img-src y connect-src con los dominios de la guía oficial (GA4 sin funciones de Ads).
  * 4. Honestidad: ninguna afirmación «sin cookies» / «no usa analítica» en lo publicado (dist/) ni en src/;
@@ -73,8 +75,19 @@ for (const f of pages) {
   if (!/data-consent-open/.test(html)) fail(`${rel}: falta el enlace «Preferencias de cookies»`);
 }
 
+// Cotizador: emite los eventos que escucha el módulo y su botón final se marca como WhatsApp del cotizador.
+{
+  const quoteHtml = path.join(dist, 'cotizador-de-software', 'index.html');
+  if (existsSync(quoteHtml)) {
+    const html = await readFile(quoteHtml, 'utf8');
+    if (!html.includes('data-step-event="nithios:quote-step"') || !html.includes('data-submit-event="nithios:quote-submit"'))
+      fail('/cotizador-de-software/: el asistente no declara los eventos nithios:quote-step / nithios:quote-submit');
+    if (!html.includes('data-wa-location="cotizador"')) fail('/cotizador-de-software/: el envío por WhatsApp sin data-wa-location="cotizador"');
+  } else fail('falta dist/cotizador-de-software/index.html');
+}
+
 /* ---------- 2. Comportamiento del módulo publicado ---------- */
-async function simulate({ hostname, saved, readyState = 'loading' }) {
+async function simulate({ hostname, saved, readyState = 'loading', events = [] }) {
   const listeners = {};
   const injected = [];
   const store = new Map(saved ? [['nithios-consent', JSON.stringify({ v: 1, analytics: saved })]] : []);
@@ -104,6 +117,8 @@ async function simulate({ hostname, saved, readyState = 'loading' }) {
     await import(pathToFileURL(path.join(astroDir, analyticsFile)).href + `?sim=${hostname}-${saved}-${Math.random()}`);
     const beforeLoad = injected.length;
     for (const fn of listeners['win:load'] ?? []) fn();
+    // Eventos DOM propios (formulario, cotizador) disparados con el DOM simulado aún activo.
+    for (const [t, detail] of events) for (const fn of listeners['doc:' + t] ?? []) fn({ detail });
     return { dataLayer: win.dataLayer, injected, beforeLoad };
   } finally {
     Object.assign(g, prev);
@@ -139,6 +154,23 @@ if (gtmId && analyticsFile) {
   if (iUpd < 1 || args(d2[iUpd])[2]?.analytics_storage !== 'granted' || iUpd > iG2) fail('decisión guardada: falta consent update granted antes de gtm.js');
   if (args(d2[iUpd])?.[2]?.ad_storage !== 'denied') fail('consent update: ad_storage debe seguir denied');
   if (s.injected.length !== 1) fail('con document.readyState=complete, gtm.js debe inyectarse una vez');
+  // Eventos propios del dataLayer: formulario y cotizador (solo ids fijos, nunca texto libre).
+  const ev = await simulate({
+    hostname: 'nithios.com',
+    events: [
+      ['nithios:quote-step', { step: 2, step_name: 'audience' }],
+      ['nithios:quote-submit', { solution: 'web', platforms: 'web,android' }],
+      ['nithios:contact-form-submit', { service: 'consultoria' }],
+    ],
+  });
+  const last = (name) => [...(ev.dataLayer ?? [])].reverse().find((e) => e?.event === name);
+  const qs = last('quote_step');
+  if (!qs || qs.quote_step !== 2 || qs.quote_step_name !== 'audience' || !qs.page_path) fail('nithios:quote-step no empuja quote_step {page_path, quote_step, quote_step_name}');
+  const qsub = last('quote_submit');
+  if (!qsub || qsub.quote_solution !== 'web' || qsub.quote_platforms !== 'web,android') fail('nithios:quote-submit no empuja quote_submit {quote_solution, quote_platforms}');
+  else if (Object.keys(qsub).some((k) => !['event', 'page_path', 'quote_solution', 'quote_platforms'].includes(k)))
+    fail('quote_submit lleva campos de más (solo ids fijos)');
+  if (!last('contact_form_submit')) fail('nithios:contact-form-submit no empuja contact_form_submit');
   for (const host of ['localhost', 'nithioso.github.io', 'nithios-preview.example']) {
     const l = await simulate({ hostname: host });
     if (l.dataLayer || l.injected.length) fail(`${host}: no debe crear dataLayer ni cargar GTM`);

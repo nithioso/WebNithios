@@ -74,7 +74,7 @@ export const privacyPolicy = {
         'El contenido de tus mensajes y la información de tu proyecto que quieras compartir.',
       ],
       after: [
-        'El formulario de la página de contacto funciona por completo en tu navegador: compone el texto y abre WhatsApp. No almacena ni transmite tus datos a nuestros servidores; la analítica solo registra que se usó y el servicio elegido (sección «Cookies y analítica»).',
+        'El formulario de la página de contacto funciona por completo en tu navegador: compone el texto y abre WhatsApp. No almacena ni transmite tus datos a nuestros servidores; la analítica solo registra que se usó y el servicio elegido (sección «Cookies y analítica»). El cotizador de software funciona igual: arma el resumen en tu navegador, no almacena ni transmite tus datos y abre WhatsApp para que lo envíes tú.',
         'Como cualquier sitio web, el servidor de alojamiento puede generar registros técnicos de acceso (por ejemplo, dirección IP, navegador y página solicitada) con fines de seguridad y funcionamiento. No los usamos para identificarte ni para perfilarte.',
       ],
     },
@@ -87,7 +87,7 @@ export const privacyPolicy = {
       list: [
         'Páginas visitadas, su título y desde dónde llegaste (por ejemplo, un buscador o un enlace).',
         'Datos técnicos de la visita que Google Analytics recoge: tipo de dispositivo, navegador y ubicación aproximada (país o ciudad).',
-        'Clics en los botones de WhatsApp (y en qué parte de la página están), clics en enlaces a otros sitios y el envío del formulario de contacto, del que solo registramos el servicio elegido, nunca tu nombre, tu empresa ni tu mensaje.',
+        'Clics en los botones de WhatsApp (y en qué parte de la página están), clics en enlaces a otros sitios y el envío del formulario de contacto, del que solo registramos el servicio elegido, nunca tu nombre, tu empresa ni tu mensaje; y el uso del cotizador de software, del que solo registramos el paso en el que vas, el tipo de solución y las plataformas elegidas, nunca lo que escribes ni el monto.',
       ],
       after: [
         'La base es tu consentimiento. Al entrar, todos los permisos de Google empiezan en «denegado» y no se guardan cookies de analítica. Solo si eliges «Aceptar» en el aviso de cookies, Google Analytics guarda en tu navegador sus propias cookies (como _ga) para distinguir visitas. Los permisos de publicidad y de personalización de anuncios quedan siempre denegados.',
