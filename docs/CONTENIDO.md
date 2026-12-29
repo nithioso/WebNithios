@@ -21,6 +21,7 @@ Los slugs están registrados en `src/data/mapa-contenido.ts`. Solo se escriben a
 | Servicio | `desarrollo-de-plataformas-web` | `desarrollo` |
 | Servicio | `modernizacion-de-sistemas` | `ambas` |
 | Servicio | `miembro-de-junta-directiva-tecnologia` (Jonathan Osorio como candidato a junta; `providedByCeo`) | `consultoria` |
+| Servicio | `asesoria-tecnologica-para-emprendimientos` (dic 2026; fundadores en etapa temprana) | `consultoria` |
 | Guía | `cuanto-cuesta-desarrollar-software-a-medida-en-colombia` | — |
 | Guía | `software-a-medida-vs-software-empaquetado` | — |
 | Guía | `que-es-un-cto-externo` (hecha) | — |
@@ -30,6 +31,9 @@ Los slugs están registrados en `src/data/mapa-contenido.ts`. Solo se escriben a
 | Guía | `que-es-un-cto` (dic 2026; definicional: «cto», «qué es un CTO», «cto significado») | — |
 | Guía | `cuanto-cuesta-desarrollar-una-app-en-colombia` (dic 2026; costo de APPS, sin cifras) | — |
 | Guía | `como-publicar-y-distribuir-una-app-movil` (dic 2026; datos de Apple/Google solo con enlace oficial) | — |
+| Guía | `producto-minimo-viable-que-construir-primero` (dic 2026) | — |
+| Guía | `como-evaluar-la-tecnologia-de-tu-empresa` (dic 2026; lista de verificación, informativa) | — |
+| Guía | `preguntas-de-ia-y-ciberseguridad-para-la-junta-directiva` (dic 2026; fuentes NIST, NCSC y SIC enlazadas) | — |
 
 Líneas existentes (también enlazables): `consultoria-tecnologica`, `desarrollo-de-software-a-medida`.
 Casos: `chelato-toons`, `software-itsm-mesa-de-servicio`, `plataforma-comercio-internacional`, `plataforma-logistica-acero`, `plataforma-transporte-audiovisual`, `krystal`.

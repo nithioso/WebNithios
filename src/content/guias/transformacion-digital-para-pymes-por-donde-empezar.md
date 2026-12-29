@@ -17,7 +17,7 @@ relatedServices:
   - automatizacion-de-procesos
   - cto-externo
 relatedGuides:
-  - que-es-un-cto
+  - como-evaluar-la-tecnologia-de-tu-empresa
   - como-empezar-con-inteligencia-artificial-en-tu-empresa
   - que-es-un-cto-externo
 faqs:
@@ -72,7 +72,7 @@ El primer paso es **entender cómo funciona hoy tu empresa**, antes de decidir q
 4. ¿Qué información necesita la gerencia para decidir y hoy no tiene a tiempo?
 5. ¿Qué herramientas ya pagas y nadie usa del todo?
 
-Escribe las respuestas con las personas de cada área, no solo desde la gerencia. Lo que aparezca varias veces es tu lista de candidatos.
+Escribe las respuestas con las personas de cada área, no solo desde la gerencia. Lo que aparezca varias veces es tu lista de candidatos. Si además quieres revisar costos, seguridad y proveedores, usa la lista para [evaluar la tecnología de tu empresa](/guias/como-evaluar-la-tecnologia-de-tu-empresa/).
 
 ## Paso 2: prioriza uno o dos procesos que duelen de verdad
 

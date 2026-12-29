@@ -19,7 +19,7 @@ relatedServices:
 relatedGuides:
   - cuanto-cuesta-desarrollar-software-a-medida-en-colombia
   - como-publicar-y-distribuir-una-app-movil
-  - como-elegir-una-empresa-de-desarrollo-de-software-en-colombia
+  - producto-minimo-viable-que-construir-primero
 faqs:
   - question: '¿Sale más barato desarrollar una app solo para Android y dejar iOS para después?'
     answer: 'Al principio la inversión suele ser menor, porque se diseña, prueba y publica en una sola tienda. Conviene cuando tus usuarios usan casi todos el mismo sistema, como un equipo en campo con celulares que entrega tu empresa. Si después vas a necesitar iOS, elige desde el inicio una tecnología que permita llegar a ambas sin rehacer la app.'

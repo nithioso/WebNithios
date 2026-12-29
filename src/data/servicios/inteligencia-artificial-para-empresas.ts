@@ -252,7 +252,7 @@ export default {
 
   related: {
     services: ['automatizacion-de-procesos', 'cto-externo', 'desarrollo-de-plataformas-web'],
-    guides: ['como-empezar-con-inteligencia-artificial-en-tu-empresa', 'transformacion-digital-para-pymes-por-donde-empezar'],
+    guides: ['como-empezar-con-inteligencia-artificial-en-tu-empresa', 'transformacion-digital-para-pymes-por-donde-empezar', 'preguntas-de-ia-y-ciberseguridad-para-la-junta-directiva'],
     projects: [],
   },
 
