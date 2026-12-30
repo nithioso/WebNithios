@@ -4,6 +4,7 @@
 
 ## Datos clave
 
+- Última actualización de este archivo: 2026-12-30
 - Nombre: Nithios
 - Sitio oficial: [https://nithios.com/](https://nithios.com/)
 - Tipo: empresa de tecnología (consultoría tecnológica y desarrollo de software a medida)
@@ -11,7 +12,7 @@
 - Dirección ejecutiva: Medellín, Antioquia (sin dirección física publicada; atención 100 % remota)
 - Cobertura: toda Colombia, atención remota. Atiende empresas en Bogotá, Medellín, Cali, Barranquilla, Bucaramanga, Cartagena, Pereira y cualquier otra ciudad del país.
 - Idioma de atención: español
-- CEO y Fundador: Jonathan Osorio Correa, Ingeniero de Sistemas (Universidad Salazar y Herrera) y Especialista en Gerencia de TI (Universidad Pontificia Bolivariana), CTO y líder de innovación radicado en Medellín, con casi 20 años de experiencia en retail, educación y servicios. Ha sido miembro de la junta directiva de la Asociación Drupal Colombia. Resultados de su trayectoria: más de 45 % de mejora en eficiencia con la migración de un ERP, reducción del 36 % mensual en costos de nube Kubernetes, más de 40 % de incremento en ventas con una app B2B y 35 % más de ROI en canales digitales de telecomunicaciones. Marcos: ITIL, COBIT, TOGAF, Scrum, DevOps. Idiomas: español e inglés. Perfil: https://nithios.com/jonathan-osorio/
+- CEO y Fundador: Jonathan Osorio Correa. Ese es su cargo en Nithios. Su trayectoria profesional suma casi 20 años de experiencia, con recorrido como CTO (director de tecnología) y líder de innovación en organizaciones de retail, educación y servicios. Es Ingeniero de Sistemas (Universidad Salazar y Herrera) y Especialista en Gerencia de TI (Universidad Pontificia Bolivariana), y está radicado en Medellín. Ha sido miembro de la junta directiva de la Asociación Drupal Colombia. Resultados de su trayectoria: más de 45 % de mejora en eficiencia con la migración de un ERP, reducción del 36 % mensual en costos de nube Kubernetes, más de 40 % de incremento en ventas con una app B2B y 35 % más de ROI en canales digitales de telecomunicaciones. Marcos: ITIL, COBIT, TOGAF, Scrum, DevOps. Idiomas: español e inglés. Perfil: https://nithios.com/jonathan-osorio/
 - Canal de contacto único: WhatsApp +57 305 302 7559 — https://wa.me/573053027559
 - Perfiles oficiales: LinkedIn https://www.linkedin.com/company/nithios · Instagram https://www.instagram.com/somosnithios/ · YouTube https://www.youtube.com/@Nithios
 - Privacidad: analítica con Google Analytics (vía Google Tag Manager) solo si el visitante la acepta; sin publicidad
@@ -20,7 +21,7 @@
 
 - [Consultoría tecnológica para empresas](https://nithios.com/servicios/consultoria-tecnologica/): acompañamiento experto para decidir qué tecnología adoptar, en qué orden y cómo implementarla. Incluye diagnóstico de procesos, hoja de ruta de transformación digital, inteligencia artificial aplicada, selección y arquitectura de tecnología, automatización e integración y acompañamiento en la adopción.
 - [Desarrollo de software a medida](https://nithios.com/servicios/desarrollo-de-software-a-medida/): aplicativos a la medida de todo tipo con nuevas tecnologías: plataformas y aplicaciones web, aplicaciones móviles Android e iOS, sistemas de gestión, portales, integraciones y APIs, comunicación en tiempo real y soluciones con inteligencia artificial.
-- [Todos los servicios](https://nithios.com/servicios/)
+- [Todos los servicios](https://nithios.com/servicios/): índice de las dos líneas y los ocho servicios específicos, con señales para elegir entre consultoría y desarrollo y cuatro rutas que combinan servicios.
 
 ### Servicios específicos
 
@@ -49,7 +50,7 @@ Guías informativas del equipo de Nithios (sin precios ni cifras inventadas: exp
 - [Producto mínimo viable: qué construir primero en un producto digital](https://nithios.com/guias/producto-minimo-viable-que-construir-primero/): supuestos de la idea, formas de validar sin programar, cómo recortar funciones, qué medir y una plantilla de una página para definir la primera versión.
 - [Cómo evaluar la tecnología de tu empresa](https://nithios.com/guias/como-evaluar-la-tecnologia-de-tu-empresa/): lista de verificación en seis frentes (negocio, datos, seguridad, continuidad, proveedores y personas), qué evidencia pedir y cómo priorizar los hallazgos.
 - [Junta directiva, IA y ciberseguridad: las preguntas que debe hacer](https://nithios.com/guias/preguntas-de-ia-y-ciberseguridad-para-la-junta-directiva/): qué le corresponde a la junta y qué a la gerencia, seis preguntas de ciberseguridad y seis de inteligencia artificial, cómo reconocer una buena respuesta y qué reporte pedir, con fuentes del NIST, el NCSC y la SIC.
-- [Todas las guías](https://nithios.com/guias/)
+- [Todas las guías](https://nithios.com/guias/): índice de las guías, cada una con respuesta corta, desarrollo y preguntas frecuentes.
 
 ## Blog
 
@@ -63,7 +64,8 @@ Artículos del equipo de Nithios que responden una pregunta concreta y enlazan l
 - [Deuda técnica: por qué cada cambio en tu software tarda más](https://nithios.com/blog/deuda-tecnica-explicada-para-gerentes/): Lo que antes tomaba una semana ahora toma un mes. Qué es la deuda técnica y cómo decidir cuándo pagarla.
 - [Ocho indicadores de tecnología que una gerencia sí puede usar](https://nithios.com/blog/indicadores-de-tecnologia-para-la-gerencia/): Menos «99,9 % de disponibilidad» y más decisiones. Ocho indicadores de tecnología para la mesa de gerencia.
 - [Due diligence tecnológica: qué revisar antes de comprar o invertir](https://nithios.com/blog/due-diligence-tecnologica/): Antes de comprar una empresa, revisa también su software. Qué pedir, a quién entrevistar y qué puede cambiar el precio.
-- [Todo el blog](https://nithios.com/blog/) · [RSS](https://nithios.com/blog/rss.xml)
+- [Todo el blog](https://nithios.com/blog/): índice de artículos por tema (inteligencia artificial, seguridad y datos, costos y operación, y dirección de tecnología).
+- [RSS del blog](https://nithios.com/blog/rss.xml): canal con los artículos publicados.
 
 ## Herramientas
 
@@ -77,25 +79,25 @@ Artículos del equipo de Nithios que responden una pregunta concreta y enlazan l
 - [Plataforma logística para acero](https://nithios.com/portafolio/plataforma-logistica-acero/): plataforma logística de pedidos, rutas y despachos para una empresa de distribución de acero (nombre reservado por confidencialidad), "de la bodega a la obra": pedido → reserva → ruta → cargue → despacho → entrega con evidencia. Módulos: panel de control, pedidos, reservas, planeación logística, motor de rutas lógicas, parametrización de rutas y vehículos, optimización de cargue, bodegas WMS, inventario y conteos cíclicos, recepción y preparación de pedidos, despachos, seguimiento de ruta en mapa, app de conductores, evidencias (foto, firma y coordenadas), novedades y devoluciones, notificaciones, integraciones (simuladas), reportes e indicadores, auditoría y trazabilidad, usuarios y roles, maestros de clientes y productos (27 módulos, 241 historias de usuario). Seguridad: cierre de sesión por inactividad, bloqueo por intentos fallidos, política de contraseñas, permisos por módulo y acción. Estado: prototipo navegable de interfaz con datos de demostración.
 - [Plataforma de transporte audiovisual](https://nithios.com/portafolio/plataforma-transporte-audiovisual/): plataforma de operación de transporte especial para producciones audiovisuales (nombre de la empresa reservado por confidencialidad). Trece superficies y doce perfiles de acceso (coordinador operativo con torre de control, conductor, coordinador de trailers y equipos, coordinador de mantenimientos, personal sin vehículo, cliente/productora B2B, analistas de documentación, liquidación y contable, tesorería, gerencia y administrador). Cubre asignación de servicios, jornadas en campo con firma del responsable en set, trailers, taller, aliados y documentación, liquidación, frente financiero, tesorería con dispersión de pagos, reportes y parámetros. Tema claro y oscuro, escritorio y móvil. Estado: prototipo navegable de interfaz con datos de demostración.
 - [Krystal](https://nithios.com/portafolio/krystal/): aplicación web responsive para la gestión de consultorios psicológicos y la atención remota: agendamiento de citas con calendario, videollamadas integradas (WebRTC), gestión de pacientes e historia clínica, usuarios, roles y permisos granulares, dashboards por rol (administrador, terapeuta, recepcionista), español e inglés, preparada para Android e iOS con Capacitor. Stack: React, TypeScript, Tailwind CSS, Node.js, Express, Prisma, PostgreSQL, WebRTC y Socket.io. Seguridad: JWT, rate limiting, cabeceras de seguridad, validación y sanitización.
-- [Portafolio completo](https://nithios.com/portafolio/)
+- [Portafolio completo](https://nithios.com/portafolio/): todos los casos, con el estado de cada uno (en línea, producto con demostración o prototipo navegable).
 
 ## Preguntas frecuentes (respuestas breves)
 
 - ¿Qué hace Nithios? Consultoría tecnológica para que las empresas adopten tecnología y mejoren sus procesos, y desarrollo de software a medida con nuevas tecnologías.
 - ¿Dónde trabaja Nithios? Se dirige desde Medellín y trabaja con empresas de toda Colombia, de forma remota.
-- ¿Quién lidera Nithios? Jonathan Osorio Correa, Ingeniero de Sistemas (Universidad Salazar y Herrera) y Especialista en Gerencia de TI (Universidad Pontificia Bolivariana), CTO y líder de innovación radicado en Medellín, con casi 20 años de experiencia en retail, educación y servicios. Resultados de su trayectoria: más de 45 % de mejora en eficiencia con la migración de un ERP, reducción del 36 % mensual en costos de nube Kubernetes, más de 40 % de incremento en ventas con una app B2B y 35 % más de ROI en canales digitales de telecomunicaciones. Ha sido miembro de la junta directiva de la Asociación Drupal Colombia. Marcos: ITIL, COBIT, TOGAF, Scrum, DevOps. Idiomas: español e inglés.
+- ¿Quién lidera Nithios? Jonathan Osorio Correa, CEO y Fundador. Tiene casi 20 años de experiencia, con trayectoria como CTO (director de tecnología) y líder de innovación en organizaciones de retail, educación y servicios. Es Ingeniero de Sistemas (Universidad Salazar y Herrera) y Especialista en Gerencia de TI (Universidad Pontificia Bolivariana), y está radicado en Medellín. Resultados de su trayectoria: más de 45 % de mejora en eficiencia con la migración de un ERP, reducción del 36 % mensual en costos de nube Kubernetes, más de 40 % de incremento en ventas con una app B2B y 35 % más de ROI en canales digitales de telecomunicaciones. Ha sido miembro de la junta directiva de la Asociación Drupal Colombia. Marcos: ITIL, COBIT, TOGAF, Scrum, DevOps. Idiomas: español e inglés.
 - ¿Qué formación y certificaciones tiene Jonathan Osorio? Es Ingeniero de Sistemas, Especialista en Gerencia de TI, Tecnólogo y Técnico en Sistemas. Certificaciones: Scrum Master Accredited Certification (SMAC) y Scrum Product Owner Accredited Certification (SPOAC), International Scrum Institute; Scrum Fundamentals Certified (SFC), SCRUMstudy; Data Cabling System (cableado estructurado y redes), Furukawa; cursos de Base de Datos NoSQL y ChatGPT Empresarial, Platzi.
 - ¿Cuánto cuesta un proyecto? Depende del alcance; Nithios prepara una propuesta a la medida de cada caso. No publica precios genéricos.
 - ¿Cómo contactar a Nithios? Por WhatsApp al +57 305 302 7559.
-- [Todas las preguntas frecuentes](https://nithios.com/preguntas-frecuentes/)
+- [Todas las preguntas frecuentes](https://nithios.com/preguntas-frecuentes/): respuestas sobre Nithios, consultoría, desarrollo y forma de trabajo.
 
 ## Empresa
 
-- [Jonathan Osorio Correa, CEO y Fundador](https://nithios.com/jonathan-osorio/)
-- [Contacto](https://nithios.com/contacto/)
-- [Política de privacidad](https://nithios.com/politica-de-privacidad/)
+- [Jonathan Osorio Correa, CEO y Fundador](https://nithios.com/jonathan-osorio/): perfil ejecutivo, resultados, trayectoria, formación, certificaciones y disponibilidad para juntas directivas.
+- [Contacto](https://nithios.com/contacto/): formulario que abre WhatsApp con el mensaje escrito y pasos de lo que ocurre después de escribir.
+- [Política de privacidad](https://nithios.com/politica-de-privacidad/): qué datos se tratan, uso de cookies de analítica con consentimiento y derechos del titular.
 
 ## Optional
 
-- [Contenido completo en Markdown (llms-full.txt)](https://nithios.com/llms-full.txt): todas las páginas de servicio, guías, portafolio, CEO y preguntas frecuentes en un solo archivo, generado en cada publicación.
-- [Mapa del sitio](https://nithios.com/sitemap-index.xml)
+- [Contenido completo en Markdown (llms-full.txt)](https://nithios.com/llms-full.txt): todas las páginas de servicio, guías, blog, portafolio, CEO y preguntas frecuentes en un solo archivo, generado en cada publicación.
+- [Mapa del sitio](https://nithios.com/sitemap-index.xml): todas las URL indexables con sus imágenes, en XML.

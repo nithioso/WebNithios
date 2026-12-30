@@ -4,7 +4,7 @@
  * desde src/data/servicios/<slug>.ts (tipo ServicePage). La página aporta BaseLayout (SEO/JSON-LD).
  * <ServicePageContent page={p} breadcrumbs={crumbs} />
  * Orden: hero → qué es → (perfil, si `sections.profile`) → (modalidades, si `sections.modalities`) → para quién → problemas → qué incluye → señales → proceso → entregables (+ tecnologías)
- *        → cuándo NO conviene → casos → guías → FAQ → recorrido (antes/junto/después) → CTA.
+ *        → cuándo NO conviene → casos → guías → blog → FAQ → recorrido (antes/junto/después) → CTA.
  */
 import PageHero from './PageHero.astro';
 import ServiceHeroArt from './ServiceHeroArt.astro';
@@ -12,6 +12,8 @@ import Section from './Section.astro';
 import Card from './Card.astro';
 import ProjectCard from './ProjectCard.astro';
 import GuideCard from './GuideCard.astro';
+import PostCard from './PostCard.astro';
+import { postsForService } from '@/lib/blog';
 import FaqList from './FaqList.astro';
 import CtaBand from './CtaBand.astro';
 import Button from './Button.astro';
@@ -42,6 +44,7 @@ const relatedServices = serviceLinks((p.related.services ?? []).filter((x) => x 
 const guides = await guideLinks(p.related.guides);
 const projects = projectLinks(p.related.projects);
 const firstGuide = guides[0];
+const posts = await postsForService(p.slug);
 
 /* Bento de 6 columnas sin huecos según la cantidad de ítems (la primera tarjeta, dorada, es la más ancha). */
 const bento: Record<number, string[]> = {
@@ -318,6 +321,24 @@ const moreLinks: { label: string; href: string; icon: IconName }[] = [
       <Fragment slot="actions">
         <Button href="/guias/" variant="link" iconRight="arrow-right">
           Ver todas las guías
+        </Button>
+      </Fragment>
+    </Section>
+  )
+}
+
+<!-- Artículos del blog que citan este servicio en `relatedServices` (automático) -->
+{
+  posts.length > 0 && (
+    <Section id="blog" eyebrow="Blog" title="Artículos relacionados" titleSize="md" spacing="sm">
+      <div class:list={['grid gap-6', gridFor(posts.length)]}>
+        {posts.map((post, i) => (
+          <PostCard post={post} revealDelay={i * 90} />
+        ))}
+      </div>
+      <Fragment slot="actions">
+        <Button href="/blog/" variant="link" iconRight="arrow-right">
+          Ver todo el blog
         </Button>
       </Fragment>
     </Section>

@@ -154,7 +154,7 @@ Seo: `title`, `description`, `path`, `ogImage?`, `ogImageAlt?`, `ogImageWidth?`/
 - **ServiceHeroArt** — tile de vidrio con borde dorado (ícono + entregables reales) para el `aside` de PageHero. Props: `items: {icon, title, points}[]`, `pointsLabel?`, `maxPoints?` (por defecto 5 con una tarjeta, 3 con varias).
 - **PortfolioShowcase** — fila de proyecto en /portafolio/ (alterna lado por `index`). Props: `project`, `index?`, `headingLevel?`, `class?`.
 - **ServicePageContent** — cuerpo completo de un servicio específico (hero → qué es → perfil opcional (`sections.profile`, p. ej. Jonathan para la junta) → modalidades opcionales (`sections.modalities`, tarjetas con «Cuándo conviene») → para quién → problemas → qué incluye (bento sin huecos 3–7)
-  → señales → proceso → entregables (+ tecnologías) → cuándo NO conviene → casos → guías → FAQ → «Antes, durante y después» (`recorridos.ts › serviceJourneys`) → CtaBand). Props: `page: ServicePage`, `breadcrumbs`.
+  → señales → proceso → entregables (+ tecnologías) → cuándo NO conviene → casos → guías → artículos del blog (`postsForService`, automático por `relatedServices`, máx. 2) → FAQ → «Antes, durante y después» (`recorridos.ts › serviceJourneys`) → CtaBand). Props: `page: ServicePage`, `breadcrumbs`.
   Rejillas sin huérfanas con `gridFor(n)`/`gridFor2(n)` de `src/lib/grid.ts` (5 ítems → 3 + 2 anchas en lg). Señales = situaciones hipotéticas
   (eyebrow «¿Te suena?», ícono `check-circle`, SIN comillas «»: nunca deben parecer testimonios). Problemas: carrusel en móvil (`data-scroller`).
   `whatIs.paragraphs` y las respuestas de FAQ admiten enlaces internos `[texto](/ruta/)` (`linkifyHtml` de `src/lib/text.ts`).
