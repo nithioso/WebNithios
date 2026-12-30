@@ -8,6 +8,9 @@ import PageHero from '@/components/PageHero.astro';
 import Section from '@/components/Section.astro';
 import GuideCard from '@/components/GuideCard.astro';
 import CtaBand from '@/components/CtaBand.astro';
+import NeedsList from '@/components/NeedsList.astro';
+import SocialLinks from '@/components/SocialLinks.astro';
+import { quoteToolLink } from '@/data/site';
 import { guidesHub as hub } from '@/data/guias';
 import { getGuides, guidePath } from '@/lib/guias';
 import { guideLinks } from '@/lib/enlaces';
@@ -70,5 +73,11 @@ const restSpan = (i: number) => {
     )
   }
 
-  <CtaBand title={hub.cta.title} text={hub.cta.text} message={hub.whatsappMessage} secondary={{ label: 'Ver servicios', href: '/servicios/' }} />
+  <Section id="servicios" spacing="md" ariaLabel="Servicios según tu necesidad">
+    <NeedsList headingLevel="h2" title="¿Ya sabes qué quieres resolver?" />
+  </Section>
+
+  <SocialLinks variant="band" />
+
+  <CtaBand title={hub.cta.title} text={hub.cta.text} message={hub.whatsappMessage} secondary={quoteToolLink} />
 </BaseLayout>

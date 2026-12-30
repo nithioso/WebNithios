@@ -15,6 +15,7 @@ import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
 import Reveal from '@/components/Reveal.astro';
 import ServiceHeroArt from '@/components/ServiceHeroArt.astro';
+import ServiceRoutes from '@/components/ServiceRoutes.astro';
 import GuidesBlock from '@/components/GuidesBlock.astro';
 import { cities, coverage, quoteToolLink } from '@/data/site';
 import { services, getService } from '@/data/services';
@@ -189,6 +190,9 @@ const og = await pageOgImage('/servicios/');
     )
   }
 
+  <!-- Rutas combinadas (src/data/recorridos.ts › routes) -->
+  <ServiceRoutes />
+
   <!-- Camino completo -->
   <Section
     id="camino"
@@ -228,7 +232,7 @@ const og = await pageOgImage('/servicios/');
         id="casos"
         eyebrow="Portafolio"
         title="Software que diseñamos y desarrollamos."
-        intro="Ejemplos de plataformas que Nithios ha diseñado y desarrollado: comercio internacional y atención psicológica remota."
+        intro="Proyectos diseñados y desarrollados por Nithios. En cada caso indicamos si está en línea o si es un prototipo con datos de demostración."
         tone="raised"
       >
         <div class="grid gap-6 md:grid-cols-2">

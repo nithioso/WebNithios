@@ -47,6 +47,12 @@ export const socialProfiles = [
   { label: 'YouTube', href: 'https://www.youtube.com/@Nithios' },
 ] as const;
 
+/** Textos por defecto de la franja de redes (SocialLinks variant="band"). */
+export const socialBand = {
+  title: 'Sigue a Nithios',
+  text: 'Encuéntranos en nuestras redes oficiales. Para hablar de tu proyecto, el canal directo es WhatsApp.',
+} as const;
+
 /**
  * Genera un enlace de WhatsApp con mensaje prellenado y codificado.
  * @example waLink('Hola, quiero una consultoría tecnológica')

@@ -154,7 +154,7 @@ Seo: `title`, `description`, `path`, `ogImage?`, `ogImageAlt?`, `ogImageWidth?`/
 - **ServiceHeroArt** — tile de vidrio con borde dorado (ícono + entregables reales) para el `aside` de PageHero. Props: `items: {icon, title, points}[]`, `pointsLabel?`, `maxPoints?` (por defecto 5 con una tarjeta, 3 con varias).
 - **PortfolioShowcase** — fila de proyecto en /portafolio/ (alterna lado por `index`). Props: `project`, `index?`, `headingLevel?`, `class?`.
 - **ServicePageContent** — cuerpo completo de un servicio específico (hero → qué es → perfil opcional (`sections.profile`, p. ej. Jonathan para la junta) → modalidades opcionales (`sections.modalities`, tarjetas con «Cuándo conviene») → para quién → problemas → qué incluye (bento sin huecos 3–7)
-  → señales → proceso → entregables (+ tecnologías) → cuándo NO conviene → casos → guías → FAQ → relacionados → CtaBand). Props: `page: ServicePage`, `breadcrumbs`.
+  → señales → proceso → entregables (+ tecnologías) → cuándo NO conviene → casos → guías → FAQ → «Antes, durante y después» (`recorridos.ts › serviceJourneys`) → CtaBand). Props: `page: ServicePage`, `breadcrumbs`.
   Rejillas sin huérfanas con `gridFor(n)`/`gridFor2(n)` de `src/lib/grid.ts` (5 ítems → 3 + 2 anchas en lg). Señales = situaciones hipotéticas
   (eyebrow «¿Te suena?», ícono `check-circle`, SIN comillas «»: nunca deben parecer testimonios). Problemas: carrusel en móvil (`data-scroller`).
   `whatIs.paragraphs` y las respuestas de FAQ admiten enlaces internos `[texto](/ruta/)` (`linkifyHtml` de `src/lib/text.ts`).
@@ -163,6 +163,11 @@ Seo: `title`, `description`, `path`, `ogImage?`, `ogImageAlt?`, `ogImageWidth?`/
 - **Página de guía** (`pages/guias/[slug].astro`): hero `size="md"` con meta (autor Nithios, fechas, minutos), bloque «Respuesta corta» (`gold-ring glass-strong`),
   índice de contenidos (móvil: `<details>`; ≥lg: lateral fijo con `aria-current` de la sección visible), prosa `.prose-guia`, FAQ, nota editorial, relacionados, CtaBand.
   El título del índice lateral es un `<p>` (no h2) y su CTA es `variant="outline"` (máx. 1–2 acentos dorados por vista). /guias/ usa bento de 6 columnas sin huecos.
+- **SocialLinks** — redes oficiales desde `site.ts › socialProfiles`, solo texto (sin logos de terceros). Props: `variant?: 'pills'|'band'|'plain'` (`band` = franja con título, una por página, antes de CtaBand; `plain` = footer y menú móvil), `id?`, `title?`, `text?`, `class?`.
+- **ShareLinks** — compartir por LinkedIn, WhatsApp o Facebook con enlaces normales, sin JS ni SDK. Props: `path`, `title`, `label?`, `class?`.
+- **OfferInline** — tarjeta de servicio dentro de un artículo, entre dos `<h2>` (`lib/guias.ts › splitAtMiddleHeading`). Props: `offer: GuideOffer`, `class?`. Con `quote: true` lleva al cotizador y deja el servicio como segundo enlace.
+- **NeedsList** — «¿Qué necesitas resolver?»: situación del visitante → servicio específico (home, `/guias/`, `/contacto/`). Props: `headingLevel?`, `title?`, `intro?`, `class?`.
+- **ServiceRoutes** — cuatro rutas de tres servicios encadenados (`/servicios/`). Props: `id?`, `tone?`.
 - **KrystalMockup** — ilustración CSS rotulada «Ilustración conceptual» (no es captura). Props: `class?`.
 - **ItsmMockup** — ilustración CSS del caso «Software ITSM y mesa de servicio» (tablero de casos por estado y prioridad, ficha de incidente con historial, inventario ligado a casos), rotulada «Ilustración conceptual», sin textos ni datos. Props: `class?`.
 

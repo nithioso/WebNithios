@@ -43,6 +43,7 @@ src/
 
 ### Enlazado interno (automático)
 - Home: tarjetas de línea + lista «Servicios específicos» (`servicePages`) + bloque de guías (`GuidesBlock set="home"`).
+- Venta cruzada y recorridos: `src/data/recorridos.ts` alimenta home, `/servicios/`, servicios específicos, guías, FAQ, contacto y `/jonathan-osorio/`.
 - `/servicios/` y páginas de línea: servicios específicos de la línea + `GuidesBlock` (slugs en `src/data/guias.ts › featuredGuides`).
 - Caso de portafolio: sección «Servicios relacionados» desde `projects.ts › relatedServicePages`.
 - Servicio específico ↔ guía: `related` del `.ts` y `relatedServices`/`relatedGuides` del frontmatter. Footer: todos los servicios + Guías + Cotizador de software + redes (`site.ts › socialProfiles`).

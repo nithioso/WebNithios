@@ -4,7 +4,7 @@
  * desde src/data/servicios/<slug>.ts (tipo ServicePage). La página aporta BaseLayout (SEO/JSON-LD).
  * <ServicePageContent page={p} breadcrumbs={crumbs} />
  * Orden: hero → qué es → (perfil, si `sections.profile`) → (modalidades, si `sections.modalities`) → para quién → problemas → qué incluye → señales → proceso → entregables (+ tecnologías)
- *        → cuándo NO conviene → casos → guías → FAQ → servicios relacionados → CTA.
+ *        → cuándo NO conviene → casos → guías → FAQ → recorrido (antes/junto/después) → CTA.
  */
 import PageHero from './PageHero.astro';
 import ServiceHeroArt from './ServiceHeroArt.astro';
@@ -18,10 +18,12 @@ import Button from './Button.astro';
 import Icon from './Icon.astro';
 import Reveal from './Reveal.astro';
 import ScrollerSync from './ScrollerSync.astro';
-import { coverage } from '@/data/site';
+import { coverage, quoteToolLink } from '@/data/site';
+import { serviceJourneys, journeySection, journeyLabels } from '@/data/recorridos';
+import type { IconName } from '@/lib/icons';
 import { lineSlugByParent, lineLabels } from '@/data/mapa-contenido';
 import type { ServicePage } from '@/data/servicios';
-import { serviceLinks, guideLinks, projectLinks } from '@/lib/enlaces';
+import { serviceLink, serviceLinks, guideLinks, projectLinks } from '@/lib/enlaces';
 import { highlightHtml, linkifyHtml } from '@/lib/text';
 import { gridFor, gridFor2 } from '@/lib/grid';
 import type { Crumb } from '@/lib/schema';
@@ -51,7 +53,17 @@ const bento: Record<number, string[]> = {
 };
 const spanFor = (i: number, n: number) => bento[n]?.[i] ?? 'md:col-span-2';
 
-const relatedCards = [...lines, ...relatedServices];
+/* Recorrido (antes/junto/después) y, como enlaces compactos, las líneas y relacionados que no estén ya en él. */
+const journey = serviceJourneys[p.slug].flatMap((st) => {
+  const link = serviceLink(st.service);
+  return link ? [{ ...st, link }] : [];
+});
+const inJourney = new Set(journey.map((st) => st.link.slug));
+const moreLinks: { label: string; href: string; icon: IconName }[] = [
+  ...[...lines, ...relatedServices].filter((l) => !inJourney.has(l.slug)).map((l) => ({ label: l.name, href: l.path, icon: l.icon })),
+  ...(p.parent === 'consultoria' ? [] : [{ label: 'Cotizador de software', href: quoteToolLink.href, icon: 'clipboard' as const }]),
+  { label: 'Todos los servicios', href: '/servicios/', icon: 'grid' },
+];
 ---
 
 <PageHero
@@ -320,29 +332,50 @@ const relatedCards = [...lines, ...relatedServices];
   </Fragment>
 </Section>
 
-<!-- Línea madre + servicios relacionados -->
-<Section id="relacionados" eyebrow="Servicios relacionados" title="Sigue explorando" spacing="md">
-  <div class:list={['grid gap-5', gridFor(relatedCards.length)]}>
+<!-- Recorrido: servicios antes, junto y después (src/data/recorridos.ts) + el resto de relacionados como enlaces -->
+<Section id="relacionados" eyebrow={journeySection.eyebrow} title={journeySection.title} intro={journeySection.intro} spacing="md">
+  <ol class:list={['grid gap-5', gridFor(journey.length)]}>
     {
-      relatedCards.map((l, i) => (
-        <Card
-          tone={i === 0 ? 'gold' : 'outline'}
-          icon={l.icon}
-          eyebrow={l.isLine ? 'Línea de servicio' : 'Servicio'}
-          title={l.name}
-          text={l.summary}
-          href={l.path}
-          revealDelay={(i % 3) * 80}
-        >
-          <Fragment slot="footer">
-            <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gold-300" aria-hidden="true">
-              Conocer el servicio
-              <Icon name="arrow-right" size={16} class="transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
-          </Fragment>
-        </Card>
+      journey.map((st, i) => (
+        <li class="flex">
+          <Card
+            class="w-full"
+            tone={i === 0 ? 'gold' : 'outline'}
+            icon={st.link.icon}
+            eyebrow={journeyLabels[st.moment]}
+            title={st.link.name}
+            text={st.text}
+            href={st.link.path}
+            revealDelay={(i % 3) * 80}
+          >
+            <Fragment slot="footer">
+              <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gold-300" aria-hidden="true">
+                Conocer el servicio
+                <Icon name="arrow-right" size={16} class="transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </Fragment>
+          </Card>
+        </li>
       ))
     }
+  </ol>
+  <div class="mt-10" data-reveal>
+    <h3 class="font-medium text-pearl">{journeySection.moreLabel}</h3>
+    <ul class="mt-4 flex flex-wrap gap-3">
+      {
+        moreLinks.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium text-mist transition-colors hover:border-line-gold hover:text-gold-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+            >
+              <Icon name={l.icon} size={16} class="shrink-0 text-gold-400" />
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </Section>
 

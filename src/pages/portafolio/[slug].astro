@@ -10,6 +10,7 @@ import PageHero from '@/components/PageHero.astro';
 import Section from '@/components/Section.astro';
 import Card from '@/components/Card.astro';
 import CtaBand from '@/components/CtaBand.astro';
+import { quoteToolLink } from '@/data/site';
 import FaqList from '@/components/FaqList.astro';
 import Icon from '@/components/Icon.astro';
 import Button from '@/components/Button.astro';
@@ -360,6 +361,6 @@ const specs = [
     title={`¿Quieres una solución como ${inSentence}?`}
     text="Cuéntanos tu proceso y lo convertimos en software a la medida. Atendemos empresas en toda Colombia, de forma remota."
     message={p.whatsappMessage}
-    secondary={service ? { label: service.shortName, href: service.path } : { label: 'Ver servicios', href: '/servicios/' }}
+    secondary={quoteToolLink}
   />
 </BaseLayout>

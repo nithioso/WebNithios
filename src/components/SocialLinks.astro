@@ -1,0 +1,63 @@
+---
+/**
+ * Redes oficiales de Nithios (site.ts › socialProfiles), solo texto: sin logos de terceros.
+ * <SocialLinks />                              → fila de enlaces en píldora
+ * <SocialLinks variant="band" id="redes" />    → franja con título y texto (home, guías, contacto, Jonathan)
+ * <SocialLinks variant="plain" />              → enlaces sin borde (footer, menú móvil)
+ * Añadir una red = una entrada en socialProfiles. Los clics salen como `outbound_click` con el id de la sección.
+ */
+import Icon from './Icon.astro';
+import { site, socialProfiles, socialBand } from '@/data/site';
+
+interface Props {
+  variant?: 'pills' | 'band' | 'plain';
+  /** Solo `band`. */
+  id?: string;
+  title?: string;
+  text?: string;
+  class?: string;
+}
+
+const { variant = 'pills', id = 'redes', title = socialBand.title, text = socialBand.text, class: className } = Astro.props;
+const plain = variant === 'plain';
+const Wrapper = variant === 'band' ? 'section' : 'div';
+---
+
+<Wrapper
+  id={variant === 'band' ? id : undefined}
+  aria-labelledby={variant === 'band' ? `${id}-titulo` : undefined}
+  class:list={[variant === 'band' && 'container-x py-10 md:py-14', className]}
+>
+  <div class:list={variant === 'band' ? ['flex flex-col gap-6 rounded-(--radius-card) hairline bg-ink-900 p-7 md:flex-row md:items-center md:justify-between md:gap-10 md:p-9'] : []}>
+    {
+      variant === 'band' && (
+        <div class="max-w-xl">
+          <h2 id={`${id}-titulo`} class="text-xl font-semibold tracking-[-0.02em] text-pearl md:text-2xl">{title}</h2>
+          <p class="mt-2 leading-relaxed text-mist">{text}</p>
+        </div>
+      )
+    }
+    <ul class:list={['flex flex-wrap', plain ? 'gap-x-6' : 'gap-3', variant === 'band' && 'shrink-0']} aria-label={`Redes sociales de ${site.name}`}>
+      {
+        socialProfiles.map((s) => (
+          <li>
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={
+                plain
+                  ? 'footer-link'
+                  : 'inline-flex min-h-11 items-center gap-2 rounded-full border border-line-gold px-4 text-sm font-medium text-gold-200 transition-colors hover:border-gold-400 hover:text-gold-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400'
+              }
+            >
+              {s.label}
+              {!plain && <Icon name="arrow-up-right" size={16} />}
+              <span class="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Wrapper>
