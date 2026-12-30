@@ -39,11 +39,12 @@ export const site = {
 
 /**
  * Perfiles oficiales de la marca, abiertos por el usuario (dic 2026). Alimentan el footer, `organization().sameAs` y /llms-full.txt.
- * Solo URL confirmadas. Falta Facebook: la página existe, pero su URL no está confirmada (docs/PENDIENTES.md).
+ * Solo URL confirmadas. Facebook aún no tiene nombre de usuario: si lo crea, cambiar aquí y en public/llms.txt.
  */
 export const socialProfiles = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/nithios' },
   { label: 'Instagram', href: 'https://www.instagram.com/somosnithios/' },
+  { label: 'Facebook', href: 'https://www.facebook.com/people/Nithios/61597985982227/' },
   { label: 'YouTube', href: 'https://www.youtube.com/@Nithios' },
 ] as const;
 

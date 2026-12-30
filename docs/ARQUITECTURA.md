@@ -11,6 +11,7 @@ scripts/verify-images.mjs           npm run verify:images: auditoría de og:imag
 scripts/verify-links.mjs            npm run verify:links: enlaces internos (existencia, slash final, anclas) sobre dist/
 scripts/verify-seo.mjs              npm run verify:seo: metadatos, OG (og:description ≤ 125), JSON-LD, sitemap, robots, llms y enlazado (dist/ o --remote=URL)
 scripts/verify-analytics.mjs        npm run verify:analytics: GTM + Consent Mode (orden del dataLayer ejecutando el módulo publicado, carga diferida, hosts, CSP, sin «sin cookies»)
+scripts/clean-drafts.mjs postbuild: retira de dist las imágenes OG de los artículos en borrador
 scripts/csp-hashes.mjs   postbuild: verifica los hashes sha256 de los <script is:inline> contra la CSP de public/.htaccess; falla el build si falta alguno
 design/logo/            exploración y logo oficial K «NTOS en sello» (DECISION.md, v3/ntos-sello/ → final/*.svg → npm run brand; v2/, v3/ y monograma/ = archivo)
 design/brand-kit/       kit gráfico descargable (npm run kit, LEEME.md)
