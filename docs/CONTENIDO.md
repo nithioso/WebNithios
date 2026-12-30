@@ -208,3 +208,20 @@ npm run verify:seo          # metadatos, og:description ≤ 125, JSON-LD, sitema
 
 Al terminar todas las páginas: añadirlas a `public/llms.txt` y a la tabla de keywords de `docs/SEO-GEO.md`.
 Mira la OG generada a tamaño completo y a ~400 px: titular y botón deben leerse (la CTA en la imagen no la verifica ningún script).
+
+## 9. Blog — `src/content/blog/<slug>.md`
+
+Blog ≠ guía. La **guía** es la dueña de una intención amplia («qué es», «cuánto cuesta», «cómo elegir»). El **artículo** responde una
+pregunta concreta o un problema puntual y enlaza a la guía o al servicio dueño. Antes de escribir, revisa la tabla de intenciones de
+docs/SEO-GEO.md: si una guía ya responde la pregunta, amplía la guía.
+
+1. Registra el slug en `mapa-contenido.ts › blogSlugs` y crea el `.md` (esquema en `content.config.ts`; el build falla si no cumple).
+2. Frontmatter propio: `category` (`ia`, `seguridad`, `operacion`, `direccion`), `summary` («En breve»), `sources` (mín. 1),
+   `relatedPosts` (2–3), `relatedServices` (1–3) y `disclaimer` en temas legales o tributarios. **Sin FAQ**: no aportan aquí.
+3. Cuerpo de 800–1.200 palabras, 6–9 `## `, con algo que el lector pueda usar hoy (tabla, lista, modelo o prueba). Evita que todos los
+   artículos tengan la misma estructura.
+4. **Fuentes**: solo páginas que se abrieron y leyeron. Toda cifra lleva enlace en el texto y la fuente va en `sources`. Di el año, el
+   país y quién la publica; si la publica quien vende el servicio, dilo.
+5. Tarjeta a mitad de texto: `recorridos.ts › blogOffers` (opcional; no va en artículos de emergencia).
+6. `npm run og -- --only=<slug>` y añade la línea en `public/llms.txt`. Índice, RSS, sitemap, JSON-LD y llms-full.txt son automáticos.
+7. Pocos y buenos: Google considera spam el contenido producido en masa sin valor. No publiques un artículo que solo repita lo que ya hay.

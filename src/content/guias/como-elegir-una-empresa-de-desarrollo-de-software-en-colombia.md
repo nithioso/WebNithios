@@ -96,7 +96,7 @@ El contrato debe dejar claro que **el software es tuyo** y que puedes seguir ade
 | Garantía y soporte | Qué errores se corrigen, por cuánto tiempo y en qué condiciones |
 | Terminación y transición | Cómo se entrega todo si la relación termina antes de tiempo |
 
-Este tipo de contrato tiene implicaciones legales y tributarias, así que conviene que lo revise un abogado. Tu tarea es asegurarte de que estos temas estén, no redactarlos.
+Este tipo de contrato tiene implicaciones legales y tributarias, así que conviene que lo revise un abogado. Tu tarea es asegurarte de que estos temas estén, no redactarlos. Si quieres entender qué presume la ley y para qué sirve el registro, lee [de quién es el software que pagaste](/blog/de-quien-es-el-software-y-como-registrarlo/).
 
 ## Señales de alerta al elegir un proveedor de software
 

@@ -164,3 +164,9 @@ La página `/jonathan-osorio/` oculta cada bloque mientras su campo esté vacío
 - [x] **Regla de conflicto de interés (servicio de junta):** el usuario eligió la versión flexible (nov 2026): el conflicto se declara y se maneja según las reglas de cada junta, sin ejemplos ni compromisos de exclusión de Nithios como proveedor.
 
 - [x] **Servicio de junta: presencial y remoto** (confirmado por el usuario, nov 2026); publicado en el paso «Rol y modalidad».
+
+## Blog (dic 2026)
+- [ ] Revisión de Jonathan de los 12 artículos y decisión sobre la firma (hoy autor = Organization Nithios).
+- [ ] Revisión legal o contable recomendada: Ley 1581, incidentes (SIC), propiedad del software (DNDA) y facturación electrónica (DIAN).
+- [ ] Revisar cada 6 meses fuentes y normas; las encuestas y cifras de 2026 envejecen. La guía de incidentes de la SIC es de 2020.
+- [ ] `publishedAt` es 2026-12-30: ajustarla si se publica en nithios.com otro día.

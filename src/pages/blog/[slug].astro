@@ -17,11 +17,16 @@ import WhatsAppButton from '@/components/WhatsAppButton.astro';
 import Icon from '@/components/Icon.astro';
 import { site } from '@/data/site';
 import { blogCategoryInfo } from '@/data/blog';
-import { wordCount, formatDate, isoDate, enhanceGuideHtml } from '@/lib/guias';
+import { wordCount, formatDate, isoDate, enhanceGuideHtml, splitAtMiddleHeading } from '@/lib/guias';
 import { getPosts, postLinks, postMinutes, postPath, type Post } from '@/lib/blog';
 import { serviceLinks, guideLinks } from '@/lib/enlaces';
 import { postOgImage } from '@/lib/images';
 import { article, ids, type Crumb } from '@/lib/schema';
+import OfferInline from '@/components/OfferInline.astro';
+import ShareLinks from '@/components/ShareLinks.astro';
+import SocialLinks from '@/components/SocialLinks.astro';
+import { blogOffers } from '@/data/recorridos';
+import type { BlogSlug } from '@/data/mapa-contenido';
 import { gridFor } from '@/lib/grid';
 
 export const getStaticPaths = (async () => {
@@ -39,7 +44,9 @@ const category = blogCategoryInfo[g.category];
 const path = postPath(post.id);
 const { headings } = await render(post);
 // HTML ya renderizado por el Content Layer (Markdown puro, sin componentes) + mejoras de tablas (data-label, roles).
-const bodyHtml = enhanceGuideHtml(post.rendered?.html ?? '');
+const html = enhanceGuideHtml(post.rendered?.html ?? '');
+const offer = blogOffers[post.id as BlogSlug];
+const [bodyStart, bodyEnd] = offer ? splitAtMiddleHeading(html) : [html, ''];
 
 if (headings.some((h) => h.depth === 1))
   throw new Error(`[blog] ${post.id}.md: no uses «# » (h1) en el cuerpo; el h1 es el title. Empieza en «## ».`);
@@ -156,7 +163,9 @@ const jsonLd = [
           )
         }
 
-        <div class="prose-guia mt-12 md:mt-14" set:html={bodyHtml} />
+        <div class="prose-guia mt-12 md:mt-14" set:html={bodyStart} />
+        {offer && <OfferInline offer={offer} />}
+        {bodyEnd && <div class="prose-guia" set:html={bodyEnd} />}
 
         <section class="mt-16 border-t border-line pt-10" aria-labelledby="fuentes-titulo">
           <h2 id="fuentes-titulo" class="text-xl font-semibold tracking-[-0.02em] text-pearl">Fuentes</h2>
@@ -173,7 +182,9 @@ const jsonLd = [
           </ul>
         </section>
 
-        <p class="mt-14 flex items-start gap-3 rounded-2xl border border-line p-5 text-sm leading-relaxed text-smoke">
+        <ShareLinks path={path} title={g.title} label="Comparte este artículo" class="mt-14 border-t border-line pt-8" />
+
+        <p class="mt-8 flex items-start gap-3 rounded-2xl border border-line p-5 text-sm leading-relaxed text-smoke">
           <Icon name="message" size={18} class="mt-0.5 shrink-0 text-gold-400" />
           <span>
             Artículo publicado por {site.name}, empresa de tecnología colombiana de consultoría tecnológica y desarrollo de software a medida.
@@ -267,6 +278,8 @@ const jsonLd = [
       </Section>
     )
   }
+
+  <SocialLinks variant="band" title="Sigue leyendo en nuestras redes" />
 
   <CtaBand
     title="¿Lo aterrizamos a tu empresa?"
