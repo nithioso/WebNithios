@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "node scripts/csp-hashes.mjs",
+    "postbuild": "node scripts/csp-hashes.mjs && node scripts/clean-drafts.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "brand": "node scripts/generate-brand-assets.mjs && node scripts/generate-og-images.mjs",

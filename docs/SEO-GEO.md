@@ -228,7 +228,7 @@ prometer un puesto ni una cita.
 **Acciones fuera del sitio (usuario):**
 - [ ] Google Search Console (propiedad de dominio por DNS) + enviar sitemap + solicitar indexación de las URL nuevas (junta directiva) y de las cambiadas.
 - [ ] Bing Webmaster Tools (importar desde GSC) + IndexNow tras cada despliegue.
-- [x] Perfiles de LinkedIn, Instagram y YouTube en `sameAs` (`site.ts › socialProfiles`); falta la URL de Facebook. Perfil de Empresa de Google: SOLO si hay atención presencial; un negocio que atiende únicamente en línea no califica (support.google.com/business/answer/13763036).
+- [x] Perfiles de LinkedIn, Instagram, Facebook y YouTube en `sameAs` (`site.ts › socialProfiles`). Perfil de Empresa de Google: SOLO si hay atención presencial; un negocio que atiende únicamente en línea no califica (support.google.com/business/answer/13763036).
 - [ ] Enlaces de calidad: perfil de Jonathan en LinkedIn enlazando a nithios.com y a `/servicios/miembro-de-junta-directiva-tecnologia/`; directorios
   serios del sector (cámaras de comercio, gremios TI) con NAP idéntico: «Nithios · WhatsApp +57 305 302 7559 · Colombia (dirigida desde Medellín)».
 - [ ] Publicar contenido propio de forma regular (guías nuevas) y compartirlo; pedir menciones a aliados reales.
