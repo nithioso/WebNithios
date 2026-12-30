@@ -61,6 +61,23 @@ const columns = [
         <div class="mt-8">
           <WhatsAppButton message={whatsappMessage} location="footer" />
         </div>
+        <ul class="mt-6 flex flex-wrap gap-x-6" aria-label="Redes sociales de Nithios">
+          {
+            site.social.map((s) => (
+              <li>
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-11 items-center text-[0.9375rem] text-mist hover:text-gold-200"
+                >
+                  {s.name}
+                  <span class="sr-only">(se abre en una pestaña nueva)</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
 
       <nav aria-label="Pie de página" class="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-6">

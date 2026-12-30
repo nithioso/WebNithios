@@ -53,6 +53,7 @@ export function organization(): JsonLd {
     },
     image: absoluteUrl(site.defaultOgImage),
     founder: { '@id': ids.person },
+    sameAs: site.social.map((s) => s.url),
     areaServed,
     knowsLanguage: ['es-CO'],
     telephone: site.whatsapp.e164,

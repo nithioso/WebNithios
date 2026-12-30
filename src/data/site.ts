@@ -35,6 +35,12 @@ export const site = {
     display: '+57 305 302 7559',
     defaultMessage: 'Hola Nithios, quiero hablar sobre un proyecto de tecnología para mi empresa.',
   },
+  /** Perfiles oficiales confirmados (footer, `sameAs` de Organization y llms-full.txt). Repetir a mano en public/llms.txt. */
+  social: [
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/nithios/' },
+    { name: 'Instagram', url: 'https://www.instagram.com/somosnithios/' },
+    { name: 'YouTube', url: 'https://www.youtube.com/@Nithios' },
+  ],
 } as const;
 
 /**

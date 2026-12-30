@@ -42,6 +42,7 @@ export const GET: APIRoute = async () => {
       'Sin dirección física publicada; atención 100 % remota',
       `CEO y Fundador: ${ceo.fullName} (${absoluteUrl(ceo.path)})`,
       `Contacto: WhatsApp ${site.whatsapp.display}`,
+      `Perfiles oficiales: ${site.social.map((s) => `${s.name} ${s.url}`).join(' · ')}`,
       'Precios: no publica precios genéricos; cada propuesta se ajusta al alcance del caso',
       'Privacidad: analítica con Google Analytics (vía Google Tag Manager) solo si el visitante la acepta; sin publicidad',
     ]),

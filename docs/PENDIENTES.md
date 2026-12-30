@@ -94,7 +94,7 @@ La página `/jonathan-osorio/` oculta cada bloque mientras su campo esté vacío
 - [ ] ¿Dominio público del caso de comercio internacional / Krystal? Si existe, añadir campo opcional `url` en `projects.ts` (el marco de navegador hoy muestra solo el nombre).
 - [x] Logo definitivo: K · «NTOS en sello» (elegido por el usuario; reemplaza a G «Ligadura NT», archivado en design/logo/v2/nt-ligadura/; design/logo/DECISION.md). Integrado en sitio, favicon/íconos, OG y kit gráfico. Pendiente solo la búsqueda de marca (abajo).
   Límites conocidos: la S se descubre desde ~64 px; a 32 px aguantan N, T y el anillo (con corte óptico); a 16 px es una moneda con una marca oscura. La pieza de luz en «C» podría leerse como «C·NT» o ©.
-- [ ] Razón social / NIT, correo, redes sociales (no publicar hasta confirmar).
+- [ ] Razón social / NIT, correo (no publicar hasta confirmar).
 - [ ] Política de propiedad intelectual y entrega de código fuente (para FAQ).
 - [ ] Responsable y datos de contacto para la política de privacidad (Ley 1581 de 2012).
 - [ ] Horario de atención por WhatsApp.
@@ -117,8 +117,8 @@ La página `/jonathan-osorio/` oculta cada bloque mientras su campo esté vacío
 - [ ] **Revisión del CEO antes de producción** de las 6 guías (`src/content/guias/`) y de los 6 servicios específicos (`src/data/servicios/`):
   exactitud, tono y que no prometan nada que Nithios no ofrezca. Decidir si las guías se firman con su nombre (hoy autor = Organization
   Nithios; si las firma, cambiar `author` en `article()` de `src/lib/schema.ts` a `{ '@id': ids.person }` y mostrar la firma en la plantilla).
-- [ ] **Perfiles de empresa para `sameAs`**: página de empresa en LinkedIn y Perfil de Negocio de Google (sin dirección). Cuando existan,
-  añadirlos a `organization().sameAs` y a `public/llms.txt`. No inventar URL.
+- [x] **Perfiles de empresa** (dic 2026): LinkedIn, Instagram y YouTube en `site.ts › social` → footer, `organization().sameAs` y `llms-full.txt`; en `public/llms.txt` van a mano.
+- [ ] Facebook: la página existe, falta su URL pública confirmada; al tenerla, añadirla a `site.ts › social` y a `public/llms.txt`.
 - [ ] Confirmar como servicios propios los 5 nuevos (IA, automatización, apps móviles, plataformas web, modernización): la UI ya los publica.
 - [ ] **Contenido de Search Console (dic 2026):** revisión del CEO de las 3 guías nuevas (`que-es-un-cto`, `cuanto-cuesta-desarrollar-una-app-en-colombia`,
   `como-publicar-y-distribuir-una-app-movil`), del cotizador (`src/data/cotizador.ts`) y de los cambios de title/h1/intro en `cto-externo` y
