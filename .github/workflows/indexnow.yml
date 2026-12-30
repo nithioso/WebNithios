@@ -1,0 +1,31 @@
+# Avisa a los buscadores de IndexNow (Bing y otros) tras un despliegue en producción. Manual: el despliegue no sale de GitHub.
+name: Avisar a buscadores (IndexNow)
+
+on:
+  workflow_dispatch:
+    inputs:
+      rutas:
+        description: 'Rutas nuevas o cambiadas separadas por espacio (/guias/x/), o --all la primera vez'
+        required: true
+      prueba:
+        description: 'Solo comprobar, sin enviar'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: node scripts/indexnow.mjs "$RUTAS" ${PRUEBA:+--dry-run}
+        env:
+          RUTAS: ${{ inputs.rutas }}
+          PRUEBA: ${{ inputs.prueba && '1' || '' }}

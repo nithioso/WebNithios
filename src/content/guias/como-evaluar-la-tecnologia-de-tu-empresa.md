@@ -60,7 +60,7 @@ Incluye las hojas de cálculo que sostienen procesos críticos y las herramienta
 
 ## Paso 2: revisa seis frentes con esta lista
 
-Recorre la lista con las personas que trabajan en cada proceso y responde «sí», «no» o «no sabemos». Un «no sabemos» es un hallazgo: anótalo.
+Recorre la lista con las personas que trabajan en cada proceso y responde «sí», «no» o «no sabemos». Un «no sabemos» es un hallazgo: anótalo. Para trabajarla en reunión, usa la [lista para imprimir o llenar en el celular](/guias/como-evaluar-la-tecnologia-de-tu-empresa/lista-para-imprimir/), que ya trae el inventario y las prioridades.
 
 ### Apoyo al negocio
 

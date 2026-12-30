@@ -7,7 +7,7 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import WhatsAppButton from './WhatsAppButton.astro';
 import SocialLinks from './SocialLinks.astro';
-import { site, cities, coverage, legalNav, waLink } from '@/data/site';
+import { site, cities, coverage, legalNav, waLink, contactChannels } from '@/data/site';
 import { services } from '@/data/services';
 import { servicePages, servicePagePath } from '@/data/servicios';
 import { sortedProjects } from '@/data/projects';
@@ -103,6 +103,15 @@ const columns = [
           {site.whatsapp.display}
           <span class="sr-only">(WhatsApp, se abre en una pestaña nueva)</span>
         </a>
+        {
+          contactChannels.filter((ch) => ch.id !== 'whatsapp').map((ch) => (
+            <a href={ch.href} class="flex min-h-11 items-center gap-2 text-[0.9375rem] text-mist hover:text-gold-200" {...(ch.id === 'booking' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+              <Icon name={ch.id === 'booking' ? 'calendar' : 'message'} size={18} class="text-gold-400" />
+              {ch.text}
+              {ch.id === 'booking' && <span class="sr-only">(se abre en una pestaña nueva)</span>}
+            </a>
+          ))
+        }
       </div>
     </div>
 

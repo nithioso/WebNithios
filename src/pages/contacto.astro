@@ -14,7 +14,7 @@ import SocialLinks from '@/components/SocialLinks.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
 import Reveal from '@/components/Reveal.astro';
-import { site, cities, waLink, quoteToolLink } from '@/data/site';
+import { site, cities, waLink, quoteToolLink, contactChannels } from '@/data/site';
 import { services } from '@/data/services';
 import { contactPage as c } from '@/data/contact';
 import { ids, type Crumb } from '@/lib/schema';
@@ -56,6 +56,16 @@ const og = await pageOgImage('/contacto/');
       <a href={waLink(c.whatsappMessage)} target="_blank" rel="noopener noreferrer" data-wa-location="contacto-canal" class="link-underline text-base font-medium text-pearl">
         {site.whatsapp.display}
       </a>
+      {/* Correo y agenda: aparecen solos al llenar site.email / site.bookingUrl. */}
+      {contactChannels.filter((ch) => ch.id !== 'whatsapp').map((ch) => (
+        <span class="inline-flex items-center gap-x-3">
+          <span>{ch.label}</span>
+          <a href={ch.href} class="link-underline text-base font-medium text-pearl" {...(ch.id === 'booking' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            {ch.text}
+            {ch.id === 'booking' && <span class="sr-only"> (se abre en una pestaña nueva)</span>}
+          </a>
+        </span>
+      ))}
     </p>
   </PageHero>
 
@@ -145,7 +155,7 @@ const og = await pageOgImage('/contacto/');
     </ul>
     <div class="mt-12 grid gap-5 md:grid-cols-3">
       <Card tone="solid" icon="globe" title="100 % remoto" text="Reuniones, revisiones y entregas en línea. Trabajas con nosotros desde tu oficina, en cualquier ciudad." revealDelay={0} />
-      <Card tone="solid" icon="whatsapp" title="Un canal directo" text="Hablas por WhatsApp directamente con Nithios, sin intermediarios ni correos que se pierden en una bandeja." revealDelay={100} />
+      <Card tone="solid" icon="whatsapp" title="Un canal directo" text="Hablas directamente con Nithios, sin intermediarios ni formularios que se pierden en una bandeja." revealDelay={100} />
       <Card tone="solid" icon="shield" title="Tus datos, cuidados" text="Sin publicidad, y la analítica solo con tu permiso. De ti solo conocemos lo que decides contarnos por WhatsApp." revealDelay={200} />
     </div>
   </Section>

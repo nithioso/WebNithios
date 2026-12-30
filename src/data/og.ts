@@ -21,6 +21,7 @@ import guias from '@/assets/og/nithios-guias-de-tecnologia-para-empresas-og.png'
 import blog from '@/assets/og/nithios-blog-de-tecnologia-para-empresas-og.png';
 import cotizador from '@/assets/og/nithios-cotizador-de-software-brief-por-whatsapp-og.png';
 import { quotePage } from './cotizador';
+import lista from '@/assets/og/lista-para-evaluar-la-tecnologia-de-tu-empresa-og.png';
 import privacidad from '@/assets/og/nithios-politica-de-privacidad-datos-personales-og.png';
 
 export interface PageOg {
@@ -49,6 +50,10 @@ export const pageOg = {
   '/jonathan-osorio/': {
     src: ceo,
     alt: 'Retrato en blanco y negro de Jonathan Osorio, CEO y Fundador de Nithios, con el botón Agenda una conversación',
+  },
+  '/guias/como-evaluar-la-tecnologia-de-tu-empresa/lista-para-imprimir/': {
+    src: lista,
+    alt: 'Lista de Nithios para evaluar la tecnología de tu empresa: inventario, 19 preguntas en seis frentes y prioridades',
   },
   '/contacto/': {
     src: contacto,
@@ -92,6 +97,8 @@ export const pageSocial = {
     'Plataformas web, apps móviles y sistemas de gestión hechos para tu operación. Desarrollo a medida en toda Colombia.',
   '/portafolio/': 'Un juego en línea, una mesa de servicio ITSM, prototipos de comercio, logística y transporte, y software para consultorios.',
   '/guias/': 'Guías claras para decidir sobre software a medida, CTO externo, inteligencia artificial y transformación digital.',
+  '/guias/como-evaluar-la-tecnologia-de-tu-empresa/lista-para-imprimir/':
+    '19 preguntas para saber qué funciona y qué está en riesgo en tu tecnología. Gratis, en PDF y sin dejar tus datos.',
   '/blog/': 'Artículos con fuentes sobre IA, ciberseguridad, costos de tecnología y software para quienes dirigen empresas.',
   '/jonathan-osorio/': 'CTO y líder de innovación con casi 20 años en retail, educación y servicios. Conoce al CEO y Fundador de Nithios.',
   '/contacto/': 'Escríbenos por WhatsApp al +57 305 302 7559 y cuéntanos tu proyecto. Atención remota para empresas de toda Colombia.',

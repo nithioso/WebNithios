@@ -5,6 +5,13 @@ Fuentes oficiales consultadas (nov 2026): instalación de Tag Manager (support.g
 modo de consentimiento (developers.google.com/tag-platform/security/guides/consent), CSP de Tag Manager
 (developers.google.com/tag-platform/security/guides/csp) y SPA con GTM (developers.google.com/analytics/devguides/collection/ga4/measure-spa-gtm).
 
+## Estado real del contenedor (visto el 30 dic 2026)
+El sitio empuja todos los eventos al dataLayer, pero **el contenedor publicado solo trae la etiqueta básica de Google (`G-JF8YP2TR0V`)**:
+- `whatsapp_click`, `contact_form_submit`, `quote_step` y `quote_submit` **no llegan a GA4**: faltan variables, activadores y etiquetas (sección B). Hoy no hay medición de contactos ni conversión.
+- Está activa la **detección automática de correo, teléfono y dirección**. La política de privacidad no la contempla: hay que desactivarla (sección A, paso 3).
+- `verify:analytics` revisa el código del sitio, NO el contenedor. Un evento se da por hecho solo cuando se ve en GA4 › DebugView o Tiempo real.
+Actualiza esta sección al publicar la nueva versión del contenedor.
+
 ## Arquitectura
 | Pieza | Qué hace |
 |---|---|
@@ -63,7 +70,7 @@ porque el contenedor lo inyecta un módulo propio.
 | `style-src` | `https://www.googletagmanager.com`, `https://tagmanager.google.com`, `https://fonts.googleapis.com` | insignia de la vista previa |
 | `font-src` | `https://fonts.gstatic.com` | Vista previa |
 
-No se añadieron `*.g.doubleclick.net`, `pagead2.googlesyndication.com`, `google.<TLD>` regionales (p. ej. `www.google.com.co`) ni `frame-src`:
+No se añadieron `*.g.doubleclick.net`, `pagead2.googlesyndication.com`, `google.<TLD>` regionales (p. ej. `www.google.com.co`) ni `frame-src` de Google (el único `frame-src` es `www.youtube-nocookie.com`, para los videos de las guías):
 solo hacen falta con funciones de Ads / Google Signals, que están desactivados. Si algún día se activan, hay que añadirlos uno por uno.
 **Por diseño NO funcionan:** etiquetas «HTML personalizado» (scripts en línea) y variables «JavaScript personalizado» (necesitan
 `'unsafe-eval'`). Usa plantillas de la Galería de plantillas de la comunidad o etiquetas nativas. Cualquier etiqueta de otro proveedor exige

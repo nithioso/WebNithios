@@ -164,6 +164,9 @@ Seo: `title`, `description`, `path`, `ogImage?`, `ogImageAlt?`, `ogImageWidth?`/
   índice de contenidos (móvil: `<details>`; ≥lg: lateral fijo con `aria-current` de la sección visible), prosa `.prose-guia`, FAQ, nota editorial, relacionados, CtaBand.
   El título del índice lateral es un `<p>` (no h2) y su CTA es `variant="outline"` (máx. 1–2 acentos dorados por vista). /guias/ usa bento de 6 columnas sin huecos.
 - **SocialLinks** — redes oficiales desde `site.ts › socialProfiles`, solo texto (sin logos de terceros). Props: `variant?: 'pills'|'band'|'plain'` (`band` = franja con título, una por página, antes de CtaBand; `plain` = footer y menú móvil), `id?`, `title?`, `text?`, `class?`.
+- **HomeProof** — pruebas verificables bajo el hero de la home (foto + tres hechos con enlace). Datos: `ceo.ts › homeProof`. El 36 % es de una etapa anterior, nunca «proyecto de Nithios»; la junta, en pasado. El hero enlaza a `#pruebas`.
+- **ChecklistCard** — tarjeta de la lista imprimible (PDF + página). Textos: `lista-evaluacion.ts › card`. Props: `class?`.
+- **VideoLite** — video de YouTube que solo se conecta al tocarlo (`youtube-nocookie.com`, portada local; sin JS abre YouTube). Se usa llenando `video` en el frontmatter de una guía; añade `VideoObject` y el párrafo de privacidad solos.
 - **ShareLinks** — compartir por LinkedIn, WhatsApp o Facebook con enlaces normales, sin JS ni SDK. Props: `path`, `title`, `label?`, `class?`.
 - **OfferInline** — tarjeta de servicio dentro de un artículo, entre dos `<h2>` (`lib/guias.ts › splitAtMiddleHeading`). Props: `offer: GuideOffer`, `class?`. Con `quote: true` lleva al cotizador y deja el servicio como segundo enlace.
 - **NeedsList** — «¿Qué necesitas resolver?»: situación del visitante → servicio específico (home, `/guias/`, `/contacto/`). Props: `headingLevel?`, `title?`, `intro?`, `class?`.

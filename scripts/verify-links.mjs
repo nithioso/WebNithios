@@ -66,6 +66,12 @@ for (const [route, html] of htmlOf) {
   }
 }
 
+// PDF de la lista imprimible: debe corresponder al contenido publicado en su página.
+const listHtml = htmlOf.get('/guias/como-evaluar-la-tecnologia-de-tu-empresa/lista-para-imprimir/') ?? '';
+const listHash = listHtml.match(/data-checklist-hash="([^"]+)"/)?.[1];
+const pdfHash = JSON.parse(await readFile(path.join(root, 'scripts/lista-pdf.json'), 'utf8')).hash;
+if (listHash !== pdfHash) errors.push('El PDF de la lista está desactualizado: ejecuta `npm run lista-pdf` y vuelve a construir');
+
 if (errors.length) {
   console.error(`✗ ${errors.length} enlace(s) interno(s) con problemas:\n  - ${[...new Set(errors)].join('\n  - ')}`);
   process.exit(1);

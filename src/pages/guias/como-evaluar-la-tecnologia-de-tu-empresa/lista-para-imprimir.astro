@@ -1,0 +1,181 @@
+---
+/**
+ * Lista imprimible: en pantalla se responde (radios nativos, sin guardar ni enviar nada); al imprimir se vuelve una hoja
+ * blanca con inventario, preguntas y prioridades. El PDF público se genera de esta misma página: `npm run lista-pdf`.
+ */
+import { createHash } from 'node:crypto';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Button from '@/components/Button.astro';
+import ShareLinks from '@/components/ShareLinks.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { getGuides, guidePath } from '@/lib/guias';
+import { pageOgImage } from '@/lib/images';
+import { site } from '@/data/site';
+import { checklistPage as c, readChecklist } from '@/data/lista-evaluacion';
+import type { Crumb } from '@/lib/schema';
+
+const guide = (await getGuides()).find((g) => g.id === c.guide)!;
+const fronts = readChecklist(guide.body ?? '');
+// Huella del contenido del PDF: verify:links la compara con scripts/lista-pdf.json.
+const hash = createHash('sha256').update(JSON.stringify([fronts, c.title, c.answers, c.inventory, c.priorities])).digest('hex').slice(0, 16);
+const crumbs: Crumb[] = [
+  { name: 'Guías', path: '/guias/' },
+  { name: 'Evaluar tu tecnología', path: guidePath(guide.id) },
+  { name: 'Lista para imprimir', path: c.path },
+];
+const og = await pageOgImage(c.path);
+---
+
+<BaseLayout title={c.seoTitle} description={c.seoDescription} path={c.path} ogImage={og.src} ogImageAlt={og.alt} breadcrumbs={crumbs} whatsappMessage={c.whatsappMessage}>
+  <div class="no-print">
+    <PageHero eyebrow="Lista de verificación" title={c.title} intro={c.intro} breadcrumbs={crumbs} whatsappMessage={false} size="md">
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Button href={c.pdf} external>Descargar el PDF</Button>
+        <span class="contents" data-print-wrap hidden><Button variant="glass" data-print="true">Imprimir</Button></span>
+      </div>
+    </PageHero>
+  </div>
+
+  <div class="hoja container-x pb-20" data-checklist-hash={hash}>
+   <div class="hoja-ancho max-w-3xl">
+    <header class="solo-print hoja-cabeza">
+      <div>
+        <p class="hoja-marca">Nithios</p>
+        <p class="hoja-titulo">{c.title}</p>
+      </div>
+      <p class="hoja-campos">Empresa: <i></i> Fecha: <i></i></p>
+    </header>
+
+    <section class="solo-print hoja-inventario">
+      <p class="hoja-paso">1. Inventario</p>
+      <p>Escribe todo lo que la operación necesita para funcionar, incluidas las hojas de cálculo críticas.</p>
+      <table>
+        <thead><tr>{c.inventory.map((h) => <th>{h}</th>)}</tr></thead>
+        <tbody>{Array.from({ length: 12 }, () => <tr>{c.inventory.map(() => <td>&nbsp;</td>)}</tr>)}</tbody>
+      </table>
+    </section>
+
+    <section class="hoja-lista" aria-labelledby="lista-titulo">
+      <h2 id="lista-titulo" class="hoja-paso text-display-sm font-semibold"><span class="solo-print-inline">2. </span>Seis frentes por revisar</h2>
+      <p class="mt-3 text-mist">Responde con las personas que trabajan en cada proceso. Un «no» o un «no sabemos» es un hallazgo.</p>
+      <p class="no-print mt-2 text-sm text-smoke">Tus respuestas se quedan en esta página y se borran al cerrarla. Para conservarlas, imprime o guarda como PDF.</p>
+      {
+        fronts.map((f, i) => (
+          <div class="hoja-frente mt-10">
+            <h3 class="text-xl font-semibold tracking-[-0.02em] text-gold-300">{f.title}</h3>
+            {f.items.map((q, j) => (
+              <fieldset class="hoja-pregunta border-t border-line py-5">
+                <legend class="sr-only">{q}</legend>
+                <p class="hoja-texto leading-relaxed text-pearl" aria-hidden="true">{q}</p>
+                <div class="hoja-opciones mt-3 flex flex-wrap gap-2">
+                  {c.answers.map((a) => (
+                    <label class="hoja-opcion inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border border-line px-4 text-sm text-mist transition-colors hover:border-line-strong has-checked:border-gold-400 has-checked:text-pearl has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold-400">
+                      <input type="radio" name={`p${i}-${j}`} value={a} class="size-4 accent-gold-500" autocomplete="off" />
+                      {a}
+                    </label>
+                  ))}
+                </div>
+                <span class="solo-print hoja-nota">Evidencia:</span>
+              </fieldset>
+            ))}
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="solo-print hoja-prioridades">
+      <p class="hoja-paso">3. Prioridades</p>
+      <p>Pasa aquí cada hallazgo, con un responsable y una fecha.</p>
+      {
+        c.priorities.map((x) => (
+          <div class="hoja-prioridad">
+            <p><strong>{x.title}.</strong> {x.text}</p>
+            <table>
+              <thead><tr><th>Hallazgo</th><th>Responsable</th><th>Fecha</th></tr></thead>
+              <tbody>{[1, 2, 3].map(() => <tr><td>&nbsp;</td><td /><td /></tr>)}</tbody>
+            </table>
+          </div>
+        ))
+      }
+      <p class="hoja-pie">
+        Cómo llenarla, con ejemplos de evidencia: nithios.com{guidePath(guide.id)}<br />
+        ¿Quieres revisar los resultados con Nithios? WhatsApp {site.whatsapp.display}
+      </p>
+    </section>
+
+    <div class="no-print">
+      <h2 class="mt-14 text-display-sm font-semibold">Qué hacer con las respuestas</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        {c.priorities.map((x) => (
+          <li class="rounded-2xl border border-line p-5">
+            <p class="font-semibold text-pearl">{x.title}</p>
+            <p class="mt-1 text-mist">{x.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 leading-relaxed text-mist">
+        En <a href={guidePath(guide.id)} class="link-inline">la guía para evaluar la tecnología de tu empresa</a> explicamos qué evidencia pedir y cómo ordenar los hallazgos. Si quieres apoyo, así trabajamos la <a href="/servicios/consultoria-tecnologica/" class="link-inline">consultoría tecnológica</a>.
+      </p>
+      <ShareLinks path={c.path} title={c.title} label="Comparte esta lista" class="mt-10 border-t border-line pt-8" />
+    </div>
+   </div>
+  </div>
+
+  <div class="no-print">
+    <CtaBand title="¿Encontraste varios «no sabemos»?" text="Compártenos los resultados por WhatsApp y los revisamos contigo para definir qué atender primero." message={c.whatsappMessage} secondary={{ label: 'Leer la guía', href: guidePath(guide.id) }} />
+  </div>
+</BaseLayout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelector('[data-print-wrap]')?.removeAttribute('hidden');
+    document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+  });
+</script>
+
+<style is:global>
+  .solo-print,
+  .solo-print-inline { display: none; }
+
+  @page { size: letter; margin: 13mm 14mm; }
+
+  @media print {
+    html, body:has(.hoja) { background: #fff !important; }
+    body:has(.hoja) { display: block; min-height: 0; }
+    body:has(.hoja) > :not(main), .no-print { display: none !important; }
+    .hoja-ancho { max-width: none; }
+    .hoja { max-width: none; padding: 0 0.6mm 0 0; color: #111; font-size: 9.5pt; line-height: 1.35; }
+    .hoja * { color: #111 !important; }
+    .solo-print { display: block; }
+    .solo-print-inline { display: inline; }
+    .hoja-cabeza { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; padding-bottom: 3mm; border-bottom: 1.5pt solid #a8842f; margin-bottom: 5mm; }
+    .hoja-marca { font-weight: 700; font-size: 11pt; color: #8a6a1f !important; }
+    .hoja-titulo { font-size: 14pt; white-space: nowrap; font-weight: 700; letter-spacing: -0.02em; }
+    .hoja-campos { white-space: nowrap; }
+    .hoja-campos i { display: inline-block; width: 22mm; border-bottom: 0.75pt solid #555; }
+    .hoja-paso { font-size: 13pt !important; font-weight: 700; margin: 0 0 1mm; }
+    .hoja table { width: 100%; border-collapse: collapse; margin-top: 3mm; table-layout: fixed; }
+    .hoja th { text-align: left; font-size: 8pt; font-weight: 600; background: #f3ecd9; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hoja th, .hoja td { border: 0.6pt solid #999; padding: 1.4mm 2mm; vertical-align: top; }
+    .hoja-inventario tbody td { height: 15.5mm; }
+    .hoja-lista, .hoja-prioridades { break-before: page; }
+    .hoja-lista p { margin-top: 0; }
+    .hoja-frente { margin-top: 2.6mm; break-inside: avoid; }
+    .hoja-frente h3 { font-size: 10.5pt; color: #8a6a1f !important; margin-bottom: 0.6mm; }
+    .hoja-pregunta { display: grid; grid-template-columns: 1fr 44mm 42mm; gap: 3mm; align-items: center; padding: 0.95mm 0; border: 0; border-top: 0.5pt solid #bbb; }
+    .hoja-pregunta legend { display: none; }
+    .hoja-texto { font-size: 9pt; line-height: 1.2; }
+    .hoja-opciones { display: flex; flex-wrap: nowrap; margin: 0; gap: 2.4mm; }
+    .hoja-opcion { min-height: 0; padding: 0; border: 0; gap: 1.2mm; font-size: 8.5pt; white-space: nowrap; }
+    .hoja-opcion input { appearance: none; width: 3.4mm; height: 3.4mm; border: 0.8pt solid #333; border-radius: 0.6mm; }
+    .hoja-opcion input:checked { background: #111; box-shadow: inset 0 0 0 0.5mm #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hoja-nota { font-size: 7.5pt; border-bottom: 0.5pt dotted #777; height: 5mm; }
+    .hoja-prioridad { margin-top: 5mm; break-inside: avoid; }
+    .hoja-prioridad table { margin-top: 1.5mm; }
+    .hoja-prioridad th:nth-child(2) { width: 42mm; }
+    .hoja-prioridad th:nth-child(3) { width: 28mm; }
+    .hoja-prioridad tbody td { height: 9.5mm; }
+    .hoja-pie { margin-top: 7mm; padding-top: 3mm; border-top: 1pt solid #a8842f; }
+  }
+</style>

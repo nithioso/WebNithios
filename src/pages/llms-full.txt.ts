@@ -4,7 +4,7 @@
  * Solo publica lo que ya está en la web (mismas reglas anti-alucinación; casos anonimizados; CEO sin fechas ni empleadores).
  */
 import type { APIRoute } from 'astro';
-import { site, socialProfiles, cities, coverage, absoluteUrl } from '@/data/site';
+import { site, contactChannels, socialProfiles, cities, coverage, absoluteUrl } from '@/data/site';
 import { services } from '@/data/services';
 import { serviceDetails } from '@/data/service-details';
 import { servicePages, servicePagePath } from '@/data/servicios';
@@ -28,7 +28,7 @@ export const GET: APIRoute = async () => {
 
   push(
     `# ${site.name} — contenido completo`,
-    `> ${site.description} Se dirige desde Medellín y atiende de forma remota a empresas de toda Colombia. Único canal de contacto: WhatsApp ${site.whatsapp.display} (https://wa.me/${site.whatsapp.number}).`,
+    `> ${site.description} Se dirige desde Medellín y atiende de forma remota a empresas de toda Colombia. ${contactChannels.length > 1 ? 'Canales' : 'Único canal'} de contacto: ${contactChannels.map((c) => `${c.label} ${c.text} (${c.href})`).join(' · ')}.`,
     `Este archivo se genera automáticamente con el contenido publicado en ${site.url}. Resumen corto: ${absoluteUrl('/llms.txt')}.`,
   );
 
@@ -42,7 +42,7 @@ export const GET: APIRoute = async () => {
       `Cobertura: ${coverage.long}`,
       'Sin dirección física publicada; atención 100 % remota',
       `CEO y Fundador: ${ceo.fullName} (${absoluteUrl(ceo.path)})`,
-      `Contacto: WhatsApp ${site.whatsapp.display}`,
+      `Contacto: ${contactChannels.map((c) => `${c.label} ${c.id === 'booking' ? c.href : c.text}`).join(' · ')}`,
       'Precios: no publica precios genéricos; cada propuesta se ajusta al alcance del caso',
       'Privacidad: analítica con Google Analytics (vía Google Tag Manager) solo si el visitante la acepta; sin publicidad',
     ]),
@@ -190,7 +190,7 @@ export const GET: APIRoute = async () => {
 
   push(
     '## Contacto',
-    `WhatsApp ${site.whatsapp.display} — https://wa.me/${site.whatsapp.number} · Página de contacto: ${absoluteUrl('/contacto/')}`,
+    `${contactChannels.map((c) => `${c.label} ${c.text} — ${c.href}`).join(' · ')} · Página de contacto: ${absoluteUrl('/contacto/')}`,
     `Perfiles oficiales: ${socialProfiles.map((s) => `${s.label} ${s.href}`).join(' · ')}`,
     `Ciudades atendidas de forma remota: ${cities.join(', ')} y cualquier otra ciudad de Colombia.`,
   );

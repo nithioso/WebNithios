@@ -49,7 +49,7 @@ AddType font/woff2 .woff2
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()"
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(self \"https://www.youtube-nocookie.com\"), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
   Header always unset X-Powered-By
 
@@ -69,10 +69,12 @@ AddType font/woff2 .woff2
   #               www.google.com, que GA4 usa para medir; la guía lo exige)
   #   style-src   www.googletagmanager.com, tagmanager.google.com, fonts.googleapis.com (solo la insignia de vista previa)
   #   font-src    fonts.gstatic.com (solo vista previa)
+  #   frame-src   www.youtube-nocookie.com (videos de las guías: el iframe solo se crea al tocar «Reproducir», VideoLite.astro).
+  #               autoplay en Permissions-Policy se delega a ese mismo origen. Referrer-Policy debe seguir enviando el origen (si no, error 153).
   # Sin dominios regionales google.<TLD> ni doubleclick: el sitio no usa funciones de Ads (ad_* siempre «denied»).
   # Por diseño NO funcionan: etiquetas «HTML personalizado» (scripts inline) y variables «JavaScript personalizado»
   # ('unsafe-eval'). Usa plantillas de etiqueta de la galería. Un dominio nuevo de un proveedor exige editar esta línea.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-ST5hXlu+RzZCsJHZCtCdToKKYMaGyv+BZPmpmycks/4=' https://www.googletagmanager.com https://tagmanager.google.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; manifest-src 'self'; media-src 'self'; worker-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-ST5hXlu+RzZCsJHZCtCdToKKYMaGyv+BZPmpmycks/4=' https://www.googletagmanager.com https://tagmanager.google.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; manifest-src 'self'; media-src 'self'; worker-src 'self'; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; frame-ancestors 'none'; upgrade-insecure-requests"
 
   # --- Caché ---------------------------------------------------------------
   # HTML y archivos de texto: siempre revalidar (los despliegues se ven al instante)
@@ -83,6 +85,11 @@ AddType font/woff2 .woff2
   <Files "404.html">
     Header set X-Robots-Tag "noindex, follow"
   </Files>
+  # El PDF repite el contenido de su página HTML: que los buscadores indexen solo la página.
+  <FilesMatch "\.pdf$">
+    Header set X-Robots-Tag "noindex"
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
   # Activos de /_astro/ (nombre con hash): un año, inmutables → ver public/_astro/.htaccess
   # (un .htaccess por carpeta funciona igual en Apache y LiteSpeed; las variables [E=] no siempre).
 </IfModule>

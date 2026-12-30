@@ -1,0 +1,62 @@
+---
+/**
+ * Pruebas verificables de la home, justo debajo del hero: foto y trayectoria de Jonathan + tres hechos con enlace a su detalle.
+ * Contenido: src/data/ceo.ts › homeProof. REGLA: el 36 % es de una etapa anterior de su carrera, NO un proyecto de Nithios;
+ * la junta va en pasado. Sin testimonios ni logos.
+ */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { ceo } from '@/data/ceo';
+
+const p = ceo.homeProof;
+---
+
+<section id="pruebas" class="relative scroll-mt-(--header-h) py-16 md:py-24" aria-labelledby="pruebas-titulo">
+  <div class="container-x">
+    <div class="overflow-hidden rounded-(--radius-card) border border-line-gold bg-ink-900 lg:grid lg:grid-cols-12">
+      <div class="relative lg:col-span-4">
+        {
+          ceo.photo && (
+            <Image
+              src={ceo.photo}
+              alt={ceo.photoAlt ?? ceo.name}
+              widths={[360, 540, 720, 1040]}
+              sizes="(min-width: 1024px) 26rem, 92vw"
+              class="aspect-square w-full object-cover object-top lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
+            />
+          )
+        }
+        <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black via-black/75 to-transparent px-6 pt-20 pb-6 md:px-8">
+          <p class="text-xl font-semibold tracking-[-0.02em] text-pearl">{ceo.name}</p>
+          <p class="mt-1 text-gold-300">{ceo.jobTitle} de Nithios</p>
+          <p class="mt-1 text-sm text-pearl">Casi 20 años de experiencia en tecnología</p>
+        </div>
+      </div>
+
+      <div class="p-6 md:p-10 lg:col-span-8 lg:p-12">
+        <h2 id="pruebas-titulo" class="text-display-md font-semibold">{p.title}</h2>
+        <p class="mt-3 text-mist">{p.intro}</p>
+        <ul class="mt-6 md:mt-8">
+          {
+            p.items.map((it) => (
+              <li class="grid gap-x-8 gap-y-2 border-t border-line py-6 last:pb-0 sm:grid-cols-[11rem_minmax(0,1fr)]">
+                <p class="font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.03em] text-gold">{it.value}</p>
+                <div>
+                  <h3 class="font-semibold text-pearl">{it.label}</h3>
+                  <p class="mt-1.5 leading-relaxed text-mist">{it.text}</p>
+                  <a
+                    href={it.link.href}
+                    class="group mt-1 inline-flex min-h-11 items-center gap-2 font-medium text-gold-300 hover:text-gold-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+                  >
+                    {it.link.label}
+                    <Icon name="arrow-right" size={18} class="transition-transform duration-300 group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

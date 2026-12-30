@@ -57,6 +57,7 @@ export function organization(): JsonLd {
     areaServed,
     knowsLanguage: ['es-CO'],
     telephone: site.whatsapp.e164,
+    ...(site.email ? { email: site.email } : {}),
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -355,6 +356,22 @@ export function article(a: ArticleInput): JsonLd {
     about: a.aboutPaths.length ? a.aboutPaths.map((p) => ({ '@id': ids.service(p) })) : undefined,
     spatialCoverage: { '@type': 'Country', name: 'Colombia' },
   });
+}
+
+/** Video de YouTube incrustado en una guía. */
+export function videoObject(v: { title: string; description: string; youtubeId: string; duration: string; uploadDate: string; thumbnail: string; path: string }): JsonLd {
+  return {
+    '@type': 'VideoObject',
+    '@id': `${absoluteUrl(v.path)}#video`,
+    name: v.title,
+    description: v.description,
+    thumbnailUrl: absoluteUrl(v.thumbnail),
+    uploadDate: v.uploadDate,
+    duration: v.duration,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtubeId}`,
+    inLanguage: site.lang,
+    publisher: { '@id': ids.organization },
+  };
 }
 
 export function allServices(): JsonLd[] {

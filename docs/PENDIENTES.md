@@ -136,7 +136,11 @@ La página `/jonathan-osorio/` oculta cada bloque mientras su campo esté vacío
 - [ ] GTM: crear variables, activadores y etiquetas de `quote_step` y `quote_submit` (docs/ANALITICA.md › B) y, si se quiere, marcar `quote_submit` como evento clave.
 - [ ] Search Console: revisar a los 30–60 días las consultas de docs/SEO-GEO.md › «Consultas observadas en Search Console (dic 2026)»
   y solicitar indexación de las 4 URL nuevas tras el despliegue.
-- [ ] IndexNow: crear la clave y el envío tras cada despliegue (docs/SEO-GEO.md › Checklist).
+- [x] IndexNow (30 dic 2026): clave, script y flujo de GitHub listos. Falta el primer envío (`--all`) tras publicar esta versión.
+- [ ] **Correo @nithios.com y enlace de agenda** → `site.ts › email` / `bookingUrl`. Vacíos ⇒ ocultos. Al llenarlos aparecen solos en `/contacto/`, footer, JSON-LD,
+  política y llms-full; a mano: `public/llms.txt` («Canal de contacto único», `verify:seo` lo exige). Un clic en el correo o la agenda aún no tiene evento propio en GTM.
+- [ ] **Videos en guías**: el espacio está listo (campo `video`, componente `VideoLite`). Falta publicar un video largo propio con voz y subtítulos. No se pudo probar la reproducción real
+  (el entorno de trabajo no llega a YouTube): comprobarla en producción con el primer video.
 
 ## Contacto, privacidad y técnico (`src/data/privacy.ts`, `public/.htaccess`)
 - [ ] **Revisión legal** de `/politica-de-privacidad/` (Ley 1581 de 2012 y Decreto 1074 de 2015) por un abogado.

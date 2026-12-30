@@ -12,7 +12,12 @@ import { privacyPolicy as pp } from '@/data/privacy';
 import type { Crumb } from '@/lib/schema';
 import { pageOgImage } from '@/lib/images';
 
+import { getGuides } from '@/lib/guias';
+import { videoPrivacy } from '@/data/privacy';
+
 const path = pp.path;
+// El párrafo sobre YouTube aparece solo si alguna guía publica un video.
+const hasVideo = (await getGuides()).some((g) => g.data.video);
 const crumbs: Crumb[] = [{ name: 'Política de privacidad', path }];
 const ctrl = pp.controller;
 // Imagen Open Graph propia (src/data/og.ts · npm run og).
@@ -94,6 +99,7 @@ const og = await pageOgImage('/politica-de-privacidad/');
                 </ul>
               )}
               {s.after?.map((t) => <p>{t}</p>)}
+              {s.id === 'cookies' && hasVideo && <p>{videoPrivacy}</p>}
               {s.links && (
                 <ul>
                   {s.links.map((l) => (

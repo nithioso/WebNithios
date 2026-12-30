@@ -3,6 +3,7 @@
  * /guias/ — índice de guías (colección `guias`). Se actualiza solo al añadir un .md en src/content/guias/.
  * Copy: src/data/guias.ts · JSON-LD: CollectionPage + ItemList.
  */
+import ChecklistCard from '@/components/ChecklistCard.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import Section from '@/components/Section.astro';
@@ -69,6 +70,7 @@ const restSpan = (i: number) => {
             <GuideCard guide={g} revealDelay={(i % 3) * 90} class={restSpan(i)} />
           ))}
         </div>
+        <ChecklistCard class="mt-6" />
       </Section>
     )
   }

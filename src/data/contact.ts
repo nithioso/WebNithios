@@ -3,6 +3,16 @@
  * REGLA: sin tiempos de respuesta, horarios, correos ni direcciones no confirmados.
  */
 import { services } from './services';
+import { site } from './site';
+
+/** Frase de canales: cambia sola cuando `site.email` o `site.bookingUrl` tienen dato. */
+const otherChannels = [
+  site.email && `escribirnos al correo ${site.email}`,
+  site.bookingUrl && 'agendar una reunión en línea desde esta página',
+].filter(Boolean);
+const channelsSentence = otherChannels.length
+  ? `También puedes ${otherChannels.join(' o ')}. Cuéntanos`
+  : 'Es nuestro canal único de atención por ahora: escríbenos';
 
 export interface ContactStep {
   title: string;
@@ -74,7 +84,7 @@ export const contactPage = {
   /** Bloque pregunta→respuesta citable (GEO). */
   answerTitle: '¿Cómo contacto a Nithios?',
   answer:
-    'Puedes contactar a Nithios por WhatsApp en el +57 305 302 7559. Es nuestro canal único de atención por ahora: escríbenos tu nombre, tu empresa y lo que quieres lograr, y te respondemos para coordinar los siguientes pasos. Atendemos de forma remota a empresas en toda Colombia.',
+    `Puedes contactar a Nithios por WhatsApp en el ${site.whatsapp.display}. ${channelsSentence} tu nombre, tu empresa y lo que quieres lograr, y te respondemos para coordinar los siguientes pasos. Atendemos de forma remota a empresas en toda Colombia.`,
 
   ctaTitle: 'Tu próximo proyecto empieza con un mensaje.',
   ctaText:

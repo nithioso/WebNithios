@@ -440,6 +440,16 @@ async function buildPages() {
       }),
     },
     {
+      out: 'lista-para-evaluar-la-tecnologia-de-tu-empresa-og.png',
+      html: card({
+        eyebrow: 'Lista en PDF',
+        title: 'Evalúa la tecnología <em>de tu empresa</em>',
+        sub: '19 preguntas. Sin dejar tus datos.',
+        cta: 'Descarga la lista',
+        visual: panel('QUÉ TRAE', ['Inventario de sistemas', 'Seis frentes por revisar', 'Espacio para evidencia', 'Prioridades y responsables']),
+      }),
+    },
+    {
       out: 'nithios-cotizador-de-software-brief-por-whatsapp-og.png',
       html: card({
         eyebrow: 'Cotizador de software',

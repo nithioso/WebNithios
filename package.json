@@ -12,6 +12,8 @@
     "check": "astro check",
     "brand": "node scripts/generate-brand-assets.mjs && node scripts/generate-og-images.mjs",
     "og": "node scripts/generate-og-images.mjs",
+    "lista-pdf": "node scripts/generate-checklist-pdf.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "verify:images": "node scripts/verify-images.mjs",
     "verify:links": "node scripts/verify-links.mjs",
     "kit": "node scripts/build-brand-kit.mjs",
