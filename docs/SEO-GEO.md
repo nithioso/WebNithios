@@ -215,7 +215,7 @@ prometer un puesto ni una cita.
 **Acciones fuera del sitio (usuario):**
 - [ ] Google Search Console (propiedad de dominio por DNS) + enviar sitemap + solicitar indexación de las URL nuevas (junta directiva) y de las cambiadas.
 - [ ] Bing Webmaster Tools (importar desde GSC) + IndexNow tras cada despliegue.
-- [ ] Página de empresa en LinkedIn → añadir a `sameAs`. Perfil de Empresa de Google: SOLO si hay atención presencial; un negocio que atiende únicamente en línea no califica (support.google.com/business/answer/13763036).
+- [x] Perfiles de LinkedIn, Instagram y YouTube en `sameAs` (`site.ts › socialProfiles`); falta la URL de Facebook. Perfil de Empresa de Google: SOLO si hay atención presencial; un negocio que atiende únicamente en línea no califica (support.google.com/business/answer/13763036).
 - [ ] Enlaces de calidad: perfil de Jonathan en LinkedIn enlazando a nithios.com y a `/servicios/miembro-de-junta-directiva-tecnologia/`; directorios
   serios del sector (cámaras de comercio, gremios TI) con NAP idéntico: «Nithios · WhatsApp +57 305 302 7559 · Colombia (dirigida desde Medellín)».
 - [ ] Publicar contenido propio de forma regular (guías nuevas) y compartirlo; pedir menciones a aliados reales.
@@ -266,8 +266,7 @@ Revisar de nuevo en Search Console a los 30–60 días: impresiones, posición m
    Solo con datos reales; la verificación la exige Google.
 7. Validar datos estructurados: https://search.google.com/test/rich-results y https://validator.schema.org (sin errores).
 8. `npm run verify:images` sin errores. Probar previsualizaciones OG (WhatsApp, LinkedIn Post Inspector) y PageSpeed Insights (móvil) con Core Web Vitals en verde.
-9. **Página de empresa en LinkedIn** de Nithios (nombre, logo oficial, sitio, sector, «Colombia» sin dirección). Cuando exista, agregar su URL
-   (y la del Perfil de Empresa de Google, solo si hay atención presencial) a `sameAs` de `organization()` y a `llms.txt`. LinkedIn de Jonathan ya está en `ceo.sameAs`.
+9. **Perfiles de marca**: cada perfil nuevo confirmado se añade a `site.ts › socialProfiles` (alimenta footer y `organization().sameAs`) y a `llms.txt`. LinkedIn de Jonathan ya está en `ceo.sameAs`.
 10. Revisar `https://nithios.com/llms.txt` y `/llms-full.txt` publicados (texto plano UTF-8) y el sitemap de imágenes en Search Console.
 
 ## Cómo agregar una página

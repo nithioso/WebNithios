@@ -4,7 +4,7 @@
  * Las páginas agregan lo específico vía la prop `jsonLd` de BaseLayout.
  * REGLA: nada de aggregateRating, reviews, address ni datos no confirmados.
  */
-import { site, absoluteUrl, waLink, cities } from '@/data/site';
+import { site, socialProfiles, absoluteUrl, waLink, cities } from '@/data/site';
 import { services, type Service } from '@/data/services';
 import type { Project } from '@/data/projects';
 import { ceo, ceoPage, ceoCurrentRole } from '@/data/ceo';
@@ -52,6 +52,7 @@ export function organization(): JsonLd {
       caption: site.name,
     },
     image: absoluteUrl(site.defaultOgImage),
+    sameAs: socialProfiles.map((s) => s.href),
     founder: { '@id': ids.person },
     areaServed,
     knowsLanguage: ['es-CO'],

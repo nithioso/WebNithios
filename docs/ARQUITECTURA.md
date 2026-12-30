@@ -45,7 +45,7 @@ src/
 - Home: tarjetas de línea + lista «Servicios específicos» (`servicePages`) + bloque de guías (`GuidesBlock set="home"`).
 - `/servicios/` y páginas de línea: servicios específicos de la línea + `GuidesBlock` (slugs en `src/data/guias.ts › featuredGuides`).
 - Caso de portafolio: sección «Servicios relacionados» desde `projects.ts › relatedServicePages`.
-- Servicio específico ↔ guía: `related` del `.ts` y `relatedServices`/`relatedGuides` del frontmatter. Footer: todos los servicios + Guías + Cotizador de software.
+- Servicio específico ↔ guía: `related` del `.ts` y `relatedServices`/`relatedGuides` del frontmatter. Footer: todos los servicios + Guías + Cotizador de software + redes (`site.ts › socialProfiles`).
 - Cotizador: botón secundario «Usar el cotizador» (`site.ts › quoteToolLink`) en la CtaBand de home, `/servicios/`, `/contacto/`, línea de desarrollo, servicios de apps y plataformas web (`cta.secondary`) y guías de `guias.ts › quoteCtaGuides`; enlaces en el texto de las dos guías de costo y en la FAQ de costo.
 - Peso del HTML: el logo dorado (sm/md) y los íconos repetidos viven una vez por página en el sprite (`IconSprite.astro`, ids `#nl-*` e `#i-*`);
   los atributos de trazo de los íconos salen de `.ico`/`.ico-f` (global.css); Person completo en JSON-LD solo en `/jonathan-osorio/`

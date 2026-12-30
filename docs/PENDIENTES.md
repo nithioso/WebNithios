@@ -123,8 +123,8 @@ La página `/jonathan-osorio/` oculta cada bloque mientras su campo esté vacío
 - [ ] **Página de diagnóstico tecnológico** (oferta de entrada): NO creada; espera que el usuario confirme oferta, alcance y precio. Al crearla, mover
   a ella la intención «diagnóstico tecnológico» (hoy de consultoría) en docs/SEO-GEO.md.
 - [ ] Circular Externa 002 de 2024 de la SIC (guía para juntas): enlazada desde el normograma de la Alcaldía de Bogotá; revisar su vigencia cada 6 meses.
-- [ ] **Perfiles de empresa para `sameAs`**: página de empresa en LinkedIn (Perfil de Empresa de Google solo si hay atención presencial). Cuando existan,
-  añadirlos a `organization().sameAs` y a `public/llms.txt`. No inventar URL.
+- [x] **Perfiles de empresa para `sameAs`** (30 dic 2026): LinkedIn, Instagram y YouTube en `site.ts › socialProfiles` (footer, JSON-LD, llms).
+- [ ] **Facebook**: la página «Nithios» existe, pero falta confirmar su URL; al tenerla, añadirla a `socialProfiles` y a `public/llms.txt`. No inventarla.
 - [ ] Confirmar como servicios propios los 5 nuevos (IA, automatización, apps móviles, plataformas web, modernización): la UI ya los publica.
 - [ ] **Contenido de Search Console (dic 2026):** revisión del CEO de las 3 guías nuevas (`que-es-un-cto`, `cuanto-cuesta-desarrollar-una-app-en-colombia`,
   `como-publicar-y-distribuir-una-app-movil`), del cotizador (`src/data/cotizador.ts`) y de los cambios de title/h1/intro en `cto-externo` y
