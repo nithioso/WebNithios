@@ -232,14 +232,14 @@ async function loadServicePages() {
 }
 
 /** Guías: frontmatter (YAML) + h2 del cuerpo + minutos de lectura (misma regla que src/lib/guias.ts). */
-async function loadGuides() {
-  const dir = r('src', 'content', 'guias');
+async function loadGuides(collection = 'guias') {
+  const dir = r('src', 'content', collection);
   if (!existsSync(dir)) return [];
   const out = [];
   for (const f of (await readdir(dir)).filter((x) => x.endsWith('.md') && !x.startsWith('_')).sort()) {
     const raw = await readFile(path.join(dir, f), 'utf8');
     const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-    if (!m) throw new Error(`Guía sin frontmatter: ${f}`);
+    if (!m) throw new Error(`${collection}: archivo sin frontmatter: ${f}`);
     const data = parseYaml(m[1]);
     const body = m[2];
     const words = body.replace(/```[\s\S]*?```/g, ' ').replace(/[#>*_`|~\-[\]()!]/g, ' ').split(/\s+/).filter(Boolean).length;
@@ -273,6 +273,18 @@ function servicePageTemplate(p) {
   });
 }
 
+/** Blog: misma plantilla que las guías, con su propia etiqueta y botón. */
+function postTemplate(g) {
+  return card({
+    vars: '--copy-w:640px',
+    eyebrow: `Blog · ${g.minutes} min de lectura`,
+    title: guideTitle(g),
+    sub: '',
+    cta: 'Lee el artículo',
+    visual: panel('EN ESTE ARTÍCULO', g.h2, true),
+  });
+}
+
 function guideTemplate(g) {
   return card({
     vars: '--copy-w:640px',
@@ -287,9 +299,11 @@ function guideTemplate(g) {
 async function buildAutoPages() {
   const services = await loadServicePages();
   const guides = await loadGuides();
+  const posts = await loadGuides('blog');
   return [
     ...services.map((p) => ({ out: `nithios-${p.slug}-colombia-og.png`, html: servicePageTemplate(p), auto: true })),
     ...guides.map((g) => ({ out: `${g.slug}-guia-nithios-og.png`, html: guideTemplate(g), auto: true })),
+    ...posts.map((g) => ({ out: `${g.slug}-blog-nithios-og.png`, html: postTemplate(g), auto: true })),
   ];
 }
 
@@ -393,6 +407,16 @@ async function buildPages() {
         sub: 'Criterios y preguntas, sin tecnicismos.',
         cta: 'Lee las guías',
         visual: panel('TEMAS', ['Software a medida', 'CTO externo', 'Inteligencia artificial', 'Transformación digital']),
+      }),
+    },
+    {
+      out: 'nithios-blog-de-tecnologia-para-empresas-og.png',
+      html: card({
+        eyebrow: 'Blog',
+        title: 'Tecnología explicada para <em>quien decide</em>',
+        sub: 'Respuestas concretas, con fuentes.',
+        cta: 'Lee el blog',
+        visual: panel('TEMAS', ['Inteligencia artificial', 'Seguridad y datos', 'Costos y operación', 'Dirección de tecnología']),
       }),
     },
     {

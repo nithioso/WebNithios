@@ -13,6 +13,7 @@ import { faqs, faqCategories, type FaqCategory } from '@/data/faqs';
 import { quotePage } from '@/data/cotizador';
 import { ceo } from '@/data/ceo';
 import { getGuides, guidePath, formatDate } from '@/lib/guias';
+import { getPosts, postPath } from '@/lib/blog';
 import { lineLabels } from '@/data/mapa-contenido';
 
 const list = (items: readonly string[]) => items.map((x) => `- ${x}`).join('\n');
@@ -116,6 +117,20 @@ export const GET: APIRoute = async () => {
       absLinks(g.body ?? '').trim().replace(/^(#{2,4}) /gm, (_, h: string) => `${'#'.repeat(Math.min(h.length + 2, 6))} `),
       '#### Preguntas frecuentes',
       qa(d.faqs).replace(/^### /gm, '##### '),
+    );
+  }
+
+  /* ---------- Blog ---------- */
+  push('## Blog');
+  for (const p of await getPosts()) {
+    const d = p.data;
+    push(
+      `### ${d.title}`,
+      `URL: ${absoluteUrl(postPath(p.id))} · Autor: equipo de ${site.name} · Publicado: ${formatDate(d.publishedAt)}${d.updatedAt ? ` · Actualizado: ${formatDate(d.updatedAt)}` : ''}`,
+      `**En breve.** ${d.summary}`,
+      absLinks(p.body ?? '').trim().replace(/^(#{2,4}) /gm, (_, h: string) => `${'#'.repeat(Math.min(h.length + 2, 6))} `),
+      `Fuentes:\n${list(d.sources.map((s) => `${s.title}: ${s.url}`))}`,
+      ...(d.disclaimer ? [d.disclaimer] : []),
     );
   }
 

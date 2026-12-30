@@ -42,6 +42,19 @@ lo entienda en una frase y escriba por WhatsApp.
 | `/guias/producto-minimo-viable-que-construir-primero/` | producto mínimo viable | qué construir primero, MVP para emprendimientos, validar una idea de negocio digital (la FAQ de la línea de desarrollo solo define MVP y enlaza) |
 | `/guias/como-evaluar-la-tecnologia-de-tu-empresa/` | cómo evaluar la tecnología de una empresa | auditoría tecnológica, checklist de TI (INFORMATIVA; la comercial «diagnóstico tecnológico» sigue en consultoría hasta que el usuario confirme la oferta de diagnóstico) |
 | `/guias/preguntas-de-ia-y-ciberseguridad-para-la-junta-directiva/` | junta directiva inteligencia artificial | ciberseguridad junta directiva, gobierno de IA, riesgo tecnológico (INFORMATIVA; «miembro de junta» es del servicio) |
+| `/blog/` | blog de tecnología para empresas | índice por categorías (RSS en `/blog/rss.xml`) |
+| `/blog/politica-de-uso-de-ia-en-la-empresa/` | política de uso de inteligencia artificial | shadow AI, reglas para usar IA en el trabajo |
+| `/blog/agentes-de-ia-en-la-empresa/` | agentes de IA para empresas | agente vs. chatbot vs. automatización («primer caso de uso» es de la guía de IA) |
+| `/blog/que-hacer-si-hackean-tu-empresa/` | qué hacer si hackean mi empresa | ransomware, reportar incidente a la SIC |
+| `/blog/fraude-del-ceo-y-deepfakes/` | fraude del CEO | suplantación de correo empresarial, deepfake, cambio de cuenta de proveedor |
+| `/blog/proteccion-de-datos-en-tu-software/` | Ley 1581 software | habeas data en apps y CRM, autorización de datos |
+| `/blog/por-que-sube-la-factura-de-la-nube/` | reducir costos en la nube | FinOps, factura de la nube alta |
+| `/blog/cuando-dejar-excel/` | cuándo dejar Excel | reemplazar Excel por un sistema (elegir a medida o empaquetado es de la guía) |
+| `/blog/integrar-facturacion-electronica-con-tu-software/` | integrar facturación electrónica | proveedor tecnológico DIAN, API de facturación |
+| `/blog/deuda-tecnica-explicada-para-gerentes/` | deuda técnica | qué es deuda técnica, refactorizar |
+| `/blog/indicadores-de-tecnologia-para-la-gerencia/` | indicadores de tecnología | KPI de TI, métricas DORA |
+| `/blog/due-diligence-tecnologica/` | due diligence tecnológica | evaluar la tecnología ANTES de comprar o invertir (evaluar la propia es de la guía) |
+| `/blog/de-quien-es-el-software-y-como-registrarlo/` | registrar software en Colombia | DNDA, propiedad del código, cesión de derechos |
 | `/portafolio/` | portafolio de desarrollo de software | casos, plataformas desarrolladas |
 | `/portafolio/chelato-toons/` | desarrollo de videojuegos publicitarios (advergames) en Colombia | juego web para activación de marca, juego con código QR, juego de naves en el celular (producto EN LÍNEA; nunca nombrar a la empresa: «una marca de micheladas») |
 | `/portafolio/plataforma-comercio-internacional/` | software para importadores y exportadores | plataforma de comercio exterior a medida, importar desde China, multiidioma (caso anonimizado) |

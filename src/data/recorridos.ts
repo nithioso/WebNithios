@@ -6,11 +6,12 @@
  *  - needs           → home, /contacto/ (NeedsList).
  *  - leadershipServices → /jonathan-osorio/.
  *  - guideOffers     → tarjeta a mitad de cada guía (OfferInline).
+ *  - blogOffers      → tarjeta a mitad de cada artículo del blog (OfferInline).
  *  - faqCategoryLinks → lateral de /preguntas-frecuentes/.
  * Regla: cada texto explica POR QUÉ conviene el siguiente paso y no promete resultados, plazos ni precios.
  */
 import type { IconName } from '@/lib/icons';
-import type { AnyServiceSlug, GuideSlug, ServicePageSlug } from './mapa-contenido';
+import type { AnyServiceSlug, BlogSlug, GuideSlug, ServicePageSlug } from './mapa-contenido';
 import type { FaqCategory } from './faqs';
 
 export type JourneyMoment = 'antes' | 'junto' | 'despues';
@@ -387,4 +388,79 @@ export const faqCategoryLinks: Record<FaqCategory, readonly { label: string; hre
     { label: 'Guía: cómo elegir una empresa de desarrollo', href: '/guias/como-elegir-una-empresa-de-desarrollo-de-software-en-colombia/' },
     { label: 'Ir a la página de contacto', href: '/contacto/' },
   ],
+};
+
+/**
+ * Tarjeta a mitad de cada artículo del blog. Parcial a propósito: «qué hacer si hackean tu empresa» no lleva,
+ * porque quien lo lee puede estar en plena emergencia.
+ */
+export const blogOffers: Partial<Record<BlogSlug, GuideOffer>> = {
+  'politica-de-uso-de-ia-en-la-empresa': {
+    service: 'inteligencia-artificial-para-empresas',
+    icon: 'spark',
+    title: '¿Ya sabes qué usos vale la pena aprobar?',
+    text: 'Te ayudamos a elegir los casos de uso con más sentido para tu operación y a definir con qué datos y qué controles se usan.',
+  },
+  'agentes-de-ia-en-la-empresa': {
+    service: 'automatizacion-de-procesos',
+    icon: 'workflow',
+    title: 'Quizá no necesitas un agente',
+    text: 'Si tu proceso sigue siempre los mismos pasos, una automatización suele ser más simple y predecible. Revisamos contigo cuál de los dos caminos encaja.',
+  },
+  'fraude-del-ceo-y-deepfakes': {
+    service: 'consultoria-tecnologica',
+    icon: 'shield',
+    title: 'Revisa los controles antes de necesitarlos',
+    text: 'Miramos accesos, correo, continuidad y responsables, y te decimos qué corregir primero.',
+  },
+  'proteccion-de-datos-en-tu-software': {
+    service: 'modernizacion-de-sistemas',
+    icon: 'layers',
+    title: '¿Tu sistema no puede cumplir lo que promete tu política?',
+    text: 'Muchas veces no hay que cambiarlo todo: se interviene la parte que guarda y muestra los datos personales, y se avanza por etapas.',
+  },
+  'por-que-sube-la-factura-de-la-nube': {
+    service: 'consultoria-tecnologica',
+    icon: 'chart',
+    title: '¿Nadie puede explicar tu factura?',
+    text: 'Revisamos qué estás pagando, quién lo usa y qué se puede ajustar sin poner en riesgo la operación.',
+  },
+  'cuando-dejar-excel': {
+    service: 'desarrollo-de-plataformas-web',
+    icon: 'browser',
+    title: 'Tu archivo ya es medio proyecto',
+    text: 'Una hoja que el equipo usa a diario muestra qué necesita el sistema. Partimos de ahí para definir una primera versión.',
+    quote: true,
+  },
+  'integrar-facturacion-electronica-con-tu-software': {
+    service: 'automatizacion-de-procesos',
+    icon: 'plug',
+    title: 'Que nadie vuelva a digitar una factura',
+    text: 'Conectamos tu sistema de ventas con el resto de la operación, incluido qué pasa cuando una conexión falla.',
+  },
+  'deuda-tecnica-explicada-para-gerentes': {
+    service: 'modernizacion-de-sistemas',
+    icon: 'layers',
+    title: 'Renovar por partes, sin detener la operación',
+    text: 'Identificamos qué partes del sistema te frenan de verdad y proponemos un orden para reemplazarlas.',
+  },
+  'indicadores-de-tecnologia-para-la-gerencia': {
+    service: 'cto-externo',
+    icon: 'target',
+    title: '¿Quién responde por estos números?',
+    text: 'Un CTO externo define los indicadores, los mide y los traduce en decisiones para la gerencia, sin una contratación de planta.',
+  },
+  'due-diligence-tecnologica': {
+    service: 'consultoria-tecnologica',
+    icon: 'search',
+    title: 'Una mirada independiente antes de firmar',
+    text: 'Evaluamos los sistemas, los riesgos y los costos por venir, y te lo explicamos en lenguaje de negocio.',
+  },
+  'de-quien-es-el-software-y-como-registrarlo': {
+    service: 'desarrollo-de-software-a-medida',
+    icon: 'code',
+    title: '¿Vas a contratar un desarrollo?',
+    text: 'Ordena primero qué necesitas. Con un resumen claro puedes pedir propuestas comparables, a nosotros o a cualquier otro proveedor.',
+    quote: true,
+  },
 };

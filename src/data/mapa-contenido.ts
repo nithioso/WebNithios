@@ -47,6 +47,27 @@ export const guideSlugs = [
 ] as const;
 export type GuideSlug = (typeof guideSlugs)[number];
 
+/** Artículos del blog: /blog/<slug>/ (src/content/blog/<slug>.md). */
+export const blogSlugs = [
+  'politica-de-uso-de-ia-en-la-empresa',
+  'agentes-de-ia-en-la-empresa',
+  'que-hacer-si-hackean-tu-empresa',
+  'fraude-del-ceo-y-deepfakes',
+  'proteccion-de-datos-en-tu-software',
+  'por-que-sube-la-factura-de-la-nube',
+  'cuando-dejar-excel',
+  'integrar-facturacion-electronica-con-tu-software',
+  'deuda-tecnica-explicada-para-gerentes',
+  'indicadores-de-tecnologia-para-la-gerencia',
+  'due-diligence-tecnologica',
+  'de-quien-es-el-software-y-como-registrarlo',
+] as const;
+export type BlogSlug = (typeof blogSlugs)[number];
+
+/** Categorías del blog, en el orden del índice /blog/ (textos en src/data/blog.ts). */
+export const blogCategories = ['ia', 'seguridad', 'operacion', 'direccion'] as const;
+export type BlogCategory = (typeof blogCategories)[number];
+
 /** Casos del portafolio (src/data/projects.ts). */
 export const projectSlugs = [
   'chelato-toons',

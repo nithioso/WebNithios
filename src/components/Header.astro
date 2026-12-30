@@ -30,18 +30,18 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       <Logo href="/" size="sm" />
 
       <nav aria-label="Principal" class="hidden lg:block">
-        <ul class="flex items-center gap-1">
+        <ul class="flex items-center gap-0 xl:gap-1">
           {
             nav.map((item) => (
               <li>
                 <a
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
-                  class="relative inline-flex min-h-11 items-center rounded-full px-4 text-[0.9375rem] text-mist transition-colors duration-300 hover:text-pearl aria-[current=page]:text-pearl"
+                  class="relative inline-flex min-h-11 items-center rounded-full px-2 text-[0.9375rem] text-mist transition-colors duration-300 xl:px-4 hover:text-pearl aria-[current=page]:text-pearl"
                 >
                   {item.label}
                   {isActive(item.href) && (
-                    <span class="absolute inset-x-4 bottom-1.5 h-px bg-gold-500/70" aria-hidden="true" />
+                    <span class="absolute inset-x-2 bottom-1.5 xl:inset-x-4 h-px bg-gold-500/70" aria-hidden="true" />
                   )}
                 </a>
               </li>

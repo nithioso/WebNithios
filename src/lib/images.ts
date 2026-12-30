@@ -13,6 +13,8 @@ import {
   guideOgFile,
   servicePageOgAlt,
   guideOgAlt,
+  postOgFile,
+  postOgAlt,
   type PageOgPath,
 } from '@/data/og';
 import type { ServicePage } from '@/data/servicios';
@@ -74,4 +76,9 @@ export function servicePageOgImage(p: ServicePage): Promise<OgImage> {
 /** OG de una guía (generada por `npm run og` desde src/content/guias). */
 export function guideOgImage(slug: string, title: string, ogAlt?: string): Promise<OgImage> {
   return generatedOg(guideOgFile(slug), ogAlt ?? guideOgAlt(title));
+}
+
+/** OG de un artículo del blog (generada por `npm run og` desde src/content/blog). */
+export function postOgImage(slug: string, title: string, ogAlt?: string): Promise<OgImage> {
+  return generatedOg(postOgFile(slug), ogAlt ?? postOgAlt(title));
 }
