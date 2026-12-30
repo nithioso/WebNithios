@@ -1,0 +1,80 @@
+---
+/**
+ * /blog/ — índice del blog, agrupado por categoría. Se actualiza solo al añadir un .md en src/content/blog/.
+ * Copy: src/data/blog.ts · JSON-LD: CollectionPage + ItemList · RSS: /blog/rss.xml.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import PostCard from '@/components/PostCard.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/Icon.astro';
+import { blogHub as hub, blogCategoryInfo } from '@/data/blog';
+import { blogCategories } from '@/data/mapa-contenido';
+import { getPosts, toPostLink } from '@/lib/blog';
+import { pageOgImage } from '@/lib/images';
+import { highlightHtml } from '@/lib/text';
+import { gridFor } from '@/lib/grid';
+import { itemList, type Crumb } from '@/lib/schema';
+
+const path = '/blog/';
+const crumbs: Crumb[] = [{ name: 'Blog', path }];
+const posts = (await getPosts()).map(toPostLink);
+const groups = blogCategories
+  .map((id) => ({ id, ...blogCategoryInfo[id], posts: posts.filter((p) => p.category === id) }))
+  .filter((g) => g.posts.length > 0);
+const og = await pageOgImage(path);
+---
+
+<BaseLayout
+  title={hub.seoTitle}
+  description={hub.seoDescription}
+  path={path}
+  ogImage={og.src}
+  ogImageAlt={og.alt}
+  breadcrumbs={crumbs}
+  pageType="CollectionPage"
+  jsonLd={[itemList(posts.map((p) => ({ name: p.title, path: p.path })), 'Blog de Nithios')]}
+  whatsappMessage={hub.whatsappMessage}
+>
+  <link slot="head" rel="alternate" type="application/rss+xml" title="Blog de Nithios" href="/blog/rss.xml" />
+
+  <PageHero
+    eyebrow={hub.eyebrow}
+    title={hub.title}
+    titleHtml={highlightHtml(hub.title, hub.titleHighlight)}
+    intro={hub.intro}
+    breadcrumbs={crumbs}
+    whatsappMessage={false}
+    size="md"
+  >
+    <nav aria-label="Categorías del blog" class="hero-in hero-in-3 mt-10">
+      <ul class="flex flex-wrap gap-3">
+        {
+          groups.map((g) => (
+            <li>
+              <a href={`#${g.id}`} class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-5 text-[0.9375rem] text-mist transition-colors hover:border-line-strong hover:text-pearl">
+                <Icon name={g.icon} size={16} class="text-gold-400" />
+                {g.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </PageHero>
+
+  {
+    groups.map((g, i) => (
+      <Section id={g.id} title={g.name} intro={g.intro} tone={i % 2 === 0 ? 'raised' : 'default'} spacing="md">
+        <div class:list={['grid gap-6', gridFor(g.posts.length)]}>
+          {g.posts.map((p, j) => (
+            <PostCard post={p} revealDelay={(j % 3) * 90} />
+          ))}
+        </div>
+      </Section>
+    ))
+  }
+
+  <CtaBand title={hub.cta.title} text={hub.cta.text} message={hub.whatsappMessage} secondary={{ label: 'Ver las guías', href: '/guias/' }} />
+</BaseLayout>

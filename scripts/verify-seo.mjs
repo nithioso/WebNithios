@@ -223,6 +223,7 @@ const required = {
   BreadcrumbList: ['itemListElement'],
   Service: ['name', 'description', 'provider', 'areaServed', 'url'],
   Article: ['headline', 'datePublished', 'dateModified', 'author', 'publisher', 'image', 'mainEntityOfPage'],
+  BlogPosting: ['headline', 'datePublished', 'dateModified', 'author', 'publisher', 'image', 'mainEntityOfPage'],
   FAQPage: ['mainEntity'],
   Person: ['name', 'url'],
   CreativeWork: ['name', 'description', 'url', 'creator'],
@@ -256,7 +257,7 @@ for (const [route, nodes] of ldByRoute) {
       if (!areas.some((a) => a?.name === 'Colombia')) fail(`${route}: Organization.areaServed sin Colombia`);
       if (!n.knowsAbout?.length) fail(`${route}: Organization sin knowsAbout`);
     }
-    if (ts.includes('Article')) {
+    if (ts.includes('Article') || ts.includes('BlogPosting')) {
       for (const k of ['datePublished', 'dateModified']) if (!ISO.test(n[k] ?? '')) fail(`${route}: Article.${k} no es ISO 8601 («${n[k]}»)`);
       if (n.dateModified < n.datePublished) fail(`${route}: dateModified anterior a datePublished`);
       if ((n.headline ?? '').length > 110) fail(`${route}: Article.headline > 110 car.`);
@@ -316,7 +317,7 @@ for (const r of indexable) {
   if (!llms.includes(SITE + r + ')') && !llms.includes(SITE + r + ' ')) {
     if (!llms.includes(`(${SITE}${r})`)) fail(`llms.txt no enlaza ${r}`);
   }
-  if (/^\/(servicios|guias|portafolio)\/[^/]+\/$/.test(r) && !llmsFull.includes(SITE + r)) fail(`llms-full.txt no cubre ${r}`);
+  if (/^\/(servicios|guias|blog|portafolio)\/[^/]+\/$/.test(r) && !llmsFull.includes(SITE + r)) fail(`llms-full.txt no cubre ${r}`);
 }
 
 // Enlaces internos: grafo completo (profundidad) y enlaces contextuales (dentro de <main>, desde otras páginas).

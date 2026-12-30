@@ -18,6 +18,7 @@ import ceo from '@/assets/og/jonathan-osorio-ceo-fundador-nithios-og.png';
 import contacto from '@/assets/og/nithios-contacto-whatsapp-og.png';
 import preguntas from '@/assets/og/nithios-preguntas-frecuentes-og.png';
 import guias from '@/assets/og/nithios-guias-de-tecnologia-para-empresas-og.png';
+import blog from '@/assets/og/nithios-blog-de-tecnologia-para-empresas-og.png';
 import cotizador from '@/assets/og/nithios-cotizador-de-software-brief-por-whatsapp-og.png';
 import { quotePage } from './cotizador';
 import privacidad from '@/assets/og/nithios-politica-de-privacidad-datos-personales-og.png';
@@ -57,6 +58,10 @@ export const pageOg = {
     src: guias,
     alt: 'Guías de Nithios para decidir mejor sobre tecnología: software a medida, CTO externo, IA y transformación digital',
   },
+  '/blog/': {
+    src: blog,
+    alt: 'Blog de Nithios: respuestas sobre inteligencia artificial, seguridad, costos y dirección de tecnología',
+  },
   '/politica-de-privacidad/': {
     src: privacidad,
     alt: 'Política de privacidad de Nithios según la Ley 1581 de 2012: analítica solo si la aceptas y datos solo para responderte',
@@ -87,6 +92,7 @@ export const pageSocial = {
     'Plataformas web, apps móviles y sistemas de gestión hechos para tu operación. Desarrollo a medida en toda Colombia.',
   '/portafolio/': 'Un juego en línea, una mesa de servicio ITSM, prototipos de comercio, logística y transporte, y software para consultorios.',
   '/guias/': 'Guías claras para decidir sobre software a medida, CTO externo, inteligencia artificial y transformación digital.',
+  '/blog/': 'Artículos con fuentes sobre IA, ciberseguridad, costos de tecnología y software para quienes dirigen empresas.',
   '/jonathan-osorio/': 'CTO y líder de innovación con casi 20 años en retail, educación y servicios. Conoce al CEO y Fundador de Nithios.',
   '/contacto/': 'Escríbenos por WhatsApp al +57 305 302 7559 y cuéntanos tu proyecto. Atención remota para empresas de toda Colombia.',
   '/preguntas-frecuentes/': 'Qué hace Nithios, cómo trabaja, cuánto cuesta un proyecto y cómo empezar: respuestas claras antes de escribirnos.',
@@ -98,6 +104,8 @@ export const pageSocial = {
 /** Convención de nombre (debe coincidir con scripts/generate-og-images.mjs). */
 export const servicePageOgFile = (slug: string) => `nithios-${slug}-colombia-og.png`;
 export const guideOgFile = (slug: string) => `${slug}-guia-nithios-og.png`;
+
+export const postOgFile = (slug: string) => `${slug}-blog-nithios-og.png`;
 
 const generatedOg = import.meta.glob<{ default: ImageMetadata }>('/src/assets/og/*-og.png', { eager: true });
 
@@ -116,3 +124,5 @@ export const servicePageOgAlt = (name: string) =>
   clampAlt(`${name}, servicio de Nithios en Colombia: lo que incluye y el botón para escribir por WhatsApp`);
 
 export const guideOgAlt = (title: string) => clampAlt(`Guía de Nithios: «${title}», los temas que cubre y el botón Lee la guía`);
+
+export const postOgAlt = (title: string) => clampAlt(`Blog de Nithios: «${title}», los temas del artículo y el botón Lee el artículo`);

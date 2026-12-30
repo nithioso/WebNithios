@@ -322,12 +322,18 @@ export interface ArticleInput {
   minutes: number;
   /** Rutas de los servicios relacionados (→ about). */
   aboutPaths: string[];
+  /** 'BlogPosting' en el blog; por defecto 'Article' (guías). */
+  type?: 'Article' | 'BlogPosting';
+  /** Sección editorial; por defecto «Guías». */
+  section?: string;
+  /** Fuentes consultadas (→ citation). */
+  citations?: { title: string; url: string }[];
 }
 
 /** Artículo de la sección Guías. Autor y editor = la organización Nithios (no una persona). */
 export function article(a: ArticleInput): JsonLd {
   return stripUndefined({
-    '@type': 'Article',
+    '@type': a.type ?? 'Article',
     '@id': ids.article(a.path),
     headline: a.headline,
     description: a.description,
@@ -342,7 +348,8 @@ export function article(a: ArticleInput): JsonLd {
     isPartOf: { '@id': ids.website },
     image: a.image ? absoluteUrl(a.image) : undefined,
     keywords: a.keywords.join(', '),
-    articleSection: 'Guías',
+    articleSection: a.section ?? 'Guías',
+    citation: a.citations?.length ? a.citations.map((c) => ({ '@type': 'WebPage', name: c.title, url: c.url })) : undefined,
     wordCount: a.wordCount,
     timeRequired: `PT${a.minutes}M`,
     about: a.aboutPaths.length ? a.aboutPaths.map((p) => ({ '@id': ids.service(p) })) : undefined,

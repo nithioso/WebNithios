@@ -51,6 +51,24 @@ Guías informativas del equipo de Nithios (sin precios ni cifras inventadas: exp
 - [Junta directiva, IA y ciberseguridad: las preguntas que debe hacer](https://nithios.com/guias/preguntas-de-ia-y-ciberseguridad-para-la-junta-directiva/): qué le corresponde a la junta y qué a la gerencia, seis preguntas de ciberseguridad y seis de inteligencia artificial, cómo reconocer una buena respuesta y qué reporte pedir, con fuentes del NIST, el NCSC y la SIC.
 - [Todas las guías](https://nithios.com/guias/)
 
+## Blog
+
+Artículos del equipo de Nithios que responden una pregunta concreta y enlazan las fuentes consultadas.
+
+- [Política de uso de IA en la empresa: qué incluir y un modelo para copiar](https://nithios.com/blog/politica-de-uso-de-ia-en-la-empresa/): Tu equipo ya usa inteligencia artificial. Esta es la política de una página que conviene tener, lista para adaptar.
+- [Agentes de IA: qué son y cuándo le convienen a tu empresa](https://nithios.com/blog/agentes-de-ia-en-la-empresa/): No todo lo que se vende como agente de IA lo es. Cómo distinguirlo y decidir si tu empresa lo necesita.
+- [Qué hacer si hackean tu empresa: las primeras 24 horas](https://nithios.com/blog/que-hacer-si-hackean-tu-empresa/): Aislar sin apagar, hablar por otro canal y no borrar nada. El orden correcto en las primeras 24 horas de un ataque.
+- [Fraude del CEO: cómo evitar que tu empresa le pague a un impostor](https://nithios.com/blog/fraude-del-ceo-y-deepfakes/): Un correo, una voz clonada o una videollamada falsa. Los controles de pago que frenan el fraude del CEO.
+- [Ley 1581 y tu software: qué debe poder hacer con los datos personales](https://nithios.com/blog/proteccion-de-datos-en-tu-software/): La política de datos no basta si el sistema no puede cumplirla. Qué debe poder hacer tu software.
+- [Por qué sube la factura de la nube y cómo bajarla sin romper nada](https://nithios.com/blog/por-que-sube-la-factura-de-la-nube/): La nube cobra lo que dejas encendido, no lo que usas. El orden correcto para bajar la factura sin caídas.
+- [Cuándo dejar Excel y pasar a un sistema: siete señales](https://nithios.com/blog/cuando-dejar-excel/): Excel no es el problema. El problema es que un proceso crítico dependa de un archivo. Siete señales para notarlo.
+- [Cómo integrar la facturación electrónica de la DIAN con tu software](https://nithios.com/blog/integrar-facturacion-electronica-con-tu-software/): Servicio gratuito, proveedor tecnológico o desarrollo propio: cómo conectar tu sistema con la DIAN sin digitar dos veces.
+- [Deuda técnica: por qué cada cambio en tu software tarda más](https://nithios.com/blog/deuda-tecnica-explicada-para-gerentes/): Lo que antes tomaba una semana ahora toma un mes. Qué es la deuda técnica y cómo decidir cuándo pagarla.
+- [Ocho indicadores de tecnología que una gerencia sí puede usar](https://nithios.com/blog/indicadores-de-tecnologia-para-la-gerencia/): Menos «99,9 % de disponibilidad» y más decisiones. Ocho indicadores de tecnología para la mesa de gerencia.
+- [Due diligence tecnológica: qué revisar antes de comprar o invertir](https://nithios.com/blog/due-diligence-tecnologica/): Antes de comprar una empresa, revisa también su software. Qué pedir, a quién entrevistar y qué puede cambiar el precio.
+- [De quién es el software que pagaste y cómo registrarlo en Colombia](https://nithios.com/blog/de-quien-es-el-software-y-como-registrarlo/): Pagar por un software no siempre te hace dueño. Qué dejar por escrito y cómo registrarlo ante la DNDA.
+- [Todo el blog](https://nithios.com/blog/) · [RSS](https://nithios.com/blog/rss.xml)
+
 ## Herramientas
 
 - [Cotizador de software](https://nithios.com/cotizador-de-software/): asistente de siete pasos que arma el brief de un proyecto de software (tipo de solución, usuarios, funcionalidades, integraciones, plataformas, estado actual, plazo y presupuesto opcional) y lo envía por WhatsApp para recibir una propuesta con alcance, plazos y valor. No calcula precios automáticos: Nithios no publica tarifas genéricas.
