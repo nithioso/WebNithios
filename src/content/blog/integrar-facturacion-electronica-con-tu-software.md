@@ -5,6 +5,7 @@ description: 'Tres formas de conectar tu tienda, ERP o sistema con la facturaci�
 ogDescription: 'Servicio gratuito, proveedor tecnológico o desarrollo propio: cómo conectar tu sistema con la DIAN sin digitar dos veces.'
 summary: 'Para facturar electrónicamente en Colombia puedes usar el servicio gratuito de la DIAN, contratar un proveedor tecnológico o desarrollar tu propio software. Si ya vendes desde un sistema, lo habitual es conectarlo por API a un proveedor habilitado: evita digitar dos veces y deja en manos de un especialista los cambios técnicos de la norma.'
 category: operacion
+draft: true
 publishedAt: 2026-12-30
 keywords:
   - integrar facturación electrónica

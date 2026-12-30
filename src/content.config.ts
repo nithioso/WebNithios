@@ -67,6 +67,8 @@ const blog = defineCollection({
       ogDescription: z.string().min(60).max(125, 'ogDescription > 125 car.'),
       /** «En breve»: la idea central en 2–4 frases que se entienden solas. También es el texto de la tarjeta. */
       summary: z.string().min(120).max(450),
+      /** true = en revisión: no genera página ni aparece en índice, RSS, sitemap o llms-full.txt. */
+      draft: z.boolean().default(false),
       category: z.enum(blogCategories),
       publishedAt: z.coerce.date(),
       updatedAt: z.coerce.date().optional(),

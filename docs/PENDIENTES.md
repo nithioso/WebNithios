@@ -166,7 +166,11 @@ La página `/jonathan-osorio/` oculta cada bloque mientras su campo esté vacío
 - [x] **Servicio de junta: presencial y remoto** (confirmado por el usuario, nov 2026); publicado en el paso «Rol y modalidad».
 
 ## Blog (dic 2026)
-- [ ] Revisión de Jonathan de los 12 artículos y decisión sobre la firma (hoy autor = Organization Nithios).
-- [ ] Revisión legal o contable recomendada: Ley 1581, incidentes (SIC), propiedad del software (DNDA) y facturación electrónica (DIAN).
+- [x] Firma: equipo de Nithios (decisión de Jona, 30 dic 2026).
+- [ ] **4 artículos retenidos con `draft: true`** por decisión de Jona (30 dic 2026) hasta revisión profesional: `proteccion-de-datos-en-tu-software`,
+  `que-hacer-si-hackean-tu-empresa`, `de-quien-es-el-software-y-como-registrarlo`, `integrar-facturacion-electronica-con-tu-software`.
+  Al publicarlos: quitar `draft`, ajustar `publishedAt`, añadir su línea a `public/llms.txt` y enlazarlos desde fraude del CEO (→ hackean),
+  due diligence y la guía de elegir empresa de desarrollo (→ de quién es el software).
+- [ ] Temas que revisar: Ley 1581, incidentes (SIC), propiedad del software (DNDA) y facturación electrónica (DIAN).
 - [ ] Revisar cada 6 meses fuentes y normas; las encuestas y cifras de 2026 envejecen. La guía de incidentes de la SIC es de 2020.
 - [ ] `publishedAt` es 2026-12-30: ajustarla si se publica en nithios.com otro día.

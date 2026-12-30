@@ -5,6 +5,7 @@ description: 'Qué exige la Ley 1581 de 2012 a tu software, app o CRM en Colombi
 ogDescription: 'La política de datos no basta si el sistema no puede cumplirla. Qué debe poder hacer tu software.'
 summary: 'Cumplir la Ley 1581 no es solo publicar una política. Tu software debe poder probar cuándo y para qué autorizó cada persona, encontrar todos sus datos, corregirlos o suprimirlos cuando corresponda, limitar quién los ve y dejar registro. Si responder una consulta exige buscar a mano en cinco sistemas, los plazos legales están en riesgo.'
 category: seguridad
+draft: true
 publishedAt: 2026-12-30
 keywords:
   - ley 1581 de 2012 software

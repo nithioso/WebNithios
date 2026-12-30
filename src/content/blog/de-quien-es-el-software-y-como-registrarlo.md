@@ -5,6 +5,7 @@ description: 'Pagar por un software no siempre te hace dueño. Qué dice la ley 
 ogDescription: 'Pagar por un software no siempre te hace dueño. Qué dejar por escrito y cómo registrarlo ante la DNDA.'
 summary: 'En Colombia el software se protege por derecho de autor desde que se crea. Si contrataste su desarrollo, la ley presume que los derechos patrimoniales pasan a ti solo cuando el contrato consta por escrito. El registro ante la Dirección Nacional de Derecho de Autor es voluntario y gratuito, y sirve como prueba, no como título de propiedad.'
 category: direccion
+draft: true
 publishedAt: 2026-12-30
 keywords:
   - registrar software en Colombia

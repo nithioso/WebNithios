@@ -96,8 +96,6 @@ Los controles de pago atajan el engaño. Estas medidas reducen las probabilidade
 
 Actúa en minutos. **Llama a tu banco y pide la reversión o el bloqueo**; el FBI recomienda ese como primer paso, porque la rapidez puede reducir o evitar la pérdida. Luego guarda los correos completos sin reenviarlos ni borrarlos, denuncia ante la Policía a través del [CAI Virtual](https://www.policia.gov.co/ciberseguridad) y asume que un buzón está comprometido hasta demostrar lo contrario.
 
-El orden completo está en [qué hacer si hackean tu empresa](/blog/que-hacer-si-hackean-tu-empresa/).
-
 ## Haz la prueba esta semana
 
 Pregúntale a quien hace los pagos: «Si te escribo hoy pidiendo una transferencia urgente, ¿qué haces?». Si la respuesta es «la hago», ya sabes por dónde empezar.

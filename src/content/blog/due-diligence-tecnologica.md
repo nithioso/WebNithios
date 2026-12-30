@@ -22,7 +22,7 @@ relatedGuides:
 relatedPosts:
   - de-quien-es-el-software-y-como-registrarlo
   - deuda-tecnica-explicada-para-gerentes
-  - proteccion-de-datos-en-tu-software
+  - fraude-del-ceo-y-deepfakes
 sources:
   - title: 'Black Duck: riesgo del código abierto en fusiones y adquisiciones (2026)'
     url: https://www.blackduck.com/resources/white-papers/ma-open-source-audits.html
@@ -53,7 +53,7 @@ Cada hallazgo debería terminar en una de tres consecuencias: ajusta el precio, 
 
 Es lo menos técnico y lo que más operaciones complica. Pide los contratos de **todas** las personas que escribieron código: empleados, contratistas, la agencia que hizo la primera versión y el amigo que ayudó al comienzo.
 
-En Colombia, la ley presume que los derechos patrimoniales pasan a quien contrató la obra, [siempre que el contrato conste por escrito](https://ambitojuridico.com/sites/default/files/BancoMedios/Archivos/comunicado%20explican%20alcances%20de%20reforma%20al%20regimen%20-%2011.pdf). Un desarrollador que trabajó «de palabra» puede conservar derechos sobre una parte del producto. El detalle está en [de quién es el software que pagaste](/blog/de-quien-es-el-software-y-como-registrarlo/).
+En Colombia, la ley presume que los derechos patrimoniales pasan a quien contrató la obra, [siempre que el contrato conste por escrito](https://ambitojuridico.com/sites/default/files/BancoMedios/Archivos/comunicado%20explican%20alcances%20de%20reforma%20al%20regimen%20-%2011.pdf). Un desarrollador que trabajó «de palabra» puede conservar derechos sobre una parte del producto.
 
 Revisa también a nombre de quién están el dominio, las cuentas de la nube, el repositorio de código y las cuentas de las tiendas de aplicaciones. Es frecuente encontrarlas en el correo personal de un fundador.
 

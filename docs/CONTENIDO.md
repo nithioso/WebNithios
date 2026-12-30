@@ -218,6 +218,7 @@ docs/SEO-GEO.md: si una guía ya responde la pregunta, amplía la guía.
 1. Registra el slug en `mapa-contenido.ts › blogSlugs` y crea el `.md` (esquema en `content.config.ts`; el build falla si no cumple).
 2. Frontmatter propio: `category` (`ia`, `seguridad`, `operacion`, `direccion`), `summary` («En breve»), `sources` (mín. 1),
    `relatedPosts` (2–3), `relatedServices` (1–3) y `disclaimer` en temas legales o tributarios. **Sin FAQ**: no aportan aquí.
+   `draft: true` retiene un artículo sin publicarlo (no debe quedar ningún enlace en Markdown ni en llms.txt hacia él).
 3. Cuerpo de 800–1.200 palabras, 6–9 `## `, con algo que el lector pueda usar hoy (tabla, lista, modelo o prueba). Evita que todos los
    artículos tengan la misma estructura.
 4. **Fuentes**: solo páginas que se abrieron y leyeron. Toda cifra lleva enlace en el texto y la fuente va en `sources`. Di el año, el

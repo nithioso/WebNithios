@@ -22,7 +22,7 @@ relatedGuides:
 relatedPosts:
   - por-que-sube-la-factura-de-la-nube
   - deuda-tecnica-explicada-para-gerentes
-  - que-hacer-si-hackean-tu-empresa
+  - due-diligence-tecnologica
 sources:
   - title: 'DORA: métricas de entrega de software'
     url: https://dora.dev/guides/dora-metrics/

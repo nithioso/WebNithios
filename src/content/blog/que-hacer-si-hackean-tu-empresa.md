@@ -5,6 +5,7 @@ description: 'Qué hacer en las primeras 24 horas de un ciberataque a tu empresa
 ogDescription: 'Aislar sin apagar, hablar por otro canal y no borrar nada. El orden correcto en las primeras 24 horas de un ataque.'
 summary: 'Desconecta de la red los equipos afectados, pero no los apagues ni los borres. Coordina por teléfono, no por el correo que puede estar comprometido. Llama a tu soporte técnico y a tu banco si hay dinero en riesgo, anota cada decisión con la hora y, si hay datos personales afectados, reporta a la SIC dentro de los 15 días hábiles.'
 category: seguridad
+draft: true
 publishedAt: 2026-12-30
 keywords:
   - qué hacer si hackean mi empresa

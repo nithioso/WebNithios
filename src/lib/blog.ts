@@ -23,14 +23,14 @@ export const postMinutes = (p: Post) => Math.max(1, Math.ceil(wordCount(p.body) 
 const order = (id: string) => (blogSlugs as readonly string[]).indexOf(id);
 let cache: Promise<Post[]> | undefined;
 
-/** Artículos del más reciente al más antiguo (a igual fecha, en el orden de blogSlugs). */
+/** Artículos publicados (sin `draft`), del más reciente al más antiguo (a igual fecha, en el orden de blogSlugs). */
 export function getPosts(): Promise<Post[]> {
   cache ??= getCollection('blog').then((all) => {
     for (const p of all) {
       if (order(p.id) < 0)
         throw new Error(`[blog] src/content/blog/${p.id}.md: slug no registrado en src/data/mapa-contenido.ts (blogSlugs).`);
     }
-    return all.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime() || order(a.id) - order(b.id));
+    return all.filter((p) => !p.data.draft).sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime() || order(a.id) - order(b.id));
   });
   return cache;
 }
