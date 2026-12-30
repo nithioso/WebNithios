@@ -14,8 +14,23 @@ const SUFFIX = ' | Nithios';
 
 const guias = defineCollection({
   loader: glob({ pattern: '[^_]*.md', base: './src/content/guias' }),
-  schema: z
+  schema: ({ image }) => z
     .object({
+      /**
+       * Video de YouTube de la guía (opcional; solo videos propios, ya publicados y con subtítulos). Se carga al tocarlo (VideoLite).
+       * `poster`: imagen local 16:9 (≥ 1280 px), ruta relativa al .md: ../../assets/videos/<slug>.webp
+       */
+      video: z
+        .object({
+          youtubeId: z.string().regex(/^[\w-]{11}$/, 'youtubeId: 11 caracteres'),
+          title: z.string().min(10).max(100),
+          description: z.string().min(40).max(300),
+          publishedAt: z.coerce.date(),
+          /** Duración ISO 8601, p. ej. PT4M30S. */
+          duration: z.string().regex(/^PT(\d+H)?(\d+M)?(\d+S)?$/),
+          poster: image(),
+        })
+        .optional(),
       /** <h1> y titular del artículo (≤ 90 car.). Puede ser una pregunta. */
       title: z.string().min(10).max(90),
       /** <title>: ≤ 60 car. contando « | Nithios» si no lo incluye. */

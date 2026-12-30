@@ -122,7 +122,7 @@ export const privacyPolicy = {
       id: 'whatsapp',
       title: '6. WhatsApp como canal de contacto',
       paragraphs: [
-        'Nuestro canal de atención es WhatsApp, un servicio prestado por un tercero. Al usarlo, tus mensajes también son tratados por ese proveedor conforme a sus propias condiciones y políticas de privacidad, que te recomendamos consultar. Ese tratamiento puede implicar el almacenamiento de información en servidores ubicados fuera de Colombia.',
+        `${site.email ? 'Atendemos por WhatsApp y por correo electrónico. WhatsApp es' : 'Nuestro canal de atención es WhatsApp,'} un servicio prestado por un tercero. Al usarlo, tus mensajes también son tratados por ese proveedor conforme a sus propias condiciones y políticas de privacidad, que te recomendamos consultar. Ese tratamiento puede implicar el almacenamiento de información en servidores ubicados fuera de Colombia.`,
       ],
     },
     {
@@ -202,3 +202,7 @@ export const cookieBanner = {
   },
 } as const;
 
+
+/** Párrafo de la sección de cookies que se muestra solo cuando alguna guía tiene video (campo `video`). */
+export const videoPrivacy =
+  'Algunas guías incluyen un video alojado en YouTube, un servicio de Google. El reproductor no se carga con la página: solo cuando tocas «Reproducir», tu navegador se conecta con YouTube en su modo de privacidad mejorada, y desde ese momento YouTube puede recibir datos técnicos y guardar información en tu navegador según sus propias políticas.';

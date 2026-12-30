@@ -1,7 +1,7 @@
 ---
 /**
  * Página de inicio de nithios.com.
- * Hero → propuesta de valor → servicios → proceso → portafolio → liderazgo → por qué Nithios → cobertura → FAQ → CTA.
+ * Hero → pruebas → propuesta de valor → servicios → proceso → portafolio → liderazgo → por qué Nithios → cobertura → FAQ → CTA.
  * Todo el contenido factual sale de src/data; aquí solo vive el copy propio de la home.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -14,6 +14,7 @@ import WhatsAppButton from '@/components/WhatsAppButton.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import FaqList from '@/components/FaqList.astro';
 import Icon from '@/components/Icon.astro';
+import HomeProof from '@/components/HomeProof.astro';
 import CeoPortrait from '@/components/CeoPortrait.astro';
 import GuidesBlock from '@/components/GuidesBlock.astro';
 import NeedsList from '@/components/NeedsList.astro';
@@ -133,6 +134,9 @@ const reasons: { icon: IconName; title: string; text: string; span: string; tone
   whatsappMessage={whatsappMessage}
 >
   <HomeHero whatsappMessage={whatsappMessage} />
+
+  <!-- Pruebas verificables (src/data/ceo.ts › homeProof) -->
+  <HomeProof />
 
   <!-- Propuesta de valor -->
   <Section

@@ -35,6 +35,13 @@ export const site = {
     display: '+57 305 302 7559',
     defaultMessage: 'Hola Nithios, quiero hablar sobre un proyecto de tecnología para mi empresa.',
   },
+  /**
+   * Correo público de @nithios.com y enlace https de la agenda. Vacíos ⇒ no se muestran en ninguna parte.
+   * Al llenarlos aparecen en /contacto/, footer, política, JSON-LD y llms-full.txt; public/llms.txt se edita a mano
+   * (`verify:seo` avisa). Nunca un correo personal ni de otro dominio.
+   */
+  email: '' as string,
+  bookingUrl: '' as string,
 } as const;
 
 /**
@@ -53,6 +60,13 @@ export const socialBand = {
   title: 'Sigue a Nithios',
   text: 'Encuéntranos en nuestras redes oficiales. Para hablar de tu proyecto, el canal directo es WhatsApp.',
 } as const;
+
+/** Canales de contacto publicados, en orden. Correo y agenda solo si tienen dato en `site`. */
+export const contactChannels: { id: 'whatsapp' | 'email' | 'booking'; label: string; text: string; href: string }[] = [
+  { id: 'whatsapp', label: 'WhatsApp', text: site.whatsapp.display, href: `https://wa.me/${site.whatsapp.number}` },
+  ...(site.email ? [{ id: 'email' as const, label: 'Correo', text: site.email, href: `mailto:${site.email}` }] : []),
+  ...(site.bookingUrl ? [{ id: 'booking' as const, label: 'Agenda', text: 'Agendar una reunión', href: site.bookingUrl }] : []),
+];
 
 /**
  * Genera un enlace de WhatsApp con mensaje prellenado y codificado.

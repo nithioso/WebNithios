@@ -8,6 +8,12 @@ Este documento es la referencia OBLIGATORIA para redactar páginas de servicio e
 
 Imítalos en estructura, extensión y tono. No toques plantillas, componentes ni estilos: todo sale de los datos.
 
+## Recursos de una guía: lista imprimible y video
+- **Lista imprimible** (`/guias/como-evaluar-la-tecnologia-de-tu-empresa/lista-para-imprimir/`): sus preguntas se LEEN del «Paso 2» de la guía. Si cambias ese paso, o la página:
+  `npm run build && npm run lista-pdf && npm run build`. `verify:links` falla si el PDF quedó viejo. Abre el PDF y míralo: deben ser tres páginas carta.
+- **Video**: campo opcional `video` (youtubeId, title, description, publishedAt, duration ISO, poster local 16:9 en `src/assets/videos/<tema>-<que-muestra>.webp`). Solo videos propios, con voz y subtítulos.
+- **Experiencia de Jonathan**: «casi 20 años de experiencia»; nunca «dirigiendo» ni «liderando» casi 20 años (empezó como desarrollador).
+
 ## 0. Mapa y slugs (no se inventan)
 
 Los slugs están registrados en `src/data/mapa-contenido.ts`. Solo se escriben archivos para slugs registrados:

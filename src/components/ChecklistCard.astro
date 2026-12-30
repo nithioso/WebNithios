@@ -1,0 +1,25 @@
+---
+/** Tarjeta de la lista imprimible (PDF + versión en línea). Textos: src/data/lista-evaluacion.ts › card. */
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { checklistPage as c } from '@/data/lista-evaluacion';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<aside class:list={['rounded-(--radius-card) border border-line-gold bg-gold-500/5 p-6 md:p-8', className]} aria-label="Lista para descargar">
+  <div class="flex items-start gap-4">
+    <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl border border-line-gold text-gold-300"><Icon name="clipboard" size={24} /></span>
+    <div>
+      <p class="text-xl font-semibold tracking-[-0.02em] text-pearl">{c.card.title}</p>
+      <p class="mt-2 leading-relaxed text-mist">{c.card.text}</p>
+    </div>
+  </div>
+  <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+    <Button href={c.pdf} size="sm" external>{c.card.pdfLabel}</Button>
+    <Button href={c.path} size="sm" variant="glass">{c.card.pageLabel}</Button>
+  </div>
+</aside>

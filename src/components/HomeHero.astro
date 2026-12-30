@@ -6,8 +6,8 @@
  */
 import WhatsAppButton from './WhatsAppButton.astro';
 import Button from './Button.astro';
-import Icon from './Icon.astro';
-import { coverage } from '@/data/site';
+import { Image } from 'astro:assets';
+import { ceo } from '@/data/ceo';
 
 interface Props {
   whatsappMessage?: string;
@@ -30,7 +30,6 @@ const particles = Array.from({ length: 42 }, () => ({
   t: +(4 + rand() * 5).toFixed(2),
 }));
 
-const pillars = ['Consultoría tecnológica', 'Software a medida', 'Inteligencia artificial', coverage.short];
 ---
 
 <section
@@ -132,18 +131,16 @@ const pillars = ['Consultoría tecnológica', 'Software a medida', 'Inteligencia
   </div>
 
   <div class="hero-in hero-in-4 container-x mt-14">
-    <ul
-      class="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-smoke"
-      aria-label="Lo que hacemos"
+    <!-- Quién responde: cara y trayectoria visibles sin bajar (lleva a #pruebas) -->
+    <a
+      href="#pruebas"
+      class="glass mx-auto flex w-fit max-w-full items-center gap-4 rounded-full py-2.5 pr-6 pl-2.5 text-left transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400"
     >
-      {
-        pillars.map((p) => (
-          <li class="inline-flex items-center gap-2">
-            <Icon name="check" size={16} class="text-gold-400" />
-            {p}
-          </li>
-        ))
-      }
-    </ul>
+      {ceo.photo && <Image src={ceo.photo} alt={`Foto de ${ceo.name}`} width={112} height={112} fit="cover" position="top" loading="eager" class="size-14 shrink-0 rounded-full object-cover object-top" />}
+      <span class="min-w-0 text-sm leading-snug">
+        <span class="block font-medium text-pearl">{ceo.name}</span>
+        <span class="mt-0.5 block text-mist">{ceo.jobTitle} · Casi 20 años de experiencia</span>
+      </span>
+    </a>
   </div>
 </section>

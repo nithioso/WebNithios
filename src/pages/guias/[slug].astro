@@ -7,6 +7,7 @@
  */
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import Section from '@/components/Section.astro';
@@ -21,7 +22,10 @@ import { quoteCtaGuides } from '@/data/guias';
 import { getGuides, guidePath, readingMinutes, wordCount, formatDate, isoDate, enhanceGuideHtml, splitAtMiddleHeading, type Guide } from '@/lib/guias';
 import { serviceLinks, guideLinks, projectLinks } from '@/lib/enlaces';
 import { guideOgImage } from '@/lib/images';
-import { article, faqPage, ids, type Crumb } from '@/lib/schema';
+import { article, faqPage, videoObject, ids, type Crumb } from '@/lib/schema';
+import VideoLite from '@/components/VideoLite.astro';
+import ChecklistCard from '@/components/ChecklistCard.astro';
+import { checklistPage } from '@/data/lista-evaluacion';
 import ProjectCard from '@/components/ProjectCard.astro';
 import OfferInline from '@/components/OfferInline.astro';
 import ShareLinks from '@/components/ShareLinks.astro';
@@ -87,6 +91,7 @@ const jsonLd = [
     aboutPaths: services.map((s) => s.path),
   }),
   faqPage(g.faqs, path),
+  ...(g.video ? [videoObject({ ...g.video, uploadDate: isoDate(g.video.publishedAt), path, thumbnail: (await getImage({ src: g.video.poster, width: 1280, format: 'jpeg' })).src })] : []),
 ];
 ---
 
@@ -142,6 +147,9 @@ const jsonLd = [
           </h2>
           <p class="mt-4 text-lg leading-relaxed font-medium tracking-[-0.01em] text-pearl md:text-xl md:leading-relaxed">{g.summary}</p>
         </aside>
+
+        {g.video && <VideoLite {...g.video} class="mt-8" />}
+        {guide.id === checklistPage.guide && <ChecklistCard class="mt-8" />}
 
         {
           toc.length > 1 && (

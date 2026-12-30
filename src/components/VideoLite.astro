@@ -1,0 +1,62 @@
+---
+/**
+ * Video de YouTube que solo se carga al tocarlo: hasta entonces es una imagen local y no hay conexión con Google.
+ * Usa youtube-nocookie.com (único origen de `frame-src` en la CSP). Sin JavaScript, el enlace abre YouTube.
+ * <VideoLite {...guide.data.video} />  · datos: campo `video` de la guía (src/content.config.ts)
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  youtubeId: string;
+  title: string;
+  poster: ImageMetadata;
+  class?: string;
+}
+
+const { youtubeId, title, poster, class: className } = Astro.props;
+---
+
+<figure class={className}>
+  <div class="relative aspect-video overflow-hidden rounded-(--radius-card) border border-line bg-ink-850" data-video={youtubeId} data-video-title={title}>
+    <a
+      href={`https://www.youtube.com/watch?v=${youtubeId}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group absolute inset-0 flex items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold-400"
+      aria-label={`Reproducir el video: ${title}`}
+    >
+      <Image src={poster} alt={`Portada del video: ${title}`.slice(0, 140)} widths={[480, 800, 1280]} sizes="(min-width: 768px) 40rem, 92vw" class="absolute inset-0 size-full object-cover" />
+      <span class="relative inline-flex size-18 items-center justify-center rounded-full bg-gold text-ink-950 shadow-gold transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="ml-1 size-8" fill="currentColor"><path d="M7 4.5v15l12-7.5z"></path></svg>
+      </span>
+    </a>
+  </div>
+  <figcaption class="mt-3 text-sm leading-relaxed text-smoke">
+    <span class="font-medium text-mist">{title}.</span> Al reproducirlo, tu navegador se conecta con YouTube. <a href="/politica-de-privacidad/#cookies" class="link-inline">Cómo tratamos tus datos</a>
+  </figcaption>
+</figure>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-video]').forEach((box) => {
+      const link = box.querySelector('a');
+      if (!link || box.dataset.ready) return;
+      box.dataset.ready = 'true';
+      link.addEventListener('click', (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        e.stopPropagation(); // No sale del sitio: que no cuente como outbound_click.
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(box.dataset.video ?? '')}?autoplay=1&rel=0&playsinline=1&hl=es`;
+        f.title = box.dataset.videoTitle ?? 'Video';
+        f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+        f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.className = 'absolute inset-0 size-full border-0';
+        box.replaceChildren(f);
+        f.focus();
+      });
+    });
+  });
+</script>

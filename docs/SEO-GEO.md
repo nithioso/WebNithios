@@ -227,7 +227,7 @@ cada palabra clave, las señales de marca y perfiles de empresa, y que los busca
 prometer un puesto ni una cita.
 **Acciones fuera del sitio (usuario):**
 - [ ] Google Search Console (propiedad de dominio por DNS) + enviar sitemap + solicitar indexación de las URL nuevas (junta directiva) y de las cambiadas.
-- [ ] Bing Webmaster Tools (importar desde GSC) + IndexNow tras cada despliegue.
+- [ ] Bing Webmaster Tools (importar desde GSC) (IndexNow ya está listo, ver docs/DESPLIEGUE.md).
 - [x] Perfiles de LinkedIn, Instagram, Facebook y YouTube en `sameAs` (`site.ts › socialProfiles`). Perfil de Empresa de Google: SOLO si hay atención presencial; un negocio que atiende únicamente en línea no califica (support.google.com/business/answer/13763036).
 - [ ] Enlaces de calidad: perfil de Jonathan en LinkedIn enlazando a nithios.com y a `/servicios/miembro-de-junta-directiva-tecnologia/`; directorios
   serios del sector (cámaras de comercio, gremios TI) con NAP idéntico: «Nithios · WhatsApp +57 305 302 7559 · Colombia (dirigida desde Medellín)».
@@ -272,8 +272,8 @@ Revisar de nuevo en Search Console a los 30–60 días: impresiones, posición m
    Al publicar páginas nuevas (servicios específicos y guías): inspeccionar y solicitar indexación de cada URL y revisar «Páginas» y «Mejoras» (FAQ, breadcrumbs).
 5. **Bing Webmaster Tools**: importar desde Search Console (o verificar por DNS/CNAME); enviar el sitemap. Bing alimenta a Copilot y a
    varios motores de IA.
-5b. **IndexNow** (Bing, Yandex, Seznam…): generar una clave en Bing Webmaster, publicarla como `public/<clave>.txt` y, tras cada despliegue,
-   enviar las URL nuevas o cambiadas (`POST https://api.indexnow.org/indexnow` con `host`, `key` y `urlList`). Sitio estático: se hace a mano o con un script; no hay plugin.
+5b. **IndexNow** (Bing y otros; Google no participa): clave en `public/<clave>.txt` y `npm run indexnow -- /ruta/` tras cada despliegue, SOLO con
+   las URL nuevas o cambiadas (`--all` una única vez). Pasos: docs/DESPLIEGUE.md. Un 200/202 confirma la recepción, no la indexación.
 6. **Google Business Profile**: crear el perfil como *empresa de servicios sin ubicación física* (ocultar dirección) con área de servicio
    Colombia y ciudades principales, categoría p. ej. "Consultor informático" / "Empresa de software", teléfono WhatsApp y sitio web.
    Solo con datos reales; la verificación la exige Google.

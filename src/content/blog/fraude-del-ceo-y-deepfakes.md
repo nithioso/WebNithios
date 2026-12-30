@@ -25,7 +25,7 @@ sources:
   - title: 'FBI IC3: qué es el fraude por correo empresarial comprometido (BEC)'
     url: https://www.ic3.gov/CrimeInfo/BEC
   - title: 'SecurityWeek: cifras del informe anual del FBI sobre 2025'
-    url: https://www.securityweek.com/fbi-cybercrime-losses-neared-21-billion-in-2025/amp/
+    url: https://www.securityweek.com/fbi-cybercrime-losses-neared-21-billion-in-2025/
   - title: 'CFO Dive: el caso Arup y la videollamada falsa'
     url: https://www.cfodive.com/news/scammers-siphon-25m-engineering-firm-arup-deepfake-cfo-ai/716501/
   - title: 'Policía Nacional de Colombia: ciberseguridad y CAI Virtual'
@@ -39,7 +39,7 @@ El caso es extremo por el monto, no por el método. La versión pequeña llega p
 
 ## Cómo funciona el fraude del CEO
 
-El FBI lo llama *business email compromise* y lo describe como una [estafa dirigida a quienes hacen transferencias](https://www.ic3.gov/CrimeInfo/BEC), a menudo desde cuentas de correo legítimas que fueron tomadas. Es un negocio enorme: en 2025 las denuncias ante esa entidad sumaron [alrededor de 3.000 millones de dólares en pérdidas](https://www.securityweek.com/fbi-cybercrime-losses-neared-21-billion-in-2025/amp/) solo por esta modalidad.
+El FBI lo llama *business email compromise* y lo describe como una [estafa dirigida a quienes hacen transferencias](https://www.ic3.gov/CrimeInfo/BEC), a menudo desde cuentas de correo legítimas que fueron tomadas. Es un negocio enorme: en 2025 las denuncias ante esa entidad sumaron [alrededor de 3.000 millones de dólares en pérdidas](https://www.securityweek.com/fbi-cybercrime-losses-neared-21-billion-in-2025/) solo por esta modalidad.
 
 Casi siempre adopta una de estas formas:
 

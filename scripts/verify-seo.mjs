@@ -323,6 +323,10 @@ const newest = [...llmsFull.matchAll(/(?:Publicad|Actualizad)[oa]: (\d{1,2}) de 
 if (!newest) fail('llms-full.txt sin fechas de publicación legibles');
 if (!llmsDate) fail('llms.txt sin «Última actualización de este archivo: AAAA-MM-DD»');
 else if (newest && llmsDate < newest) fail(`llms.txt: fecha ${llmsDate} anterior al contenido más reciente (${newest})`);
+// Correo publicado en el JSON-LD (site.email) → también en llms.txt, que se edita a mano.
+const orgEmail = [...orgJson].map((o) => JSON.parse(o).email).find(Boolean);
+if (orgEmail && !llms.includes(orgEmail)) fail(`llms.txt no menciona el correo ${orgEmail} (site.email)`);
+if (orgEmail && !orgEmail.endsWith('@nithios.com')) fail(`site.email debe ser @nithios.com: ${orgEmail}`);
 for (const m of llms.matchAll(/^- \[[^\]]+\]\([^)]+\)\s*$/gm)) fail(`llms.txt: enlace sin descripción: ${m[0].trim()}`);
 for (const r of indexable) {
   if (!llms.includes(SITE + r + ')') && !llms.includes(SITE + r + ' ')) {

@@ -53,7 +53,7 @@ export default {
         },
         {
           icon: 'briefcase',
-          title: 'Casi 20 años dirigiendo tecnología',
+          title: 'Casi 20 años de experiencia',
           text: 'CTO, director y líder de innovación en retail, educación y servicios. Hoy, como CTO de una institución de educación superior, dirige su estrategia de innovación y tecnología.',
         },
         {

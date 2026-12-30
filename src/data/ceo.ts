@@ -126,6 +126,12 @@ export interface Ceo {
   linkedin?: string;
   photo?: ImageMetadata;
   photoAlt?: string;
+  /** Franja de pruebas de la home (HomeProof). Solo hechos ya publicados en este archivo o en projects.ts. */
+  homeProof: {
+    title: string;
+    intro: string;
+    items: { value: string; label: string; text: string; link: { label: string; href: string } }[];
+  };
   seoTitle: string;
   seoDescription: string;
   whatsappMessage: string;
@@ -383,9 +389,33 @@ export const ceo: Ceo = {
   linkedin: 'https://www.linkedin.com/in/jonathan-osorio-correa',
   photo: photo,
   photoAlt: 'Retrato en blanco y negro de Jonathan Osorio, CEO y Fundador de Nithios, sobre fondo oscuro',
+  homeProof: {
+    title: 'Conoce quién está detrás de Nithios.',
+    intro: 'Revisa su trayectoria y prueba software nuestro que ya está en línea.',
+    items: [
+      {
+        value: '36 %',
+        label: 'Menos gasto mensual en la nube',
+        text: 'Logro de Jonathan en una etapa anterior de su carrera, al optimizar y automatizar la infraestructura de una organización.',
+        link: { label: 'Ver sus resultados', href: '/jonathan-osorio/#resultados' },
+      },
+      {
+        value: 'Junta directiva',
+        label: 'Conoce una junta desde adentro',
+        text: 'Ha sido miembro de la junta directiva de la Asociación Drupal Colombia.',
+        link: { label: 'Ver su perfil para juntas', href: '/jonathan-osorio/#junta-directiva' },
+      },
+      {
+        value: 'En línea',
+        label: 'Software de Nithios que puedes probar',
+        text: 'Chelato Toons, un videojuego web para una activación de marca, está abierto y se juega desde el celular.',
+        link: { label: 'Ver el caso y jugar', href: '/portafolio/chelato-toons/' },
+      },
+    ],
+  },
   seoTitle: 'Jonathan Osorio: CEO de Nithios y líder en tecnología',
   seoDescription:
-    'Jonathan Osorio, CEO de Nithios: Ingeniero de Sistemas y Especialista en Gerencia de TI con casi 20 años liderando tecnología en retail, educación y servicios.',
+    'Jonathan Osorio, CEO de Nithios: Ingeniero de Sistemas y Especialista en Gerencia de TI con casi 20 años de experiencia en retail, educación y servicios.',
   whatsappMessage: 'Hola Jonathan, quiero conversar sobre un proyecto de tecnología para mi empresa.',
 };
 
