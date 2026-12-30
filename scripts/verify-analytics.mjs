@@ -187,6 +187,8 @@ const need = {
   'connect-src': ['https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.google.com'],
 };
 if (!cspLine) fail('public/.htaccess sin Content-Security-Policy');
+// El servidor de producción no quita el escape \\" y la cabecera queda inválida (ocurrió con Permissions-Policy el 30 dic 2026).
+for (const l of htaccess.split('\n')) if (/^\s*Header\b.*\\"/.test(l)) fail(`public/.htaccess: comillas escapadas en una cabecera: ${l.trim().slice(0, 70)}…`);
 const scriptSrc = directive('script-src');
 for (const bad of ["'unsafe-inline'", "'unsafe-eval'", "'strict-dynamic'", 'https:', '*']) if (scriptSrc.includes(bad)) fail(`CSP script-src no debe incluir ${bad}`);
 if (gtmId) for (const [d, hosts] of Object.entries(need)) for (const h of hosts) if (!directive(d).includes(h)) fail(`CSP ${d} sin ${h}`);
