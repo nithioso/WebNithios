@@ -46,6 +46,8 @@ la vista previa de GitHub Pages… Allí no existe `dataLayer` ni se pide gtm.js
 `footer-telefono`, `fab`, `formulario` (envío y enlace «Abre WhatsApp aquí»), `formulario-respaldo`, `contacto-canal`, `cotizador` (envío del brief),
 `cotizador-respaldo` (WhatsApp directo bajo la versión sin JS); el formulario sin JS del cotizador va a wa.me por GET y no genera `whatsapp_click`. Sin atributo se usa el
 `id` de la `<section>` contenedora (p. ej. `perfil`, `hablemos`) o el landmark (`header`/`footer`/`contenido`).
+Redes: `outbound_click` con `link_location` = `redes` (franja), `footer` o `header` (menú móvil). Compartir una guía usa `api.whatsapp.com`, así que cuenta como
+`outbound_click` (`link_domain`) y NO como `whatsapp_click`: compartir no es un contacto.
 Un envío del formulario produce `contact_form_submit` **y** `whatsapp_click` (`link_location=formulario`). Un envío del cotizador produce `quote_submit` **y** `whatsapp_click` (`link_location=cotizador`).
 
 ## CSP (`public/.htaccess`)

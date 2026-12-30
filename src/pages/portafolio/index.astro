@@ -13,7 +13,7 @@ import Button from '@/components/Button.astro';
 import PortfolioShowcase from '@/components/PortfolioShowcase.astro';
 import { sortedProjects, portfolioFaqs } from '@/data/projects';
 import { getService } from '@/data/services';
-import { coverage, absoluteUrl } from '@/data/site';
+import { coverage, absoluteUrl, quoteToolLink } from '@/data/site';
 import { itemList, projectWork, faqPage } from '@/lib/schema';
 import { projectOgImage, pageOgImage } from '@/lib/images';
 
@@ -168,6 +168,6 @@ const og = await pageOgImage('/portafolio/');
     title="¿Tienes un proceso que merece su propio software?"
     text="Cuéntanos qué quieres resolver. Te respondemos por WhatsApp y te proponemos el siguiente paso, estés en Bogotá, Medellín, Cali o cualquier ciudad de Colombia."
     message={whatsappMessage}
-    secondary={{ label: 'Ver servicios', href: '/servicios/' }}
+    secondary={quoteToolLink}
   />
 </BaseLayout>

@@ -23,6 +23,9 @@ import CeoEducation from '@/components/CeoEducation.astro';
 import CeoCompetencies from '@/components/CeoCompetencies.astro';
 import { ceo, ceoPage } from '@/data/ceo';
 import { services } from '@/data/services';
+import { leadershipSection, leadershipServices } from '@/data/recorridos';
+import { serviceLink } from '@/lib/enlaces';
+import SocialLinks from '@/components/SocialLinks.astro';
 import { sortedProjects } from '@/data/projects';
 import type { Faq } from '@/data/faqs';
 import { ids, faqPage, type Crumb } from '@/lib/schema';
@@ -51,6 +54,7 @@ const sections = {
   vision: true,
   dominio: true,
   metodo: true,
+  servicios: true,
   portafolio: featuredProjects.length > 0,
   preguntas: true,
 };
@@ -291,6 +295,18 @@ const og = await pageOgImage('/jonathan-osorio/');
     </Fragment>
   </Section>
 
+  <!-- FORMAS DE TRABAJAR CON NITHIOS (src/data/recorridos.ts › leadershipServices) -->
+  <Section id="servicios" eyebrow={leadershipSection.eyebrow} title={leadershipSection.title} intro={leadershipSection.intro} tone={tones.servicios}>
+    <div class="grid gap-5 md:grid-cols-2">
+      {
+        leadershipServices.map((l, i) => {
+          const s = serviceLink(l.service);
+          return s && <Card tone={i === 0 ? 'gold' : 'glass'} icon={s.icon} eyebrow={l.eyebrow} title={s.name} text={l.text} href={s.path} revealDelay={(i % 2) * 100} />;
+        })
+      }
+    </div>
+  </Section>
+
   <!-- PORTAFOLIO: lo que construye el equipo que dirige -->
   {
     featuredProjects.length > 0 && (
@@ -322,6 +338,8 @@ const og = await pageOgImage('/jonathan-osorio/');
       ¿Tienes más dudas sobre cómo trabajamos? Revisa las{' '}<a href="/preguntas-frecuentes/" class="link-inline">preguntas frecuentes</a>{' '}o visita la{' '}<a href="/contacto/" class="link-inline">página de contacto</a>.
     </p>
   </Section>
+
+  <SocialLinks variant="band" />
 
   <CtaBand
     title={ctaTitle}

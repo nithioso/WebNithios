@@ -1,0 +1,50 @@
+---
+/**
+ * Tarjeta de servicio relacionado DENTRO de un artículo (a mitad de lectura). Discreta: un destino principal.
+ * <OfferInline offer={guideOffers[slug]} />  ·  `offer.quote` lleva al cotizador y deja el servicio como enlace secundario.
+ */
+import Icon from './Icon.astro';
+import { serviceLink } from '@/lib/enlaces';
+import { quoteToolLink } from '@/data/site';
+import type { GuideOffer } from '@/data/recorridos';
+
+interface Props {
+  offer: GuideOffer;
+  class?: string;
+}
+
+const { offer, class: className } = Astro.props;
+const service = serviceLink(offer.service);
+const links = service
+  ? offer.quote
+    ? [quoteToolLink, { label: service.name, href: service.path }]
+    : [{ label: `Ver ${service.name}`, href: service.path }]
+  : [];
+---
+
+{
+  service && (
+    <aside class:list={['my-14 rounded-(--radius-card) border border-line-gold bg-gold-500/5 p-7 md:p-8', className]} aria-label="Servicio relacionado de Nithios">
+      <div class="flex flex-col gap-5 sm:flex-row">
+        <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl border border-line-gold bg-gold-500/8 text-gold-300">
+          <Icon name={offer.icon} size={24} />
+        </span>
+        <div class="min-w-0">
+          <p class="text-xl font-semibold tracking-[-0.02em] text-pearl">{offer.title}</p>
+          <p class="mt-2 leading-relaxed text-mist">{offer.text}</p>
+          <p class="mt-3 flex flex-wrap gap-x-6">
+            {links.map((l) => (
+              <a
+                href={l.href}
+                class="group inline-flex min-h-11 items-center gap-2 font-medium text-gold-300 hover:text-gold-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+              >
+                {l.label}
+                <Icon name="arrow-right" size={18} class="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+              </a>
+            ))}
+          </p>
+        </div>
+      </div>
+    </aside>
+  )
+}

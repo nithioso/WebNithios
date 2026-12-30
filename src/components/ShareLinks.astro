@@ -1,0 +1,48 @@
+---
+/**
+ * Compartir un contenido por LinkedIn, WhatsApp o Facebook con enlaces normales: sin JavaScript, SDK ni rastreadores.
+ * <ShareLinks path="/guias/…/" title="…" label="Comparte esta guía" />
+ * WhatsApp usa api.whatsapp.com (no wa.me/<número>) para no contarse como contacto (`whatsapp_click`).
+ */
+import Icon from './Icon.astro';
+import { absoluteUrl } from '@/data/site';
+
+interface Props {
+  path: string;
+  title: string;
+  label?: string;
+  class?: string;
+}
+
+const { path, title, label = 'Comparte este contenido', class: className } = Astro.props;
+const url = absoluteUrl(path);
+const e = encodeURIComponent;
+const targets = [
+  { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${e(url)}` },
+  { label: 'WhatsApp', href: `https://api.whatsapp.com/send?text=${e(`${title} ${url}`)}` },
+  { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${e(url)}` },
+];
+---
+
+<div class:list={['flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5', className]}>
+  <p class="font-medium text-pearl">{label}</p>
+  <ul class="flex flex-wrap gap-2.5" aria-label={label}>
+    {
+      targets.map((t) => (
+        <li>
+          <a
+            href={t.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium text-mist transition-colors hover:border-line-strong hover:text-pearl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+          >
+            <span class="sr-only">Compartir en </span>
+            {t.label}
+            <Icon name="arrow-up-right" size={16} />
+            <span class="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>

@@ -9,6 +9,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import WhatsAppButton from './WhatsAppButton.astro';
+import SocialLinks from './SocialLinks.astro';
 import { nav, site, waLink } from '@/data/site';
 
 interface Props {
@@ -99,6 +100,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           </a>{' '}
           · Atención en toda Colombia
         </p>
+        <SocialLinks variant="plain" class="mt-2 flex justify-center" />
       </div>
     </nav>
   </div>
