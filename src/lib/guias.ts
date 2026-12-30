@@ -90,3 +90,14 @@ export function enhanceGuideHtml(html: string): string {
     return out;
   });
 }
+
+/**
+ * Parte el HTML de una guía en dos justo antes del <h2> más cercano a la mitad del texto (nunca antes del segundo <h2>),
+ * para insertar una tarjeta entre secciones sin cortar párrafos, listas ni tablas.
+ */
+export function splitAtMiddleHeading(html: string): [string, string] {
+  const cuts = [...html.matchAll(/<h2\b/g)].map((m) => m.index).slice(1);
+  if (!cuts.length) return [html, ''];
+  const cut = cuts.reduce((a, b) => (Math.abs(b - html.length / 2) < Math.abs(a - html.length / 2) ? b : a));
+  return [html.slice(0, cut), html.slice(cut)];
+}

@@ -31,6 +31,7 @@ Astro 7 (output estático, `trailingSlash: 'always'`, `build.format: 'directory'
 - Consultas reales de Search Console → URL dueña: docs/SEO-GEO.md (tabla de intenciones y «Consultas observadas»).
 - Enlazado: guías destacadas en home/`/servicios/`/líneas → `src/data/guias.ts › featuredGuides` (`GuidesBlock`); casos → servicios: `projects.ts › relatedServicePages`.
 - GEO: `public/llms.txt` (a mano, una línea por página) · `/llms-full.txt` GENERADO por `src/pages/llms-full.txt.ts` (no editar a mano) · sitemap con `<image:image>` (serialize en `astro.config.mjs`).
+- Venta cruzada: `src/data/recorridos.ts` (antes/junto/después por servicio, rutas, necesidad → servicio, tarjeta a mitad de guía, lateral de FAQ, formas de trabajar en `/jonathan-osorio/`). Servicio o guía nuevos → añadir su entrada ahí (tipado: `npm run check` falla si falta). Redes: `SocialLinks`; compartir: `ShareLinks` (sin scripts de terceros).
 - `src/lib/schema.ts` — builders JSON-LD · `src/lib/icons.ts` — set de íconos (`IconName`).
 - `src/layouts/BaseLayout.astro` — head SEO, header, footer, FAB, banner de cookies, reveal. Todas las páginas lo usan.
 - `src/scripts/analytics.ts` — GTM + Consent Mode v2 + eventos del dataLayer (`page_view`, `whatsapp_click`, `outbound_click`, `contact_form_submit`, `quote_step`, `quote_submit`); enlaces a WhatsApp con `data-wa-location` (prop `location` de `WhatsAppButton`). Textos del banner: `privacy.ts › cookieBanner`. Dominios de Google en la CSP: docs/ANALITICA.md.

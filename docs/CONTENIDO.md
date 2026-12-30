@@ -179,6 +179,8 @@ clientes, testimonios, casos, premios, certificaciones, alianzas, herramientas �
   alimenta el botón «Leer la guía» del hero), `related.projects` solo si el caso ilustra ese servicio
   (p. ej. logística → automatización/plataformas web; Krystal → apps móviles/plataformas web; comercio internacional → plataformas web).
 - Guía: `relatedServices` 1–3 (el servicio específico primero), `relatedGuides` 2–3, cuerpo con 3–6 enlaces internos.
+- Venta cruzada (`src/data/recorridos.ts`, obligatorio al crear una página): servicio nuevo → entrada en `serviceJourneys` (3 pasos: antes/junto/después) y en `needs`;
+  guía nueva → entrada en `guideOffers`. El texto dice POR QUÉ conviene ese paso (1–2 frases, ≤ 170 car.), sin prometer resultados, plazos ni precios.
 - Ancla = nombre del destino o su keyword, nunca «clic aquí». Una URL no se enlaza dos veces en la misma sección.
 
 ## 6. FAQ (cada pregunta una sola vez en todo el sitio)
