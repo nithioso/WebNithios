@@ -327,7 +327,7 @@ export default {
   related: {
     services: ['cto-externo', 'inteligencia-artificial-para-empresas', 'modernizacion-de-sistemas'],
     guides: [
-      'que-es-un-cto-externo',
+      'preguntas-de-ia-y-ciberseguridad-para-la-junta-directiva',
       'que-es-un-cto',
       'como-empezar-con-inteligencia-artificial-en-tu-empresa',
     ],

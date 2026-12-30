@@ -34,6 +34,7 @@ export default {
         'La diferencia con un proveedor de desarrollo también es clara: el CTO externo no vende horas de programación ni defiende un producto. Su trabajo es representar los intereses de tu empresa frente a proveedores, plataformas y equipos, incluido cuando la mejor decisión es no construir nada o comprar una herramienta que ya existe.',
         'En la práctica, el rol se adapta a tu etapa: en una empresa que apenas empieza a digitalizarse se concentra en ordenar prioridades y elegir bien; en una que ya tiene software propio, en arquitectura, seguridad, calidad y gestión del equipo o del proveedor; y en una que prepara un proyecto grande, en definir el alcance y vigilar la ejecución.',
         'Un CTO externo tampoco es un consejero de la junta directiva: dirige y ejecuta la tecnología junto a la gerencia. Si lo que tu empresa necesita es criterio tecnológico en el máximo órgano de gobierno, sin funciones ejecutivas, el servicio indicado es el de [miembro de junta directiva experto en tecnología](/servicios/miembro-de-junta-directiva-tecnologia/).',
+        'Y si tu empresa todavía es un emprendimiento que está definiendo su primer producto, probablemente no necesites dirección continua, sino ayuda con las primeras decisiones: para eso está la [asesoría tecnológica para emprendimientos](/servicios/asesoria-tecnologica-para-emprendimientos/).',
         'Nithios está dirigida por [Jonathan Osorio Correa](/jonathan-osorio/), CEO y Fundador, con trayectoria como CTO y líder de innovación en organizaciones de retail, educación y servicios.',
       ],
     },
@@ -246,11 +247,11 @@ export default {
   ],
 
   related: {
-    services: ['modernizacion-de-sistemas', 'inteligencia-artificial-para-empresas', 'miembro-de-junta-directiva-tecnologia'],
+    services: ['modernizacion-de-sistemas', 'inteligencia-artificial-para-empresas', 'miembro-de-junta-directiva-tecnologia', 'asesoria-tecnologica-para-emprendimientos'],
     guides: [
       'que-es-un-cto-externo',
       'que-es-un-cto',
-      'transformacion-digital-para-pymes-por-donde-empezar',
+      'como-evaluar-la-tecnologia-de-tu-empresa',
     ],
     projects: [],
   },

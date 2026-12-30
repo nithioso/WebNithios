@@ -289,7 +289,7 @@ export const serviceDetails: ServiceDetail[] = [
         category: 'consultoria',
         question: '¿Qué incluye un diagnóstico tecnológico?',
         answer:
-          'Un diagnóstico tecnológico incluye el mapeo de tus procesos clave, el inventario de sistemas, integraciones y datos, la identificación de cuellos de botella y riesgos, y una lista de oportunidades priorizadas por impacto y esfuerzo. Es la base para construir la hoja de ruta de transformación digital.',
+          'Un diagnóstico tecnológico incluye el mapeo de tus procesos clave, el inventario de sistemas, integraciones y datos, la identificación de cuellos de botella y riesgos, y una lista de oportunidades priorizadas por impacto y esfuerzo. Es la base para construir la hoja de ruta de transformación digital. Si quieres empezar por tu cuenta, usa la lista de la guía [cómo evaluar la tecnología de tu empresa](/guias/como-evaluar-la-tecnologia-de-tu-empresa/).',
       },
       {
         category: 'consultoria',
@@ -522,7 +522,7 @@ export const serviceDetails: ServiceDetail[] = [
         category: 'desarrollo',
         question: '¿Qué es un MVP y por qué conviene empezar por ahí?',
         answer:
-          'Un MVP o producto mínimo viable es la primera versión de un software con las funciones esenciales para resolver el problema principal. Conviene porque permite validar la idea con usuarios reales, aprender de su uso y decidir con evidencia en qué invertir después, reduciendo el riesgo del proyecto.',
+          'Un MVP o producto mínimo viable es la primera versión de un software con las funciones esenciales para resolver el problema principal. Conviene porque permite validar la idea con usuarios reales, aprender de su uso y decidir con evidencia en qué invertir después, reduciendo el riesgo del proyecto. La guía [qué construir primero en un producto digital](/guias/producto-minimo-viable-que-construir-primero/) explica cómo recortarlo.',
       },
       {
         category: 'desarrollo',

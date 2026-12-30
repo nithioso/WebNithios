@@ -22,6 +22,7 @@ export const servicePageSlugs = [
   'desarrollo-de-plataformas-web',
   'modernizacion-de-sistemas',
   'miembro-de-junta-directiva-tecnologia',
+  'asesoria-tecnologica-para-emprendimientos',
 ] as const;
 export type ServicePageSlug = (typeof servicePageSlugs)[number];
 
@@ -40,6 +41,9 @@ export const guideSlugs = [
   'que-es-un-cto',
   'cuanto-cuesta-desarrollar-una-app-en-colombia',
   'como-publicar-y-distribuir-una-app-movil',
+  'producto-minimo-viable-que-construir-primero',
+  'como-evaluar-la-tecnologia-de-tu-empresa',
+  'preguntas-de-ia-y-ciberseguridad-para-la-junta-directiva',
 ] as const;
 export type GuideSlug = (typeof guideSlugs)[number];
 

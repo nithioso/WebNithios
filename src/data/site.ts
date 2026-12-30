@@ -38,6 +38,16 @@ export const site = {
 } as const;
 
 /**
+ * Perfiles oficiales de la marca, abiertos por el usuario (dic 2026). Alimentan el footer, `organization().sameAs` y /llms-full.txt.
+ * Solo URL confirmadas. Falta Facebook: la página existe, pero su URL no está confirmada (docs/PENDIENTES.md).
+ */
+export const socialProfiles = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/nithios' },
+  { label: 'Instagram', href: 'https://www.instagram.com/somosnithios/' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@Nithios' },
+] as const;
+
+/**
  * Genera un enlace de WhatsApp con mensaje prellenado y codificado.
  * @example waLink('Hola, quiero una consultoría tecnológica')
  */

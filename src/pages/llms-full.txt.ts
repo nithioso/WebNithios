@@ -4,7 +4,7 @@
  * Solo publica lo que ya está en la web (mismas reglas anti-alucinación; casos anonimizados; CEO sin fechas ni empleadores).
  */
 import type { APIRoute } from 'astro';
-import { site, cities, coverage, absoluteUrl } from '@/data/site';
+import { site, socialProfiles, cities, coverage, absoluteUrl } from '@/data/site';
 import { services } from '@/data/services';
 import { serviceDetails } from '@/data/service-details';
 import { servicePages, servicePagePath } from '@/data/servicios';
@@ -176,6 +176,7 @@ export const GET: APIRoute = async () => {
   push(
     '## Contacto',
     `WhatsApp ${site.whatsapp.display} — https://wa.me/${site.whatsapp.number} · Página de contacto: ${absoluteUrl('/contacto/')}`,
+    `Perfiles oficiales: ${socialProfiles.map((s) => `${s.label} ${s.href}`).join(' · ')}`,
     `Ciudades atendidas de forma remota: ${cities.join(', ')} y cualquier otra ciudad de Colombia.`,
   );
 

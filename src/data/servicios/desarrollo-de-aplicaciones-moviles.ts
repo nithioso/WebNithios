@@ -238,7 +238,7 @@ export default {
   ],
 
   related: {
-    services: ['desarrollo-de-plataformas-web', 'automatizacion-de-procesos', 'inteligencia-artificial-para-empresas'],
+    services: ['desarrollo-de-plataformas-web', 'asesoria-tecnologica-para-emprendimientos', 'automatizacion-de-procesos', 'inteligencia-artificial-para-empresas'],
     guides: [
       'cuanto-cuesta-desarrollar-una-app-en-colombia',
       'como-publicar-y-distribuir-una-app-movil',

@@ -19,7 +19,7 @@ relatedServices:
   - miembro-de-junta-directiva-tecnologia
 relatedGuides:
   - que-es-un-cto-externo
-  - transformacion-digital-para-pymes-por-donde-empezar
+  - preguntas-de-ia-y-ciberseguridad-para-la-junta-directiva
   - como-elegir-una-empresa-de-desarrollo-de-software-en-colombia
 faqs:
   - question: '¿Un CTO tiene que saber programar?'

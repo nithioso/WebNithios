@@ -19,7 +19,7 @@ relatedServices:
 relatedGuides:
   - transformacion-digital-para-pymes-por-donde-empezar
   - que-es-un-cto-externo
-  - software-a-medida-vs-software-empaquetado
+  - preguntas-de-ia-y-ciberseguridad-para-la-junta-directiva
 faqs:
   - question: '¿Qué es una política de uso de inteligencia artificial y por qué la necesita mi empresa?'
     answer: 'Es un documento corto que dice qué herramientas de IA están aprobadas, qué información se puede usar en ellas y cuál nunca, quién revisa los resultados y a quién acudir ante una duda. La necesitas porque tu equipo probablemente ya usa IA por su cuenta, y sin reglas es fácil que datos de clientes o de la empresa terminen donde no deben.'

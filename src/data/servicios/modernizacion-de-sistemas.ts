@@ -259,7 +259,7 @@ export default {
     services: ['cto-externo', 'desarrollo-de-plataformas-web', 'automatizacion-de-procesos'],
     guides: [
       'software-a-medida-vs-software-empaquetado',
-      'transformacion-digital-para-pymes-por-donde-empezar',
+      'como-evaluar-la-tecnologia-de-tu-empresa',
       'cuanto-cuesta-desarrollar-software-a-medida-en-colombia',
     ],
     projects: [],

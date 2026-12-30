@@ -22,6 +22,7 @@ lo entienda en una frase y escriba por WhatsApp.
 | `/servicios/desarrollo-de-software-a-medida/` | desarrollo de software a medida en Colombia | empresa de desarrollo de software Bogotá/Medellín, aplicaciones web y móviles, apps a la medida |
 | `/servicios/cto-externo/` | CTO externo en Colombia | **cto externo** (Search Console), CTO por horas, CTO fraccional, director de tecnología por horas, CTO as a service |
 | `/servicios/miembro-de-junta-directiva-tecnologia/` | miembro de junta directiva experto en tecnología | asesor de junta directiva en tecnología, consejero independiente tecnología, Board Member tecnología, gobierno corporativo de TI, comité de tecnología junta directiva (Jonathan Osorio como candidato; GOBIERNA y aconseja; «dirigir la tecnología» es de `cto-externo`) |
+| `/servicios/asesoria-tecnologica-para-emprendimientos/` | asesoría tecnológica para emprendimientos | asesoría para startups Colombia, CTO para startups, socio técnico para startup (etapa temprana: QUÉ construir; la dirección continua es de `cto-externo`) |
 | `/servicios/inteligencia-artificial-para-empresas/` | inteligencia artificial para empresas en Colombia | implementar IA en la empresa, consultoría en IA, casos de uso de IA |
 | `/servicios/automatizacion-de-procesos/` | automatización de procesos empresariales | automatizar procesos, integración de sistemas, RPA/low-code (genérico) |
 | `/servicios/desarrollo-de-aplicaciones-moviles/` | empresa de desarrollo de aplicaciones móviles en Colombia | **empresa(s) de desarrollo de aplicaciones móviles (en Colombia)** (Search Console; h1 y title), desarrollo de apps a medida iOS y Android (la intención de COSTO es de la guía de costo de apps) |
@@ -38,6 +39,9 @@ lo entienda en una frase y escriba por WhatsApp.
 | `/guias/como-empezar-con-inteligencia-artificial-en-tu-empresa/` | cómo empezar con inteligencia artificial en tu empresa | primer caso de uso de IA, IA para pymes |
 | `/guias/como-elegir-una-empresa-de-desarrollo-de-software-en-colombia/` | cómo elegir una empresa de desarrollo de software | criterios para elegir proveedor de software, preguntas a un proveedor de software, propiedad del código (intención INFORMATIVA; la comercial «empresa de desarrollo de software en Colombia/Bogotá/Medellín» es de `/servicios/desarrollo-de-software-a-medida/`) |
 | `/guias/transformacion-digital-para-pymes-por-donde-empezar/` | transformación digital para pymes | por dónde empezar la transformación digital, digitalizar una pyme |
+| `/guias/producto-minimo-viable-que-construir-primero/` | producto mínimo viable | qué construir primero, MVP para emprendimientos, validar una idea de negocio digital (la FAQ de la línea de desarrollo solo define MVP y enlaza) |
+| `/guias/como-evaluar-la-tecnologia-de-tu-empresa/` | cómo evaluar la tecnología de una empresa | auditoría tecnológica, checklist de TI (INFORMATIVA; la comercial «diagnóstico tecnológico» sigue en consultoría hasta que el usuario confirme la oferta de diagnóstico) |
+| `/guias/preguntas-de-ia-y-ciberseguridad-para-la-junta-directiva/` | junta directiva inteligencia artificial | ciberseguridad junta directiva, gobierno de IA, riesgo tecnológico (INFORMATIVA; «miembro de junta» es del servicio) |
 | `/portafolio/` | portafolio de desarrollo de software | casos, plataformas desarrolladas |
 | `/portafolio/chelato-toons/` | desarrollo de videojuegos publicitarios (advergames) en Colombia | juego web para activación de marca, juego con código QR, juego de naves en el celular (producto EN LÍNEA; nunca nombrar a la empresa: «una marca de micheladas») |
 | `/portafolio/plataforma-comercio-internacional/` | software para importadores y exportadores | plataforma de comercio exterior a medida, importar desde China, multiidioma (caso anonimizado) |
@@ -55,6 +59,10 @@ Las `keywords` de cada servicio en `services.ts` guían el copy (no se imprimen 
 |---|---|---|
 | contratar dirección de tecnología por horas | `/servicios/cto-externo/` | junta y consultoría la mencionan y enlazan |
 | criterio tecnológico en la junta / consejero / Board Member | `/servicios/miembro-de-junta-directiva-tecnologia/` | CTO externo (párrafo + relacionado), guía CTO (tabla) y CEO (bloque + FAQ) enlazan |
+| asesoría para emprendimientos / CTO para startups | `/servicios/asesoria-tecnologica-para-emprendimientos/` | CTO externo la menciona y enlaza; apps la relaciona |
+| qué es un MVP / qué construir primero | `/guias/producto-minimo-viable-que-construir-primero/` | la FAQ de desarrollo responde en 2 frases y enlaza |
+| cómo evaluar la tecnología (hacerlo uno mismo) | `/guias/como-evaluar-la-tecnologia-de-tu-empresa/` | FAQ de consultoría y guía de pymes enlazan |
+| qué debe preguntar la junta sobre IA y ciberseguridad | `/guias/preguntas-de-ia-y-ciberseguridad-para-la-junta-directiva/` | servicios de junta e IA y guía «qué es un CTO» enlazan |
 | diagnóstico y hoja de ruta tecnológica | `/servicios/consultoria-tecnologica/` | servicios específicos la enlazan como línea madre |
 | qué es un CTO / CTO significado / qué hace un CTO (definicional) | `/guias/que-es-un-cto/` | guía y servicio de CTO externo enlazan en el texto; no repiten la definición |
 | qué es / cuándo contratar un CTO externo (informativa) | `/guias/que-es-un-cto-externo/` | el servicio enlaza a la guía («Leer la guía») |
@@ -82,7 +90,7 @@ servicios se habla de «la normativa colombiana de protección de datos personal
 - Agregar por página: `breadcrumbs` (→ BreadcrumbList), y en `jsonLd`: `service(s)` en servicios, `projectWork(p, image?)` (CreativeWork, no SoftwareApplication: evita el rich result que exige offers/rating) en casos,
   `itemList(...)` en listados, `faqPage(faqs, path)` donde haya FAQ visible. `pageType` adecuado (ContactPage, CollectionPage, ProfilePage, AboutPage).
 - FAQ: `/preguntas-frecuentes/` usa WebPage + nodo FAQPage (`mainEntityId={ids.faq(path)}`) para no duplicar dos FAQPage con @id distintos.
-  Google limita hoy los rich results de FAQ a sitios de gobierno/salud, pero el marcado sigue siendo útil para Bing y motores de IA.
+  Google retiró los resultados enriquecidos de FAQ el 7 de mayo de 2026 (developers.google.com/search/updates): las FAQ se mantienen por su utilidad para el lector, no por ese formato.
 - `/contacto/`: `pageType="ContactPage"`, `mainEntityId` = Organization (que ya tiene `contactPoint` WhatsApp).
 - Prohibido en schema: aggregateRating, review, address, priceRange, openingHours, sameAs no confirmados.
 
@@ -207,7 +215,7 @@ prometer un puesto ni una cita.
 **Acciones fuera del sitio (usuario):**
 - [ ] Google Search Console (propiedad de dominio por DNS) + enviar sitemap + solicitar indexación de las URL nuevas (junta directiva) y de las cambiadas.
 - [ ] Bing Webmaster Tools (importar desde GSC) + IndexNow tras cada despliegue.
-- [ ] Perfil de Negocio de Google como empresa de servicios SIN dirección (área: Colombia) y página de empresa en LinkedIn → añadir a `sameAs`.
+- [x] Perfiles de LinkedIn, Instagram y YouTube en `sameAs` (`site.ts › socialProfiles`); falta la URL de Facebook. Perfil de Empresa de Google: SOLO si hay atención presencial; un negocio que atiende únicamente en línea no califica (support.google.com/business/answer/13763036).
 - [ ] Enlaces de calidad: perfil de Jonathan en LinkedIn enlazando a nithios.com y a `/servicios/miembro-de-junta-directiva-tecnologia/`; directorios
   serios del sector (cámaras de comercio, gremios TI) con NAP idéntico: «Nithios · WhatsApp +57 305 302 7559 · Colombia (dirigida desde Medellín)».
 - [ ] Publicar contenido propio de forma regular (guías nuevas) y compartirlo; pedir menciones a aliados reales.
@@ -258,8 +266,7 @@ Revisar de nuevo en Search Console a los 30–60 días: impresiones, posición m
    Solo con datos reales; la verificación la exige Google.
 7. Validar datos estructurados: https://search.google.com/test/rich-results y https://validator.schema.org (sin errores).
 8. `npm run verify:images` sin errores. Probar previsualizaciones OG (WhatsApp, LinkedIn Post Inspector) y PageSpeed Insights (móvil) con Core Web Vitals en verde.
-9. **Página de empresa en LinkedIn** de Nithios (nombre, logo oficial, sitio, sector, «Colombia» sin dirección). Cuando exista, agregar su URL
-   (y la del Perfil de Negocio de Google) a `sameAs` de `organization()` y a `llms.txt`. LinkedIn de Jonathan ya está en `ceo.sameAs`.
+9. **Perfiles de marca**: cada perfil nuevo confirmado se añade a `site.ts › socialProfiles` (alimenta footer y `organization().sameAs`) y a `llms.txt`. LinkedIn de Jonathan ya está en `ceo.sameAs`.
 10. Revisar `https://nithios.com/llms.txt` y `/llms-full.txt` publicados (texto plano UTF-8) y el sitemap de imágenes en Search Console.
 
 ## Cómo agregar una página

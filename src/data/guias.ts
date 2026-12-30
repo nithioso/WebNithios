@@ -48,7 +48,7 @@ export const featuredGuides = {
     intro: 'Para ordenar decisiones antes de contratar: por dónde empezar y qué tipo de acompañamiento necesitas.',
     slugs: [
       'que-es-un-cto-externo',
-      'que-es-un-cto',
+      'como-evaluar-la-tecnologia-de-tu-empresa',
       'transformacion-digital-para-pymes-por-donde-empezar',
     ],
   },
