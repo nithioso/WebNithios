@@ -313,6 +313,17 @@ for (const bot of ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-U
 
 const llms = await readPublished('/llms.txt');
 const llmsFull = await readPublished('/llms-full.txt');
+// Fecha de llms.txt: no puede ser anterior a la guía o el artículo más reciente (recordatorio de actualizarla al publicar).
+const llmsDate = llms.match(/^- Última actualización de este archivo: (\d{4}-\d{2}-\d{2})$/m)?.[1];
+const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const newest = [...llmsFull.matchAll(/(?:Publicad|Actualizad)[oa]: (\d{1,2}) de ([a-z]+) de (\d{4})/g)]
+  .map((m) => `${m[3]}-${String(MONTHS.indexOf(m[2]) + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`)
+  .sort()
+  .at(-1);
+if (!newest) fail('llms-full.txt sin fechas de publicación legibles');
+if (!llmsDate) fail('llms.txt sin «Última actualización de este archivo: AAAA-MM-DD»');
+else if (newest && llmsDate < newest) fail(`llms.txt: fecha ${llmsDate} anterior al contenido más reciente (${newest})`);
+for (const m of llms.matchAll(/^- \[[^\]]+\]\([^)]+\)\s*$/gm)) fail(`llms.txt: enlace sin descripción: ${m[0].trim()}`);
 for (const r of indexable) {
   if (!llms.includes(SITE + r + ')') && !llms.includes(SITE + r + ' ')) {
     if (!llms.includes(`(${SITE}${r})`)) fail(`llms.txt no enlaza ${r}`);

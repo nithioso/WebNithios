@@ -119,7 +119,7 @@ servicios se habla de «la normativa colombiana de protección de datos personal
 ## Archivos técnicos
 - `public/robots.txt`: permite todo + buscadores y bots de IA explícitos (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot,
   Claude-User, PerplexityBot, Google-Extended, GoogleOther, Applebot-Extended, Amazonbot, meta-externalagent, MistralAI-User, CCBot…). Sitemap `/sitemap-index.xml`.
-- `public/llms.txt`: resumen citable (entidad, servicios, servicios específicos, guías, portafolio, FAQ breves, URLs; una línea por página). **Actualizar al agregar proyectos o páginas.**
+- `public/llms.txt`: resumen citable (entidad, servicios, servicios específicos, guías, portafolio, FAQ breves, URLs; una línea por página). **Actualizar al agregar proyectos o páginas**, junto con su línea «Última actualización»; todo enlace lleva descripción (`verify:seo` comprueba ambas cosas). Jonathan: CEO y Fundador es su cargo en Nithios; CTO se menciona solo como trayectoria.
 - `/llms-full.txt` (`src/pages/llms-full.txt.ts`): contenido completo en Markdown limpio, GENERADO en cada build desde `src/data` y `src/content/guias`
   (no se edita a mano). Enlazado desde `llms.txt` (sección Optional) y comentado en `robots.txt`.
 - Chelato Toons en JSON-LD: `CreativeWork` con `sameAs` = chelato.nithios.com. NO `VideoGame`/`SoftwareApplication`: Google los valida

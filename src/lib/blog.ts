@@ -49,3 +49,13 @@ export async function postLinks(slugs: readonly string[] = []): Promise<PostLink
   const posts = await getPosts();
   return [...new Set(slugs)].flatMap((s) => posts.filter((p) => p.id === s).map(toPostLink));
 }
+
+/** Artículos publicados que declaran este servicio en `relatedServices` (los que lo ponen primero, antes). */
+export async function postsForService(slug: string, limit = 2): Promise<PostLink[]> {
+  const rank = (p: { data: { relatedServices: readonly string[] } }) => p.data.relatedServices.indexOf(slug);
+  return (await getPosts())
+    .filter((p) => rank(p) >= 0)
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, limit)
+    .map(toPostLink);
+}
