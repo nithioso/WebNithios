@@ -1,0 +1,108 @@
+---
+/**
+ * Miniatura decorativa de una tarjeta de guía o artículo: el esquema de su diagrama, con sus íconos.
+ * <CardArt visual={guideVisuals[slug]} />
+ */
+import Icon from './Icon.astro';
+import type { IconName } from '@/lib/icons';
+import type { ReadingVisual } from '@/data/visuales-lectura';
+
+interface Props {
+  visual: ReadingVisual;
+  class?: string;
+}
+
+const { visual: v, class: className } = Astro.props;
+const d = v.diagram;
+const icons: IconName[] =
+  d.type === 'flow' ? d.steps.slice(0, 4).map((s) => s.icon)
+  : d.type === 'hub' ? [d.top.icon, d.center.icon, ...d.bottom.slice(0, 2).map((b) => b.icon)]
+  : d.type === 'compare' ? d.rows.map((r) => r.icon)
+  : d.type === 'paths' ? d.options.slice(0, 3).map((o) => o.icon)
+  : d.type === 'levels' ? d.levels.map((l) => l.icon)
+  : d.type === 'tiles' ? d.tiles.slice(0, 4).map((t) => t.icon)
+  : d.type === 'iceberg' ? [d.above.icon, ...d.below.slice(0, 3).map((b) => b.icon)]
+  : d.type === 'buckets' ? d.buckets.map((b) => b.icon)
+  : ['bolt'];
+const node = 'inline-flex shrink-0 items-center justify-center rounded-xl border border-line-gold bg-ink-900 text-gold-300';
+const light = ['bg-[#5fe3ab]', 'bg-[#fcd34d]', 'bg-[#fca5a5]'];
+---
+
+<div
+  class:list={['relative flex h-36 items-center justify-center overflow-hidden bg-[radial-gradient(90%_120%_at_80%_0%,color-mix(in_oklab,var(--color-gold-500)_38%,transparent),transparent_70%)]', className]}
+  aria-hidden="true"
+>
+  <div class="absolute inset-0 grid-lines opacity-70"></div>
+  <div class="relative">
+    {d.type === 'flow' && (
+      <div class="flex items-center">
+        {icons.map((n, i) => (
+          <>
+            {i > 0 && <span class="h-px w-4 bg-gold-400 sm:w-5" />}
+            <span class:list={['inline-flex size-12 shrink-0 items-center justify-center rounded-xl', i === icons.length - 1 ? 'bg-gold text-ink-950' : 'border border-line-gold bg-ink-900 text-gold-300']}><Icon name={n} size={22} /></span>
+          </>
+        ))}
+      </div>
+    )}
+    {d.type === 'hub' && (
+      <div class="flex items-center">
+        <span class={`${node} size-11`}><Icon name={icons[0]} size={20} /></span>
+        <span class="h-px w-5 bg-gold-400" />
+        <span class="inline-flex size-16 items-center justify-center rounded-2xl bg-gold text-ink-950"><Icon name={icons[1]} size={30} /></span>
+        <span class="h-px w-5 bg-gold-400" />
+        <span class="flex flex-col gap-2 border-l border-gold-400 pl-3">
+          <span class={`${node} size-10`}><Icon name={icons[2]} size={18} /></span>
+          <span class={`${node} size-10`}><Icon name={icons[3]} size={18} /></span>
+        </span>
+      </div>
+    )}
+    {d.type === 'compare' && (
+      <div class="space-y-2">
+        {icons.map((n) => (
+          <div class="flex items-center gap-2">
+            <span class="h-7 w-20 rounded-lg border border-dashed border-line-strong" />
+            <Icon name="arrow-right" size={14} class="text-gold-300" />
+            <span class="flex h-7 w-20 items-center justify-center rounded-lg border border-line-gold bg-gold-500/20 text-gold-300"><Icon name={n} size={16} /></span>
+          </div>
+        ))}
+      </div>
+    )}
+    {d.type === 'paths' && (
+      <div class="flex items-center">
+        <span class="inline-flex size-14 items-center justify-center rounded-2xl bg-gold text-ink-950"><Icon name="route" size={26} /></span>
+        <span class="h-px w-5 bg-gold-400" />
+        <span class="flex flex-col gap-1.5 border-l border-gold-400 pl-3">
+          {icons.map((n) => <span class={`${node} h-8 w-20`}><Icon name={n} size={17} /></span>)}
+        </span>
+      </div>
+    )}
+    {d.type === 'levels' && (
+      <div class="flex items-end gap-2">
+        {icons.map((n, i) => (
+          <span class:list={['flex w-14 justify-center rounded-t-xl border border-b-0 border-line-gold pt-3', i === 1 ? 'bg-gold text-ink-950' : 'bg-ink-900 text-gold-300', ['h-14', 'h-20', 'h-26'][i]]}><Icon name={n} size={22} /></span>
+        ))}
+      </div>
+    )}
+    {(d.type === 'tiles' || d.type === 'matrix') && (
+      <div class="grid grid-cols-2 gap-2">
+        {(d.type === 'matrix' ? [icons[0], undefined, undefined, undefined] : icons).map((n, i) => (
+          <span class:list={['inline-flex h-12 w-20 items-center justify-center rounded-xl border', i === 0 ? 'border-transparent bg-gold text-ink-950' : 'border-line-gold bg-ink-900 text-gold-300']}>{n && <Icon name={n} size={22} />}</span>
+        ))}
+      </div>
+    )}
+    {d.type === 'buckets' && (
+      <div class="flex gap-3">
+        {icons.map((n, i) => <span class:list={['inline-flex size-14 items-center justify-center rounded-full text-ink-950', light[i]]}><Icon name={n} size={26} /></span>)}
+      </div>
+    )}
+    {d.type === 'iceberg' && (
+      <div class="flex flex-col items-center">
+        <span class={`${node} size-11 rounded-b-none`}><Icon name={icons[0]} size={20} /></span>
+        <span class="h-0.5 w-52 bg-gold-400" />
+        <span class="flex gap-2 rounded-b-3xl bg-gold-500/30 px-5 pt-3 pb-4">
+          {icons.slice(1).map((n) => <span class={`${node} size-10`}><Icon name={n} size={18} /></span>)}
+        </span>
+      </div>
+    )}
+  </div>
+</div>

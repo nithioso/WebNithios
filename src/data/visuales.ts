@@ -132,7 +132,25 @@ export type DiagramData =
       bottom: { icon: IconName; title: string }[];
     })
   | (DiagramBase & { type: 'compare'; before: string; after: string; rows: { icon: IconName; before: string; after: string }[] })
-  | (DiagramBase & { type: 'matrix'; note: string; quadrants: [first: Quadrant, plan: Quadrant, fill: Quadrant, drop: Quadrant] });
+  | (DiagramBase & {
+      type: 'matrix';
+      note: string;
+      /** Ejes: por defecto impacto (vertical) y esfuerzo (horizontal). */
+      yAxis?: string;
+      xAxis?: string;
+      quadrants: [first: Quadrant, plan: Quadrant, fill: Quadrant, drop: Quadrant];
+    })
+  | (DiagramBase & { type: 'paths'; question: string; options: { icon: IconName; when: string; then: string; note?: string; main?: boolean }[] })
+  | (DiagramBase & { type: 'levels'; levels: { icon: IconName; title: string; text: string; note?: string; main?: boolean }[] })
+  | (DiagramBase & { type: 'tiles'; tiles: { icon: IconName; title: string; text: string; main?: boolean }[] })
+  | (DiagramBase & { type: 'buckets'; buckets: { tone: 'go' | 'wait' | 'stop'; icon: IconName; title: string; text: string }[] })
+  | (DiagramBase & {
+      type: 'iceberg';
+      aboveLabel: string;
+      above: { icon: IconName; title: string };
+      belowLabel: string;
+      below: { icon: IconName; title: string }[];
+    });
 export interface Quadrant {
   title: string;
   text: string;

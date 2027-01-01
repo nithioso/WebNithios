@@ -2,7 +2,8 @@
 /**
  * Diagramas explicativos en HTML (texto real: lo leen buscadores, lectores de pantalla y motores de IA). Sin JS ni imágenes.
  * <Diagram data={serviceVisuals['cto-externo'].explain} />
- * Tipos (src/data/visuales.ts › DiagramData): flow (pasos), hub (centro y conexiones), compare (antes y después), matrix (2×2).
+ * Tipos (src/data/visuales.ts › DiagramData): flow (pasos), hub (centro y conexiones), compare (antes y después), matrix (2×2),
+ *  paths (pregunta y caminos), levels (escalera), tiles (fichas), buckets (semáforo: verde, amarillo, rojo), iceberg (lo que se ve y lo que no).
  */
 import Icon from './Icon.astro';
 import type { DiagramData } from '@/data/visuales';
@@ -19,6 +20,11 @@ const quadrantTone = [
   'border-line bg-ink-850 text-pearl',
   'border-dashed border-line-strong bg-transparent text-mist',
 ];
+const bucketTone = {
+  go: 'border-[#34d399]/45 bg-[#34d399]/10 [--tono:#5fe3ab]',
+  wait: 'border-[#fbbf24]/45 bg-[#fbbf24]/10 [--tono:#fcd34d]',
+  stop: 'border-[#f87171]/45 bg-[#f87171]/10 [--tono:#fca5a5]',
+};
 ---
 
 <figure class:list={['gold-ring relative isolate overflow-hidden rounded-(--radius-card) bg-ink-900 p-5 sm:p-7', className]}>
@@ -130,7 +136,7 @@ const quadrantTone = [
       <div class="mt-6">
         <div class="grid grid-cols-[1.25rem_1fr] gap-x-3">
           <p class="flex items-center justify-center text-xs font-medium text-smoke" aria-hidden="true">
-            <span class="rotate-180 whitespace-nowrap [writing-mode:vertical-rl]">Más impacto →</span>
+            <span class="rotate-180 whitespace-nowrap [writing-mode:vertical-rl]">{d.yAxis ?? 'Más impacto →'}</span>
           </p>
           <ul class="grid grid-cols-2 gap-2 sm:gap-3">
             {d.quadrants.map((q, i) => (
@@ -141,9 +147,125 @@ const quadrantTone = [
               </li>
             ))}
           </ul>
-          <p class="col-start-2 mt-2 text-center text-xs font-medium text-smoke" aria-hidden="true">Más esfuerzo →</p>
+          <p class="col-start-2 mt-2 text-center text-xs font-medium text-smoke" aria-hidden="true">{d.xAxis ?? 'Más esfuerzo →'}</p>
         </div>
         <p class="mt-4 text-sm leading-snug text-mist">{d.note}</p>
+      </div>
+    )
+  }
+
+  {
+    d.type === 'paths' && (
+      <div class="mt-6">
+        <p class="flex items-center gap-3 rounded-2xl bg-gold px-5 py-4 font-semibold text-ink-950">
+          <Icon name="route" size={24} class="shrink-0" />
+          {d.question}
+        </p>
+        <ul class="ml-6 border-l border-gold-500/60 pt-4">
+          {d.options.map((o) => (
+            <li class="relative pb-3 pl-6 last:pb-0">
+              <span class="absolute top-8 left-0 h-px w-6 bg-gold-500/60" aria-hidden="true" />
+              <div class:list={['flex items-center gap-4 rounded-2xl border p-4', o.main ? 'border-gold-400 bg-gold-500/14' : 'border-line-strong bg-ink-800']}>
+                <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-300">
+                  <Icon name={o.icon} size={22} />
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-[0.9375rem] leading-snug text-mist">{o.when}</span>
+                  <span class="sr-only">: </span>
+                  <span class="mt-0.5 block leading-snug font-semibold text-pearl">{o.then}</span>
+                  {o.note && <span class="mt-1 block text-sm leading-snug text-smoke"><span class="text-mist">Ejemplo:</span> {o.note}</span>}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    d.type === 'levels' && (
+      <ol class="mt-6 flex flex-col-reverse gap-2.5">
+        {d.levels.map((l, i) => (
+          <li
+            class:list={['flex items-start gap-4 rounded-2xl border p-4 sm:p-5', l.main ? 'border-gold-400 bg-gold-500/14' : 'border-line-strong bg-ink-800']}
+            style={`margin-left:${i * 9}%`}
+          >
+            <span class:list={['inline-flex size-11 shrink-0 items-center justify-center rounded-xl', l.main ? 'bg-gold text-ink-950' : 'bg-gold-500/15 text-gold-300']}>
+              <Icon name={l.icon} size={22} />
+            </span>
+            <span class="min-w-0">
+              <span class="block leading-snug font-semibold text-pearl">{l.title}</span>
+              <span class="mt-0.5 block text-[0.9375rem] leading-snug text-mist">{l.text}</span>
+              {l.note && <span class="mt-1.5 block text-sm leading-snug text-smoke">{l.note}</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  {
+    d.type === 'tiles' && (
+      <ul class="mt-6 grid gap-2.5 sm:grid-cols-2">
+        {d.tiles.map((t, i) => (
+          <li
+            class:list={[
+              'flex items-start gap-4 rounded-2xl border p-4',
+              t.main ? 'border-gold-400 bg-gold-500/14' : 'border-line-strong bg-ink-800',
+              d.tiles.length % 2 === 1 && i === 0 && 'sm:col-span-2',
+            ]}
+          >
+            <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-300">
+              <Icon name={t.icon} size={22} />
+            </span>
+            <span class="min-w-0">
+              <span class="block leading-snug font-semibold text-pearl">{t.title}</span>
+              <span class="mt-0.5 block text-[0.9375rem] leading-snug text-mist">{t.text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    d.type === 'buckets' && (
+      <ul class="mt-6 space-y-2.5">
+        {d.buckets.map((b) => (
+          <li class:list={['flex items-start gap-4 rounded-2xl border p-4 sm:p-5', bucketTone[b.tone]]}>
+            <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--tono) text-ink-950">
+              <Icon name={b.icon} size={22} />
+            </span>
+            <span class="min-w-0">
+              <span class="block font-semibold text-(--tono)">{b.title}</span>
+              <span class="mt-0.5 block text-[0.9375rem] leading-snug text-pearl">{b.text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    d.type === 'iceberg' && (
+      <div class="mt-6">
+        <p class="text-center text-sm font-medium text-mist">{d.aboveLabel}</p>
+        <p class="mx-auto mt-3 flex w-fit items-center gap-3 rounded-t-3xl rounded-b-lg border border-line-strong bg-ink-700 px-6 py-4 font-semibold text-pearl">
+          <Icon name={d.above.icon} size={24} class="shrink-0 text-gold-300" />
+          {d.above.title}
+        </p>
+        <div class="-mx-5 border-t-2 border-gold-400 bg-linear-to-b from-gold-500/35 to-gold-500/5 px-5 pt-4 pb-5 sm:-mx-7 sm:px-7">
+          <p class="text-center text-sm font-medium text-gold-200">{d.belowLabel}</p>
+          <ul class="mx-auto mt-4 flex max-w-lg flex-wrap justify-center gap-2.5">
+            {d.below.map((b) => (
+              <li class="flex items-center gap-2.5 rounded-xl border border-line-gold bg-ink-900/80 px-4 py-3 text-[0.9375rem] font-medium text-pearl">
+                <Icon name={b.icon} size={20} class="shrink-0 text-gold-300" />
+                {b.title}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     )
   }

@@ -13,6 +13,8 @@ import Card from '@/components/Card.astro';
 import GuideCard from '@/components/GuideCard.astro';
 import PostCard from '@/components/PostCard.astro';
 import CtaBand from '@/components/CtaBand.astro';
+import ReadingProse from '@/components/ReadingProse.astro';
+import { blogVisuals } from '@/data/visuales-lectura';
 import WhatsAppButton from '@/components/WhatsAppButton.astro';
 import Icon from '@/components/Icon.astro';
 import { site } from '@/data/site';
@@ -47,6 +49,10 @@ const { headings } = await render(post);
 const html = enhanceGuideHtml(post.rendered?.html ?? '');
 const offer = blogOffers[post.id as BlogSlug];
 const [bodyStart, bodyEnd] = offer ? splitAtMiddleHeading(html) : [html, ''];
+
+const visual = blogVisuals[post.id as BlogSlug];
+if (!visual && !g.draft) throw new Error(`[blog] ${post.id}: falta su diagrama en src/data/visuales-lectura.ts.`);
+if (visual && visual.at !== 'start' && !headings.some((h) => h.slug === visual.at)) throw new Error(`[blog] ${post.id}: el diagrama apunta a un h2 que no existe (${visual.at}).`);
 
 if (headings.some((h) => h.depth === 1))
   throw new Error(`[blog] ${post.id}.md: no uses «# » (h1) en el cuerpo; el h1 es el title. Empieza en «## ».`);
@@ -163,9 +169,9 @@ const jsonLd = [
           )
         }
 
-        <div class="prose-guia mt-12 md:mt-14" set:html={bodyStart} />
+        <ReadingProse class="mt-12 md:mt-14" html={bodyStart} visual={visual} first />
         {offer && <OfferInline offer={offer} />}
-        {bodyEnd && <div class="prose-guia" set:html={bodyEnd} />}
+        {bodyEnd && <ReadingProse html={bodyEnd} visual={visual} />}
 
         <section class="mt-16 border-t border-line pt-10" aria-labelledby="fuentes-titulo">
           <h2 id="fuentes-titulo" class="text-xl font-semibold tracking-[-0.02em] text-pearl">Fuentes</h2>

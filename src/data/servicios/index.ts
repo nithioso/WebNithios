@@ -76,3 +76,10 @@ export function servicePageGroups(): { parent: ServiceLine; items: ServicePage[]
     .map((parent) => ({ parent, items: servicePagesByParent(parent) }))
     .filter((g) => g.items.length > 0);
 }
+
+/** Servicios cuyo resultado es software construido (color de acento); el resto es criterio y dirección (dorado). */
+export function isSoftwareService(slug: string): boolean {
+  if (slug === 'desarrollo-de-software-a-medida') return true;
+  const p = getServicePage(slug);
+  return p ? p.parent !== 'consultoria' : false;
+}
