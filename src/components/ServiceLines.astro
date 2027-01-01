@@ -1,0 +1,43 @@
+---
+/**
+ * Las dos líneas de servicio, cada una explicada con su diagrama (home y /servicios/).
+ * <ServiceLines /> · Datos: services.ts y visuales.ts.
+ */
+import Diagram from './Diagram.astro';
+import Icon from './Icon.astro';
+import { services } from '@/data/services';
+import { serviceVisuals } from '@/data/visuales';
+
+/* Diagramas de las dos líneas (src/data/visuales.ts). */
+const consultingVisual = serviceVisuals['consultoria-tecnologica'].hero;
+const decide = consultingVisual.kind === 'diagram' ? consultingVisual.diagram : undefined;
+const adapt = serviceVisuals['desarrollo-de-software-a-medida'].explain;
+---
+
+<div class="grid gap-x-5 max-lg:gap-y-14 lg:grid-cols-2 lg:grid-rows-[auto_auto]">
+  {
+    services.map((s, i) => {
+      const visual = [decide, adapt][i];
+      return (
+        <div class="flex flex-col lg:row-span-2 lg:grid lg:grid-rows-subgrid" data-reveal style={`--reveal-delay:${i * 120}ms`}>
+          {visual && <Diagram data={visual} class="flex-1" />}
+          <div class="group relative px-1 pt-6">
+            <p class="eyebrow text-[0.75rem]">{s.shortName}</p>
+            <h3 class="mt-3 text-display-sm font-semibold">
+              <a
+                href={s.path}
+                class="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-solid focus-visible:after:outline-offset-4 focus-visible:after:outline-gold-400"
+              >
+                {s.headline}
+              </a>
+            </h3>
+            <span class="mt-4 inline-flex items-center gap-1.5 font-medium text-gold-300" aria-hidden="true">
+              Conocer {s.shortName.toLowerCase()}
+              <Icon name="arrow-right" size={18} class="transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
+          </div>
+        </div>
+      );
+    })
+  }
+</div>

@@ -7,7 +7,12 @@
  */
 import ScrollerSync from './ScrollerSync.astro';
 import PageHero from './PageHero.astro';
-import ServiceHeroArt from './ServiceHeroArt.astro';
+import MoreText from './MoreText.astro';
+import FoldList from './FoldList.astro';
+import Diagram from './Diagram.astro';
+import ServiceVisual from './ServiceVisual.astro';
+import ShotStrip from './ShotStrip.astro';
+import { serviceVisuals, sampleNote, gameNote } from '@/data/visuales';
 import Section from './Section.astro';
 import Card from './Card.astro';
 import ProjectCard from './ProjectCard.astro';
@@ -42,6 +47,7 @@ const relatedProjects = d.projectSlugs.length
     ? byService
     : sortedProjects.filter((p) => p.featured);
 
+const visuals = serviceVisuals[s.slug as LineSlug];
 const other = getService(d.crossSell.slug);
 
 /* Servicios específicos de esta línea (src/data/servicios/*.ts con parent = esta línea o 'ambas'). */
@@ -52,7 +58,7 @@ const spans = ['md:col-span-4', 'md:col-span-2', 'md:col-span-2', 'md:col-span-2
 
 const heroChips = [
   { icon: 'map-pin' as const, text: coverage.short },
-  { icon: 'award' as const, text: 'Un CEO con casi 20 años de experiencia' },
+  { icon: 'award' as const, text: 'Un CEO con más de 15 años de experiencia' },
   { icon: 'target' as const, text: 'Propuesta ajustada a tu caso' },
 ];
 ---
@@ -65,8 +71,10 @@ const heroChips = [
   breadcrumbs={breadcrumbs}
   whatsappMessage={s.whatsappMessage}
   secondary={{ label: 'Ver portafolio', href: '/portafolio/' }}
+  size="md"
+  asideOnMobile
 >
-  <ul class="mt-12 flex flex-wrap gap-2.5" aria-label="Por qué Nithios" data-reveal="fade" style="--reveal-delay:320ms">
+  <ul class="mt-12 hidden flex-wrap gap-2.5 sm:flex" aria-label="Por qué Nithios" data-reveal="fade" style="--reveal-delay:320ms">
     {
       heroChips.map((c) => (
         <li class="inline-flex items-center gap-2 rounded-full border border-line bg-ink-900/60 px-4 py-2 text-sm text-mist">
@@ -76,23 +84,41 @@ const heroChips = [
       ))
     }
   </ul>
-  <ServiceHeroArt slot="aside" items={[{ icon: s.icon, title: s.shortName, points: d.deliverables.map((x) => x.title) }]} />
+  <ServiceVisual slot="aside" visual={visuals.hero} priority />
 </PageHero>
 
 <!-- ¿Qué es? — respuesta directa citable -->
 <Section id="que-es" eyebrow="En pocas palabras" title={d.whatIs.question} spacing="md">
   <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
-    <Reveal class="lg:col-span-5">
+    <Reveal class="lg:col-span-6">
       <p class="border-l-2 border-gold-500/70 pl-6 text-xl leading-snug font-medium tracking-[-0.015em] text-pearl md:text-2xl">
         {d.whatIs.answer}
       </p>
+      <MoreText class="mt-8">
+        <div class="prose-nithios">
+          {d.whatIs.paragraphs.map((para) => <p>{para}</p>)}
+          {s.intro[1] && <p>{s.intro[1]}</p>}
+        </div>
+      </MoreText>
     </Reveal>
-    <Reveal class="prose-nithios lg:col-span-7" delay={120}>
-      {d.whatIs.paragraphs.map((para) => <p>{para}</p>)}
-      {s.intro[1] && <p>{s.intro[1]}</p>}
-    </Reveal>
+    {
+      visuals.explain && (
+        <Reveal class="lg:col-span-6" delay={120}>
+          <Diagram data={visuals.explain} />
+        </Reveal>
+      )
+    }
   </div>
 </Section>
+
+<!-- Capturas ampliadas del portafolio (src/data/visuales.ts › shots) -->
+{
+  visuals.shots && (
+    <Section id="en-la-practica" eyebrow="En la práctica" title="Así se ve funcionando" intro={visuals.shots.some((k) => k.startsWith('juego')) ? gameNote : sampleNote} spacing="md">
+      <ShotStrip items={visuals.shots} />
+    </Section>
+  )
+}
 
 {
   d.guide && (
@@ -103,8 +129,10 @@ const heroChips = [
             {d.guide.answer}
           </p>
         </Reveal>
-        <Reveal class="prose-nithios lg:col-span-7" delay={120}>
-          {d.guide.paragraphs.map((para) => <p>{para}</p>)}
+        <Reveal class="lg:col-span-7" delay={120}>
+          <MoreText label="Ver los pasos en detalle">
+            <div class="prose-nithios">{d.guide.paragraphs.map((para) => <p>{para}</p>)}</div>
+          </MoreText>
         </Reveal>
       </div>
     </Section>
@@ -137,7 +165,7 @@ const heroChips = [
 
 <!-- Qué incluye (bento) -->
 <Section id="que-incluye" eyebrow="Qué incluye" title={d.headings.inclusions} intro={d.inclusionsIntro} tone="raised">
-  <div class="grid gap-5 md:grid-cols-6">
+  <div class="grid gap-5 md:grid-cols-6 max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-5 max-sm:scroll-px-5 max-sm:pb-3 max-sm:[scrollbar-width:thin] max-sm:*:w-[85%] max-sm:*:shrink-0 max-sm:*:snap-start" data-scroller="Qué incluye (desliza para ver más)">
     {
       d.inclusions.map((inc, i) => (
         <Card
@@ -232,7 +260,7 @@ const heroChips = [
 
 <!-- Proceso -->
 <Section id="proceso" eyebrow="Método" title={d.headings.process} intro={d.processIntro} tone="raised">
-  <ol class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+  <ol class="grid gap-5 md:grid-cols-2 lg:grid-cols-3 max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-5 max-sm:scroll-px-5 max-sm:pb-3 max-sm:[scrollbar-width:thin] max-sm:*:w-[85%] max-sm:*:shrink-0 max-sm:*:snap-start" data-scroller="Pasos del método (desliza para ver más)">
     {
       d.process.map((step, i) => (
         <Reveal as="li" delay={(i % 3) * 90} class="relative rounded-(--radius-card) hairline bg-ink-900 p-7 md:p-8">
@@ -252,19 +280,7 @@ const heroChips = [
 
 <!-- Entregables + beneficios -->
 <Section id="entregables" eyebrow="Entregables" title={d.headings.deliverables} intro={d.deliverablesIntro}>
-  <ul class="divide-y divide-line border-y border-line">
-    {
-      d.deliverables.map((del, i) => (
-        <Reveal as="li" delay={i * 60} class="grid gap-2 py-6 md:grid-cols-12 md:gap-8 md:py-7">
-          <h3 class="flex items-start gap-3 text-lg font-semibold tracking-[-0.015em] text-pearl md:col-span-5 md:text-xl">
-            <Icon name="check-circle" size={22} class="mt-0.5 shrink-0 text-gold-400" />
-            {del.title}
-          </h3>
-          <p class="pl-[34px] leading-relaxed text-mist md:col-span-7 md:pl-0">{del.text}</p>
-        </Reveal>
-      ))
-    }
-  </ul>
+  <FoldList items={d.deliverables} icon="clipboard" />
 </Section>
 
 <Section id="beneficios" eyebrow="Por qué Nithios" title="Beneficios que se notan en tu operación." tone="raised">

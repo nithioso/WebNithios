@@ -43,7 +43,7 @@ Incluye Header, Footer, WhatsAppFab, ConsentBanner, módulo de analítica (`src/
 ### PageHero — hero de páginas internas (contiene el `<h1>`)
 Props: `title`, `titleHtml?`, `eyebrow?`, `intro?`, `breadcrumbs?: Crumb[]`, `whatsappMessage?: string | false`, `ctaLabel?`,
 `secondary?: {label, href}`, `align?: 'left'|'center'`, `size?: 'md'|'lg'`. Slot: extra bajo los CTA.
-Slot `aside` (opcional): visual a la derecha en ≥lg (`grid-cols-[1.1fr_0.9fr]`), oculto en móvil; en servicios va `<ServiceHeroArt slot="aside">`.
+Slot `aside` (opcional): visual a la derecha en ≥lg (`grid-cols-[1.1fr_0.9fr]`), oculto en móvil salvo con `asideOnMobile`; en servicios va `<ServiceVisual slot="aside">`.
 `align="center"` en /contacto/ y /preguntas-frecuentes/ (centra también el slot: usa `justify-center` en flex).
 ```astro
 <PageHero eyebrow="Portafolio" title="Software que ya construimos" titleHtml='Software que <span class="text-gold">ya construimos</span>'
@@ -135,7 +135,7 @@ Incluidos por BaseLayout. Header: `path`, `whatsappMessage?`. Footer: `whatsappM
 Seo: `title`, `description`, `path`, `ogImage?`, `ogImageAlt?`, `ogImageWidth?`/`ogImageHeight?` (por defecto 1200×630), `ogType?`, `noindex?`, `jsonLd?` (documento completo).
 
 ### Componentes de página (específicos)
-- **HomeHero** — hero de la home (contiene el `<h1>`), visual SVG/CSS (eclipse dorado). Sin props.
+- **HomeHero** — hero de la home (contiene el `<h1>`), texto a la izquierda y capturas del portafolio a la derecha (`ServiceVisual`).
 - **ServiceDetailContent** — cuerpo de las páginas de detalle de servicio. Props: `service: Service`, `detail: ServiceDetail`, `breadcrumbs: Crumb[]`.
 - **CeoPortrait** — foto de `ceo.photo` con `<Image priority>` o monograma «JO» + isotipo NT en marco premium (respaldo si no hay foto). Props: `size?: 'sm'|'lg'`, `class?`.
 - **ContactForm** — arma el mensaje y abre wa.me (sin JS: GET a wa.me + enlace de respaldo; no guarda datos). Props: `class?`.
@@ -151,6 +151,12 @@ Seo: `title`, `description`, `path`, `ogImage?`, `ogImageAlt?`, `ogImageWidth?`/
   capturas verticales (`frame: 'phone'` o proporción vertical) en una fila centrada de PhoneFrame (2 / 3 / 5 por fila). Props: `images`, `label?`, `class?`.
 - **ProjectCard** — tarjeta de proyecto. Props: `project`, `size?`, `headingLevel?`, `revealDelay?`, `wide?` (horizontal en ≥lg; con `lg:col-span-2`: la home lo usa en el 1.er proyecto si el total es impar, sin huérfanos), `class?`.
   Chip de estado: «Prototipo» o `statusLabel` («En línea») si `status: 'en-produccion'`.
+- **Visuales de servicio** (`src/data/visuales.ts`, tipado por slug: servicio nuevo sin visual = error de `npm run check`) → `hero`, `explain` y `shots`.
+  - **ServiceVisual** — imagen principal (slot `aside` + `asideOnMobile`): capturas, teléfonos, retrato o diagrama. Props: `visual`, `priority?`.
+  - **Diagram** — diagramas en HTML con texto real (flow, hub, compare, matrix). Solo repiten lo que dice la página: sin cifras ni promesas. Props: `data`.
+  - **ShotStrip** — recortes ampliados de capturas (`src/assets/visuales/`), cada uno enlazado a su caso; carrusel en móvil. Acompañar siempre con `sampleNote`. Props: `items`.
+  - **ServiceLines** — las dos líneas con su diagrama (home y `/servicios/`). **ColombiaMap** — mapa con las ciudades de `site.ts` (`mapa-colombia.ts`, Natural Earth).
+  - **MoreText** / **FoldList** — texto plegado con `<details>`: sigue en el HTML para buscadores e IA. Regla: la respuesta corta siempre visible; lo demás, plegado.
 - **ServiceHeroArt** — tile de vidrio con borde dorado (ícono + entregables reales) para el `aside` de PageHero. Props: `items: {icon, title, points}[]`, `pointsLabel?`, `maxPoints?` (por defecto 5 con una tarjeta, 3 con varias).
 - **PortfolioShowcase** — fila de proyecto en /portafolio/ (alterna lado por `index`). Props: `project`, `index?`, `headingLevel?`, `class?`.
 - **ServicePageContent** — cuerpo completo de un servicio específico (hero → qué es → perfil opcional (`sections.profile`, p. ej. Jonathan para la junta) → modalidades opcionales (`sections.modalities`, tarjetas con «Cuándo conviene») → para quién → problemas → qué incluye (bento sin huecos 3–7)

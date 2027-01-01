@@ -37,7 +37,7 @@ export default {
       paragraphs: [
         'En muchas juntas hay perfiles financieros, legales y comerciales, pero nadie que pueda evaluar con propiedad un proyecto de software, una inversión en la nube, un plan de ciberseguridad o una propuesta de inteligencia artificial. El resultado es que la tecnología se aprueba por confianza o se pospone por desconfianza, y en ambos casos la junta pierde control sobre una parte cada vez mayor del negocio.',
         'El aporte de un consejero con enfoque tecnológico es de gobierno corporativo de TI: hacer las preguntas correctas, pedir la información adecuada, alertar sobre riesgos y verificar que la tecnología esté alineada con la estrategia. No dirige equipos ni proveedores. Si lo que necesitas es alguien que asuma la dirección de tecnología día a día, el servicio indicado es el de [CTO externo](/servicios/cto-externo/).',
-        'Para este rol, Nithios propone a [Jonathan Osorio Correa](/jonathan-osorio/), su CEO y Fundador: un CTO, director y líder de innovación y tecnología con casi 20 años de experiencia en retail, educación y servicios. Lleva a la mesa dos miradas: la de quien ha presentado y ejecutado la estrategia de tecnología ante la alta dirección y la de quien ya se ha sentado en una junta directiva, como miembro de la junta de la Asociación Drupal Colombia.',
+        'Para este rol, Nithios propone a [Jonathan Osorio Correa](/jonathan-osorio/), su CEO y Fundador: un CTO, director y líder de innovación y tecnología con más de 15 años de experiencia en retail, educación y servicios. Lleva a la mesa dos miradas: la de quien ha presentado y ejecutado la estrategia de tecnología ante la alta dirección y la de quien ya se ha sentado en una junta directiva, como miembro de la junta de la Asociación Drupal Colombia.',
       ],
     },
 
@@ -53,7 +53,7 @@ export default {
         },
         {
           icon: 'briefcase',
-          title: 'Casi 20 años de experiencia',
+          title: 'Más de 15 años de experiencia',
           text: 'CTO, director y líder de innovación en retail, educación y servicios. Hoy, como CTO de una institución de educación superior, dirige su estrategia de innovación y tecnología.',
         },
         {

@@ -33,6 +33,8 @@ interface Props {
   secondary?: { label: string; href: string; variant?: 'glass' | 'gold' };
   align?: 'left' | 'center';
   size?: 'md' | 'lg';
+  /** El visual del slot `aside` también se ve en el celular, debajo del texto (servicios). */
+  asideOnMobile?: boolean;
   class?: string;
 }
 
@@ -47,6 +49,7 @@ const {
   secondary,
   align = 'left',
   size = 'lg',
+  asideOnMobile = false,
   class: className,
 } = Astro.props;
 
@@ -103,7 +106,7 @@ const hasAside = Astro.slots.has('aside');
       }
       <slot />
     </div>
-    {hasAside && <div class="hero-in hero-in-3 hidden lg:block"><slot name="aside" /></div>}
+    {hasAside && <div class:list={['hero-in hero-in-3', asideOnMobile ? 'mt-14 lg:mt-0' : 'hidden lg:block']}><slot name="aside" /></div>}
     </div>
   </div>
 </section>

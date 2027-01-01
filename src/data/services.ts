@@ -124,7 +124,7 @@ export const services: Service[] = [
       },
       {
         title: 'Un aliado con visión ejecutiva',
-        text: 'Liderazgo con casi 20 años de experiencia en tecnología en diferentes sectores, al servicio de tu estrategia.',
+        text: 'Liderazgo con más de 15 años de experiencia en tecnología en diferentes sectores, al servicio de tu estrategia.',
         icon: 'shield',
       },
     ],

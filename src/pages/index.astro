@@ -1,7 +1,7 @@
 ---
 /**
  * Página de inicio de nithios.com.
- * Hero → pruebas → propuesta de valor → servicios → proceso → portafolio → liderazgo → por qué Nithios → cobertura → FAQ → CTA.
+ * Hero con capturas → pruebas → servicios (un diagrama por línea) → producto de cerca → proceso → portafolio → liderazgo → por qué Nithios → mapa → guías → FAQ → CTA.
  * Todo el contenido factual sale de src/data; aquí solo vive el copy propio de la home.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -13,14 +13,16 @@ import Button from '@/components/Button.astro';
 import WhatsAppButton from '@/components/WhatsAppButton.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import FaqList from '@/components/FaqList.astro';
-import Icon from '@/components/Icon.astro';
 import HomeProof from '@/components/HomeProof.astro';
-import CeoPortrait from '@/components/CeoPortrait.astro';
+import ServiceLines from '@/components/ServiceLines.astro';
+import ShotStrip from '@/components/ShotStrip.astro';
+import ColombiaMap from '@/components/ColombiaMap.astro';
+import { Image } from 'astro:assets';
+import { portraits, sampleNote } from '@/data/visuales';
 import GuidesBlock from '@/components/GuidesBlock.astro';
 import NeedsList from '@/components/NeedsList.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
-import { site, cities, coverage, quoteToolLink } from '@/data/site';
-import { services } from '@/data/services';
+import { site, coverage, quoteToolLink } from '@/data/site';
 import { sortedProjects } from '@/data/projects';
 import { ceo } from '@/data/ceo';
 import { faqs } from '@/data/faqs';
@@ -55,70 +57,45 @@ const jsonLd = [
   // FAQPage solo se marca en /preguntas-frecuentes/ (evita duplicados); aquí el acordeón es solo visible.
 ];
 
-const valuePillars: { icon: IconName; title: string; text: string }[] = [
-  {
-    icon: 'compass',
-    title: 'Decidir con claridad',
-    text: 'Entendemos tu operación, priorizamos lo que más impacto genera y definimos qué tecnología adoptar y en qué orden.',
-  },
-  {
-    icon: 'code',
-    title: 'Construir a la medida',
-    text: 'Desarrollamos plataformas, aplicaciones e integraciones que se adaptan a tus procesos, no al revés.',
-  },
-  {
-    icon: 'route',
-    title: 'Evolucionar con el negocio',
-    text: 'Entregamos por etapas, medimos el uso real y seguimos mejorando para que la inversión siga rindiendo.',
-  },
-];
-
 const steps = [
   {
     title: 'Conversación inicial',
-    text: 'Nos escribes por WhatsApp, nos cuentas tu empresa y lo que quieres lograr. Sin formularios eternos ni compromisos.',
+    text: 'Nos escribes por WhatsApp y nos cuentas qué quieres lograr.',
   },
   {
     title: 'Diagnóstico y alcance',
-    text: 'Entendemos a fondo tus procesos, sistemas y objetivos, y definimos un alcance claro con su propuesta.',
+    text: 'Entendemos tus procesos y te enviamos una propuesta clara.',
   },
   {
     title: 'Diseño y construcción',
-    text: 'Diseñamos la solución y la construimos por entregas incrementales que revisas y validas en cada etapa.',
+    text: 'Construimos por entregas que revisas y validas.',
   },
   {
     title: 'Lanzamiento y evolución',
-    text: 'Acompañamos la puesta en marcha, la adopción por parte de tu equipo y la mejora continua del producto.',
+    text: 'Acompañamos a tu equipo y seguimos mejorando.',
   },
 ];
 
 const reasons: { icon: IconName; title: string; text: string; span: string; tone: 'gold' | 'glass' }[] = [
   {
-    icon: 'briefcase',
-    title: 'Dirección ejecutiva senior',
-    text: `Nithios está dirigida por ${ceo.name}, ${ceo.jobTitle}, alto ejecutivo de tecnología con ${ceo.experienceSummary.charAt(0).toLowerCase()}${ceo.experienceSummary.slice(1)}. Hablas con quien entiende tanto el negocio como la tecnología.`,
-    span: 'md:col-span-4',
-    tone: 'gold',
-  },
-  {
     icon: 'shield',
     title: 'Seguridad por diseño',
-    text: 'Autenticación segura, roles y permisos, validación de datos y buenas prácticas desde la primera línea de código.',
+    text: 'Roles, permisos y validación de datos desde la primera línea de código.',
     span: 'md:col-span-2',
     tone: 'glass',
   },
   {
     icon: 'cpu',
     title: 'Tecnologías actuales',
-    text: 'Stacks modernos como React, TypeScript, Node.js y PostgreSQL, e inteligencia artificial donde aporta valor.',
+    text: 'React, TypeScript, Node.js y PostgreSQL, e IA donde aporta valor.',
     span: 'md:col-span-2',
     tone: 'glass',
   },
   {
     icon: 'target',
     title: 'Foco en el resultado de negocio',
-    text: 'No vendemos herramientas ni horas: cada recomendación y cada funcionalidad responde a un objetivo concreto de tu empresa, desde la consultoría hasta el software en producción.',
-    span: 'md:col-span-4',
+    text: 'Cada recomendación y cada función responde a un objetivo concreto de tu empresa.',
+    span: 'md:col-span-2',
     tone: 'glass',
   },
 ];
@@ -138,73 +115,15 @@ const reasons: { icon: IconName; title: string; text: string; span: string; tone
   <!-- Pruebas verificables (src/data/ceo.ts › homeProof) -->
   <HomeProof />
 
-  <!-- Propuesta de valor -->
-  <Section
-    id="propuesta"
-    eyebrow="Qué hacemos"
-    titleHtml='La tecnología correcta, <span class="text-gold">construida de la forma correcta.</span>'
-    intro="Nithios es una empresa de tecnología colombiana que acompaña a las organizaciones de principio a fin: desde decidir qué tecnología adoptar para mejorar sus procesos hasta desarrollar el software a la medida que la hace realidad. Una sola visión, sin intermediarios entre la estrategia y la ejecución."
-    titleSize="xl"
-  >
-    <ol class="grid gap-px overflow-hidden rounded-(--radius-card) border border-line bg-line md:grid-cols-3">
-      {
-        valuePillars.map((v, i) => (
-          <li class="bg-ink-950 p-8 md:p-10" data-reveal style={`--reveal-delay:${i * 100}ms`}>
-            <span class="flex items-center justify-between text-gold-300">
-              <Icon name={v.icon} size={28} />
-              <span class="font-display text-sm tabular-nums text-smoke" aria-hidden="true">
-                0{i + 1}
-              </span>
-            </span>
-            <h3 class="mt-8 text-xl font-semibold tracking-[-0.02em] md:text-2xl">{v.title}</h3>
-            <p class="mt-3 leading-relaxed text-mist">{v.text}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </Section>
-
   <!-- Líneas de servicio -->
   <Section
     id="servicios"
     tone="raised"
     eyebrow="Servicios"
     title="Dos líneas de servicio. Un mismo propósito."
-    intro="Consultoría tecnológica para decidir bien y desarrollo de software a medida para ejecutar mejor. Puedes empezar por cualquiera de las dos o combinarlas en un solo proyecto."
+    intro="Nithios es una empresa de tecnología colombiana: te ayudamos a decidir qué tecnología adoptar y desarrollamos el software que la hace realidad."
   >
-    <div class="grid gap-5 lg:grid-cols-2">
-      {
-        services.map((s, i) => (
-          <Card
-            href={s.path}
-            eyebrow={s.shortName}
-            title={s.headline}
-            text={s.summary}
-            icon={s.icon}
-            tone={i === 0 ? 'gold' : 'glass'}
-            size="lg"
-            revealDelay={i * 120}
-          >
-            <ul class="mt-8 grid gap-3 sm:grid-cols-2">
-              {s.capabilities.slice(0, 4).map((c) => (
-                <li class="flex items-start gap-2.5 text-sm text-mist">
-                  <Icon name="check" size={18} class="mt-0.5 shrink-0 text-gold-400" />
-                  <span>{c.title}</span>
-                </li>
-              ))}
-            </ul>
-            <span
-              slot="footer"
-              class="inline-flex items-center gap-1.5 text-sm font-medium text-gold-300"
-              aria-hidden="true"
-            >
-              Conocer {s.shortName.toLowerCase()}
-              <Icon name="arrow-right" size={16} class="transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
-          </Card>
-        ))
-      }
-    </div>
+    <ServiceLines />
     <!-- Necesidad → servicio específico (src/data/recorridos.ts › needs) -->
     <NeedsList class="mt-14" />
     <Fragment slot="actions">
@@ -212,12 +131,17 @@ const reasons: { icon: IconName; title: string; text: string; span: string; tone
     </Fragment>
   </Section>
 
+  <!-- Producto de cerca: capturas ampliadas -->
+  <Section id="de-cerca" eyebrow="De cerca" title="Software que se entiende de un vistazo." intro={sampleNote}>
+    <ShotStrip items={['planoCargue', 'mapaRutas', 'appConductores']} />
+  </Section>
+
   <!-- Cómo trabajamos -->
   <Section
     id="proceso"
     eyebrow="Cómo trabajamos"
     titleHtml='Un método claro, <span class="text-gold">de la idea al resultado.</span>'
-    intro="Trabajar con Nithios es simple y transparente: sabes en qué etapa está tu proyecto, qué se entrega y qué sigue. Así funciona, tanto en consultoría como en desarrollo."
+    intro="Siempre sabes en qué etapa vas, qué se entrega y qué sigue."
   >
     <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {
@@ -255,9 +179,12 @@ const reasons: { icon: IconName; title: string; text: string; span: string; tone
         tone="raised"
         eyebrow="Portafolio"
         title="Software que diseñamos y desarrollamos."
-        intro="Plataformas, aplicaciones y un videojuego en línea diseñados y desarrollados por Nithios: de una activación de marca que se juega desde el celular a una mesa de servicio de TI en la nube, el comercio internacional, la logística de pedidos, rutas y despachos, el transporte para producciones audiovisuales y la atención psicológica remota."
+        intro="Del videojuego de una marca a la logística, el comercio internacional y la mesa de servicio de TI."
       >
-        <div class="grid gap-5 lg:grid-cols-2">
+        <div
+          class="grid gap-5 lg:grid-cols-2 max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:px-5 max-md:pb-3 max-md:scroll-px-5 max-md:[scrollbar-width:thin] max-md:*:w-[85%] max-md:*:shrink-0 max-md:*:snap-start"
+          data-scroller="Proyectos del portafolio (desliza para ver más)"
+        >
           {featuredProjects.map((p, i) => {
             // Número impar de proyectos: el primero va a todo el ancho (horizontal en ≥lg) y el resto en 2 columnas, sin huérfanos.
             const wide = featuredProjects.length % 2 === 1 && i === 0;
@@ -277,7 +204,13 @@ const reasons: { icon: IconName; title: string; text: string; span: string; tone
   <Section id="liderazgo" ariaLabel="Liderazgo de Nithios">
     <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-5" data-reveal="scale">
-        <CeoPortrait size="sm" class="lg:max-w-[24rem]" />
+        <Image
+          src={portraits.frente.src}
+          alt={portraits.frente.alt}
+          widths={[420, 640, 860]}
+          sizes="(min-width: 1024px) 32rem, 92vw"
+          class="block w-full rounded-(--radius-card) border border-line"
+        />
       </div>
       <div class="lg:col-span-7">
         <div data-reveal>
@@ -286,10 +219,9 @@ const reasons: { icon: IconName; title: string; text: string; span: string; tone
             {ceo.headline}
           </h2>
           <p class="mt-6 text-lead text-mist">{ceo.summary}</p>
-          {ceo.bio[1] && <p class="mt-5 leading-relaxed text-mist">{ceo.bio[1]}</p>}
         </div>
         <p class="mt-10 flex flex-col gap-2 hairline-t pt-8 sm:flex-row sm:items-baseline sm:gap-4" data-reveal style="--reveal-delay:100ms">
-          <span class="whitespace-nowrap text-display-md font-semibold text-gold">Casi 20 años</span>
+          <span class="whitespace-nowrap text-display-md font-semibold text-gold">Más de 15 años</span>
           <span class="text-mist">de experiencia en diferentes sectores.</span>
         </p>
         {
@@ -315,8 +247,7 @@ const reasons: { icon: IconName; title: string; text: string; span: string; tone
     tone="glow"
     eyebrow="Por qué Nithios"
     title="Lo que nos hace diferentes."
-    intro="Elegir un aliado de tecnología es una decisión estratégica. Estas son las razones concretas para elegir a Nithios como aliado en la transformación digital de tu empresa."
-  >
+      >
     <div class="grid gap-5 md:grid-cols-6">
       {
         reasons.map((r, i) => (
@@ -340,38 +271,20 @@ const reasons: { icon: IconName; title: string; text: string; span: string; tone
     tone="raised"
     eyebrow="Cobertura"
     titleHtml='Desde Colombia, <span class="text-gold">para toda Colombia.</span>'
-    intro={`${coverage.long} Coordinamos reuniones, avances y entregas en línea, así que la distancia nunca es un obstáculo para tu proyecto.`}
+    intro={`${coverage.long}`}
   >
-    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" aria-label="Ciudades donde atendemos empresas">
-      {
-        cities.map((c, i) => (
-          <li
-            class="flex min-h-14 items-center gap-3 rounded-2xl hairline bg-ink-950 px-5 py-4 text-pearl"
-            data-reveal
-            style={`--reveal-delay:${i * 50}ms`}
-          >
-            <Icon name="map-pin" size={18} class="shrink-0 text-gold-400" />
-            {c}
-          </li>
-        ))
-      }
-      <li
-        class="flex min-h-14 items-center gap-3 rounded-2xl border border-line-gold bg-gold-500/8 px-5 py-4 text-gold-200"
-        data-reveal
-        style={`--reveal-delay:${cities.length * 50}ms`}
-      >
-        <Icon name="globe" size={18} class="shrink-0" />
-        Y todo el país
-      </li>
-    </ul>
-    <div class="mt-12 grid gap-5 md:grid-cols-2">
-      <p class="leading-relaxed text-mist" data-reveal>
-        ¿Buscas una <a href="/servicios/desarrollo-de-software-a-medida/" class="link-inline">empresa de desarrollo de software en Bogotá o Medellín</a>?
-        Trabajamos de forma remota con equipos en cualquier ciudad, con la misma cercanía y el mismo nivel de exigencia.
-      </p>
-      <p class="leading-relaxed text-mist" data-reveal style="--reveal-delay:100ms">
-        ¿Necesitas <a href="/servicios/consultoria-tecnologica/" class="link-inline">consultoría tecnológica en Colombia</a> para iniciar tu transformación digital o aplicar inteligencia artificial en tu empresa? Empezamos con una conversación.
-      </p>
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-md" data-reveal>
+        <ColombiaMap />
+      </div>
+      <div class="space-y-6 text-lg leading-relaxed text-mist lg:col-span-7" data-reveal style="--reveal-delay:100ms">
+        <p>
+          ¿Buscas una <a href="/servicios/desarrollo-de-software-a-medida/" class="link-inline">empresa de desarrollo de software en Bogotá o Medellín</a>? Trabajamos de forma remota con equipos en cualquier ciudad.
+        </p>
+        <p>
+          ¿Necesitas <a href="/servicios/consultoria-tecnologica/" class="link-inline">consultoría tecnológica en Colombia</a> para empezar tu transformación digital o aplicar inteligencia artificial? Empezamos con una conversación.
+        </p>
+      </div>
     </div>
   </Section>
 
@@ -389,7 +302,7 @@ const reasons: { icon: IconName; title: string; text: string; span: string; tone
         intro="Lo que más nos preguntan las empresas que quieren adoptar tecnología o desarrollar software a la medida."
         width="narrow"
       >
-        <FaqList items={homeFaqs} openFirst />
+        <FaqList items={homeFaqs} />
         <Fragment slot="actions">
           <Button href="/preguntas-frecuentes/" variant="link" iconRight="arrow-right">
             Ver todas las preguntas frecuentes
