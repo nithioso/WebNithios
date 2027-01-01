@@ -145,6 +145,9 @@ faqs:                                                 # 3–6; respuesta ≥ 80 
   («[desarrollo de software a medida](/servicios/desarrollo-de-software-a-medida/)», nunca «aquí»).
 - Enlaces externos: solo a fuentes verificadas (ver Veracidad). No enlaces a competidores ni a herramientas comerciales.
 
+### Diagrama obligatorio (guías y blog)
+Toda guía o artículo publicado lleva su diagrama en `src/data/visuales-lectura.ts`. Debe explicar la idea central, sin cifras inventadas; `accent: true` si el tema es software.
+
 ## 3. Tono y estilo
 
 - Español de Colombia, **tuteo profesional** («tu empresa», «te ayudamos»). Nada de voseo ni «usted».

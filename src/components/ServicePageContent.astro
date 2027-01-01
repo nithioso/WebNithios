@@ -14,6 +14,7 @@ import ServiceVisual from './ServiceVisual.astro';
 import ShotStrip from './ShotStrip.astro';
 import { serviceVisuals, sampleNote, gameNote } from '@/data/visuales';
 import Section from './Section.astro';
+import { isSoftwareService } from '@/data/servicios';
 import Card from './Card.astro';
 import ProjectCard from './ProjectCard.astro';
 import GuideCard from './GuideCard.astro';
@@ -43,6 +44,8 @@ interface Props {
 const { page: p, breadcrumbs } = Astro.props;
 const s = p.sections;
 const visuals = serviceVisuals[p.slug];
+/** Servicios de software: detalles en color de acento (docs/DISENO.md). */
+const software = isSoftwareService(p.slug);
 
 const parentLines = p.parent === 'ambas' ? Object.values(lineSlugByParent) : [lineSlugByParent[p.parent]];
 const lines = serviceLinks(parentLines);
@@ -76,6 +79,7 @@ const moreLinks: { label: string; href: string; icon: IconName }[] = [
 ---
 
 <PageHero
+  light={software}
   eyebrow={p.eyebrow}
   title={p.h1}
   titleHtml={highlightHtml(p.h1, p.h1Highlight)}
@@ -101,7 +105,7 @@ const moreLinks: { label: string; href: string; icon: IconName }[] = [
       Propuesta ajustada a tu caso
     </li>
   </ul>
-  <ServiceVisual slot="aside" visual={visuals.hero} priority />
+  <ServiceVisual slot="aside" class={software ? 'tono-software' : undefined} visual={visuals.hero} priority />
 </PageHero>
 
 <!-- Qué es — respuesta directa citable -->
@@ -120,7 +124,7 @@ const moreLinks: { label: string; href: string; icon: IconName }[] = [
     {
       visuals.explain && (
         <Reveal class="lg:col-span-6" delay={120}>
-          <Diagram data={visuals.explain} />
+          <Diagram data={visuals.explain} class={software ? 'tono-software' : undefined} />
         </Reveal>
       )
     }
@@ -198,7 +202,7 @@ const moreLinks: { label: string; href: string; icon: IconName }[] = [
     ]}
     data-scroller="Problemas que resolvemos (desliza para ver más)"
   >
-    {s.problems.items.map((it, i) => <Card tone="solid" icon={it.icon} title={it.title} text={it.text} revealDelay={(i % 3) * 90} />)}
+    {s.problems.items.map((it, i) => <Card accent={software} tone="solid" icon={it.icon} title={it.title} text={it.text} revealDelay={(i % 3) * 90} />)}
   </div>
 </Section>
 
@@ -208,6 +212,7 @@ const moreLinks: { label: string; href: string; icon: IconName }[] = [
     {
       s.includes.items.map((inc, i) => (
         <Card
+          accent={software}
           class={spanFor(i, s.includes.items.length)}
           tone={i === 0 ? 'gold' : 'glass'}
           size={i === 0 ? 'lg' : 'md'}
@@ -362,6 +367,7 @@ const moreLinks: { label: string; href: string; icon: IconName }[] = [
             class="w-full"
             tone={i === 0 ? 'gold' : 'outline'}
             icon={st.link.icon}
+            accent={isSoftwareService(st.link.slug)}
             eyebrow={journeyLabels[st.moment]}
             title={st.link.name}
             text={st.text}

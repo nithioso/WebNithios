@@ -25,7 +25,7 @@ import { services, getService } from '@/data/services';
 import { sortedProjects } from '@/data/projects';
 import { faqs } from '@/data/faqs';
 import { servicesHub as hub } from '@/data/service-details';
-import { servicePageGroups, servicePages, servicePagePath } from '@/data/servicios';
+import { servicePageGroups, servicePages, servicePagePath, isSoftwareService } from '@/data/servicios';
 import { lineLabels } from '@/data/mapa-contenido';
 import { gridFor } from '@/lib/grid';
 import { allServices, itemList, type Crumb } from '@/lib/schema';
@@ -71,6 +71,7 @@ const og = await pageOgImage('/servicios/');
   whatsappMessage={hub.whatsappMessage}
 >
   <PageHero
+    light
     asideOnMobile
     eyebrow={hub.heroEyebrow}
     title={hub.heroTitle}
@@ -106,7 +107,7 @@ const og = await pageOgImage('/servicios/');
         hub.chooser.map((c, i) => {
           const s = getService(c.slug);
           return (
-            <Reveal delay={i * 120} class="flex flex-col rounded-(--radius-card) hairline bg-ink-900 p-8 md:p-10">
+            <Reveal delay={i * 120} class={`flex flex-col rounded-(--radius-card) hairline bg-ink-900 p-8 md:p-10 ${isSoftwareService(c.slug) ? 'tono-software' : ''}`}>
               <h3 class="text-display-sm font-semibold">{c.title}</h3>
               <ul class="mt-7 space-y-4">
                 {c.points.map((pt) => (
@@ -141,7 +142,7 @@ const og = await pageOgImage('/servicios/');
       >
         <div class:list={['grid gap-5', gridFor(specific.length)]}>
           {specific.map((p, i) => (
-            <Card tone="glass" icon={p.icon} eyebrow={p.line} title={p.name} text={p.summary} href={servicePagePath(p.slug)} headingLevel="h3" revealDelay={(i % 3) * 80}>
+            <Card accent={isSoftwareService(p.slug)} size="sm" tone="glass" icon={p.icon} eyebrow={p.line} title={p.name} text={p.summary} href={servicePagePath(p.slug)} headingLevel="h3" revealDelay={(i % 3) * 80}>
               <Fragment slot="footer">
                 <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gold-300" aria-hidden="true">
                   Conocer el servicio

@@ -312,12 +312,14 @@
   --color-gold-600: var(--color-accent-600);
   --color-gold-700: var(--color-accent-700);
   --color-line-gold: color-mix(in oklab, var(--color-accent-400) 45%, transparent);
+  --shadow-gold: 0 10px 40px -12px color-mix(in oklab, var(--color-accent-500) 60%, transparent);
   --gold-gradient: linear-gradient(135deg, var(--color-accent-300), var(--color-accent-400) 55%, var(--color-accent-300));
   --ring-a: var(--color-accent-300);
   --ring-b: var(--color-accent-500);
 }
 @utility tono-marca {
   --gold-gradient: linear-gradient(135deg, #f3e2a6 0%, #d4af37 38%, #a8842f 62%, #ead27c 100%);
+  --shadow-gold: 0 10px 40px -12px rgb(212 175 55 / 0.45);
   --color-gold-300: #ead27c;
   --color-gold-400: #e0c05a;
 }
@@ -608,7 +610,3 @@
   0%, 100% { transform: scale(1); opacity: 0.85; }
   50% { transform: scale(1.035); opacity: 1; }
 }
-
-/*PROTO*/
-html[data-acento='esmeralda']{--color-accent-100:#d8fbea;--color-accent-200:#a5f3cf;--color-accent-300:#5fe3ab;--color-accent-400:#25cc8c;--color-accent-500:#0fae74;--color-accent-600:#0b8a5c;--color-accent-700:#0a6a48;--color-accent-800:#08442f;--color-accent-900:#052a1e}
-html[data-acento='coral']{--color-accent-100:#ffe7df;--color-accent-200:#ffc9b9;--color-accent-300:#ff9f85;--color-accent-400:#ff7a59;--color-accent-500:#f2552f;--color-accent-600:#c93f1d;--color-accent-700:#9a2f16;--color-accent-800:#5f1e10;--color-accent-900:#38120b}

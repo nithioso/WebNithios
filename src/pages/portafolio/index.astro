@@ -75,10 +75,11 @@ const og = await pageOgImage('/portafolio/');
   whatsappMessage={whatsappMessage}
 >
   <PageHero
+    light
     eyebrow="Portafolio"
     title="Portafolio de software a medida"
     titleHtml='Portafolio de <span class="text-gold">software a medida</span>'
-    intro="Plataformas, aplicaciones y un videojuego en línea diseñados por Nithios: de una activación de marca que se juega desde el celular a una mesa de servicio de TI en la nube, el comercio internacional, la logística de despachos, el transporte para producciones audiovisuales y la atención psicológica en línea. Mira cómo pensamos, diseñamos y desarrollamos."
+    intro="Seis desarrollos diseñados por Nithios, del videojuego de una activación de marca a la logística, el comercio internacional y la atención psicológica en línea. Mira cómo se ven y qué resuelven."
     breadcrumbs={crumbs}
     whatsappMessage={whatsappMessage}
     secondary={desarrollo ? { label: 'Desarrollo a medida', href: desarrollo.path } : undefined}
@@ -137,6 +138,7 @@ const og = await pageOgImage('/portafolio/');
             title={desarrollo.shortName}
             text="Diseñamos y desarrollamos tu plataforma web, app móvil, sistema interno o juego para tu marca a la medida, como Chelato Toons, Krystal, el software ITSM y nuestras plataformas de comercio internacional, logística y transporte."
             icon="code"
+            accent
             size="lg"
             revealDelay={100}
           />
