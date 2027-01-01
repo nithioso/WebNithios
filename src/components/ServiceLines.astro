@@ -14,12 +14,12 @@ const decide = consultingVisual.kind === 'diagram' ? consultingVisual.diagram : 
 const adapt = serviceVisuals['desarrollo-de-software-a-medida'].explain;
 ---
 
-<div class="grid gap-x-5 gap-y-14 lg:grid-cols-2">
+<div class="grid gap-x-5 max-lg:gap-y-14 lg:grid-cols-2 lg:grid-rows-[auto_auto]">
   {
     services.map((s, i) => {
       const visual = [decide, adapt][i];
       return (
-        <div class="flex flex-col" data-reveal style={`--reveal-delay:${i * 120}ms`}>
+        <div class="flex flex-col lg:row-span-2 lg:grid lg:grid-rows-subgrid" data-reveal style={`--reveal-delay:${i * 120}ms`}>
           {visual && <Diagram data={visual} class="flex-1" />}
           <div class="group relative px-1 pt-6">
             <p class="eyebrow text-[0.75rem]">{s.shortName}</p>
