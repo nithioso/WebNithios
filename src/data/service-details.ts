@@ -208,7 +208,7 @@ export const serviceDetails: ServiceDetail[] = [
       paragraphs: [
         'Una empresa en Colombia puede empezar a usar inteligencia artificial sin grandes inversiones: primero identifica tareas repetitivas o decisiones que dependen de mucha información, luego prueba un caso de uso acotado con datos propios y, si funciona, lo integra a sus procesos. La clave está en escoger bien el primer caso.',
         'En la consultoría evaluamos dónde la IA aporta valor real en tu operación —atención a clientes, clasificación de documentos, análisis de información, automatización de tareas— y dónde todavía no conviene. Así inviertes en casos con sentido de negocio y no en experimentos que se quedan en una presentación.',
-        'Nithios es liderada por Jonathan Osorio, CEO y Fundador, un alto ejecutivo de tecnología con casi 20 años de experiencia en diferentes sectores. Esa trayectoria se traduce en preguntas correctas, decisiones con contexto y menos dinero invertido en caminos que no llevan a ningún lado.',
+        'Nithios es liderada por Jonathan Osorio, CEO y Fundador, un alto ejecutivo de tecnología con más de 15 años de experiencia en diferentes sectores. Esa trayectoria se traduce en preguntas correctas, decisiones con contexto y menos dinero invertido en caminos que no llevan a ningún lado.',
       ],
       points: [
         'Casos de uso de IA priorizados por impacto y viabilidad',
@@ -269,7 +269,7 @@ export const serviceDetails: ServiceDetail[] = [
       },
     ],
     sectorsIntro:
-      'Trabajamos con todo tipo de empresas. Jonathan Osorio suma casi 20 años de experiencia en tecnología en diferentes sectores, y el método es el mismo en todos: entender el proceso antes de proponer la herramienta. Estos son algunos ámbitos donde la consultoría tecnológica genera impacto:',
+      'Trabajamos con todo tipo de empresas. Jonathan Osorio suma más de 15 años de experiencia en tecnología en diferentes sectores, y el método es el mismo en todos: entender el proceso antes de proponer la herramienta. Estos son algunos ámbitos donde la consultoría tecnológica genera impacto:',
     sectors: [
       { name: 'Comercio exterior y logística', text: 'Trazabilidad de operaciones, compras y proveedores en varios países.', icon: 'globe', projectSlug: 'plataforma-comercio-internacional' },
       { name: 'Salud y bienestar', text: 'Agendas, atención remota e información sensible bien protegida.', icon: 'heart', projectSlug: 'krystal' },

@@ -1,0 +1,67 @@
+---
+/**
+ * «Así se ve en la práctica»: capturas ampliadas del portafolio, cada una enlazada a su caso.
+ * <ShotStrip items={['contenedores', 'candidatos']} />
+ * En el celular es un carrusel (data-scroller); desde md, rejilla. Datos: src/data/visuales.ts › shots.
+ */
+import { Image } from 'astro:assets';
+import BrowserFrame from './BrowserFrame.astro';
+import PhoneFrame from './PhoneFrame.astro';
+import ScrollerSync from './ScrollerSync.astro';
+import Icon from './Icon.astro';
+import { shots, type ShotKey } from '@/data/visuales';
+
+interface Props {
+  items: ShotKey[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+const cols = items.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3';
+---
+
+<ul
+  class:list={[
+    'grid gap-5 max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:px-5 max-md:pb-3 max-md:scroll-px-5 max-md:[scrollbar-width:thin] max-md:*:w-[85%] max-md:*:shrink-0 max-md:*:snap-start',
+    cols,
+    className,
+  ]}
+  data-scroller="Pantallas de ejemplo (desliza para ver más)"
+>
+  {
+    items.map((k) => {
+      const s = shots[k];
+      return (
+        <li class="group relative flex flex-col overflow-hidden rounded-(--radius-card) hairline bg-ink-900 transition-colors duration-300 hover:border-line-gold">
+          <div class="relative h-60 overflow-hidden bg-linear-to-b from-gold-500/10 to-transparent px-5 pt-6 sm:h-64">
+            {s.frame === 'phone' ? (
+              <PhoneFrame class="mx-auto w-44">
+                <Image src={s.src} alt={s.alt} widths={[200, 360, 480]} sizes="11rem" class="block h-auto w-full" />
+              </PhoneFrame>
+            ) : (
+              <BrowserFrame>
+                <Image src={s.src} alt={s.alt} widths={[480, 720, 960]} sizes="(min-width: 768px) 48vw, 85vw" class="block h-60 w-full max-w-none object-cover object-left-top" />
+              </BrowserFrame>
+            )}
+          </div>
+          <div class="relative flex-1 border-t border-line bg-ink-900 p-6">
+            <h3 class="text-lg font-semibold tracking-[-0.015em] text-pearl">
+              <a
+                href={s.project}
+                class="after:absolute after:inset-x-0 after:-top-64 after:bottom-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-solid focus-visible:after:-outline-offset-2 focus-visible:after:outline-gold-400"
+              >
+                {s.title}
+              </a>
+            </h3>
+            <p class="mt-1.5 text-mist">{s.text}</p>
+            <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-gold-300" aria-hidden="true">
+              Ver el caso
+              <Icon name="arrow-right" size={16} class="transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>
+<ScrollerSync />

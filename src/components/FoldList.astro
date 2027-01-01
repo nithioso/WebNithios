@@ -1,0 +1,47 @@
+---
+/**
+ * Lista de títulos con el detalle plegado (<details>, sin JS). El texto sigue en el HTML para buscadores y motores de IA.
+ * <FoldList items={s.deliverables.items} icon="clipboard" />  ·  <FoldList items={s.notAFit.items} icon="close" tone="muted" />
+ */
+import Icon from './Icon.astro';
+import Reveal from './Reveal.astro';
+import type { IconName } from '@/lib/icons';
+
+interface Props {
+  items: { title: string; text: string }[];
+  icon: IconName;
+  /** muted: borde punteado e ícono gris (cuándo NO conviene). */
+  tone?: 'gold' | 'muted';
+  class?: string;
+}
+
+const { items, icon, tone = 'gold', class: className } = Astro.props;
+---
+
+<ul class:list={['grid items-start gap-3 md:grid-cols-2 md:gap-4', className]}>
+  {
+    items.map((it, i) => (
+      <Reveal
+        as="li"
+        delay={(i % 2) * 80}
+        class:list={['rounded-2xl border', tone === 'muted' ? 'border-dashed border-line-strong' : 'border-line bg-ink-900']}
+      >
+        <details class="group/fold">
+          <summary class="flex min-h-16 cursor-pointer list-none items-center gap-4 rounded-2xl p-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-400 md:px-6 md:py-5 [&::-webkit-details-marker]:hidden">
+            <span
+              class:list={[
+                'inline-flex size-11 shrink-0 items-center justify-center rounded-xl border',
+                tone === 'muted' ? 'border-line text-smoke' : 'border-line-gold bg-gold-500/8 text-gold-300',
+              ]}
+            >
+              <Icon name={icon} size={20} />
+            </span>
+            <h3 class="flex-1 text-lg leading-snug font-semibold tracking-[-0.015em] text-pearl">{it.title}</h3>
+            <Icon name="chevron-down" size={20} class="shrink-0 text-gold-400 transition-transform duration-300 group-open/fold:rotate-180" />
+          </summary>
+          <p class="px-4 pb-5 leading-relaxed text-mist md:px-6 md:pb-6 md:pl-[5.25rem]">{it.text}</p>
+        </details>
+      </Reveal>
+    ))
+  }
+</ul>

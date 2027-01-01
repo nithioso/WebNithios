@@ -1,0 +1,88 @@
+---
+/**
+ * Visual principal de un servicio (slot `aside` de PageHero, también en el celular) y de la portada.
+ * <ServiceVisual visual={serviceVisuals[slug].hero} priority />
+ * Tipos: shots (navegador + teléfono opcional), phones (dos teléfonos), portrait (Jonathan), diagram. Datos: src/data/visuales.ts.
+ */
+import { Image } from 'astro:assets';
+import BrowserFrame from './BrowserFrame.astro';
+import PhoneFrame from './PhoneFrame.astro';
+import Diagram from './Diagram.astro';
+import { shots, portraits, type Visual } from '@/data/visuales';
+import { ceo } from '@/data/ceo';
+
+interface Props {
+  visual: Visual;
+  /** Sobre el pliegue: carga inmediata. */
+  priority?: boolean;
+  class?: string;
+}
+
+const { visual: v, priority = false, class: className } = Astro.props;
+const load = { loading: priority ? 'eager' : 'lazy' } as const;
+---
+
+<div class={className}>
+  {v.kind === 'diagram' && <Diagram data={v.diagram} />}
+
+  {
+    v.kind === 'shots' && (
+      <figure>
+        <div class:list={['relative', v.phone && 'pb-10 pl-8 sm:pb-14 sm:pl-14']}>
+          <BrowserFrame glow>
+            <Image
+              src={shots[v.browser].src}
+              alt={shots[v.browser].alt}
+              widths={[480, 720, 960, 1280]}
+              sizes="(min-width: 1280px) 36rem, (min-width: 1024px) 45vw, 92vw"
+              {...load}
+              fetchpriority={priority ? 'high' : 'auto'}
+              class:list={['block w-full', v.phone ? 'aspect-[4/3] object-cover object-left-top' : 'h-auto']}
+            />
+          </BrowserFrame>
+          {v.phone && (
+            <PhoneFrame class="!absolute bottom-0 left-0 w-[34%] max-w-[11.5rem]">
+              <Image src={shots[v.phone].src} alt={shots[v.phone].alt} widths={[180, 280, 400]} sizes="(min-width: 640px) 11.5rem, 32vw" {...load} class="block h-auto w-full" />
+            </PhoneFrame>
+          )}
+        </div>
+        <figcaption class="mt-4 text-sm text-smoke">{v.note}</figcaption>
+      </figure>
+    )
+  }
+
+  {
+    v.kind === 'phones' && (
+      <figure>
+        <div class="flex items-start justify-center gap-4 sm:gap-6">
+          {v.phones.map((k, i) => (
+            <PhoneFrame glow={i === 0} class={i === 1 ? 'w-[46%] max-w-[14rem] translate-y-8' : 'w-[46%] max-w-[14rem]'}>
+              <Image src={shots[k].src} alt={shots[k].alt} widths={[240, 360, 480]} sizes="(min-width: 640px) 14rem, 44vw" {...load} class="block aspect-[640/1320] w-full object-cover" />
+            </PhoneFrame>
+          ))}
+        </div>
+        <figcaption class="mt-12 text-center text-sm text-smoke">{v.note}</figcaption>
+      </figure>
+    )
+  }
+
+  {
+    v.kind === 'portrait' && (
+      <figure class="gold-ring relative isolate overflow-hidden rounded-(--radius-card) bg-black">
+        <Image
+          src={portraits[v.portrait].src}
+          alt={portraits[v.portrait].alt}
+          widths={[420, 640, 860, 1200]}
+          sizes="(min-width: 1280px) 34rem, (min-width: 1024px) 42vw, 92vw"
+          {...load}
+          class="block aspect-[4/5] w-full object-cover object-top"
+        />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black via-black/80 to-transparent px-5 pt-16 pb-5 md:px-8 md:pb-7">
+          <span class="block text-xl font-semibold tracking-[-0.02em] text-pearl">{ceo.name}</span>
+          <span class="mt-1 block text-gold-300 max-sm:text-sm">{ceo.jobTitle} · Más de 15 años de experiencia</span>
+          <span class="mt-1 block text-sm text-pearl max-sm:hidden">{v.caption}</span>
+        </figcaption>
+      </figure>
+    )
+  }
+</div>

@@ -14,14 +14,17 @@ import FaqList from '@/components/FaqList.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
 import Reveal from '@/components/Reveal.astro';
-import ServiceHeroArt from '@/components/ServiceHeroArt.astro';
+import ServiceLines from '@/components/ServiceLines.astro';
+import ServiceVisual from '@/components/ServiceVisual.astro';
+import ColombiaMap from '@/components/ColombiaMap.astro';
+import { serviceVisuals } from '@/data/visuales';
 import ServiceRoutes from '@/components/ServiceRoutes.astro';
 import GuidesBlock from '@/components/GuidesBlock.astro';
-import { cities, coverage, quoteToolLink } from '@/data/site';
+import { coverage, quoteToolLink } from '@/data/site';
 import { services, getService } from '@/data/services';
 import { sortedProjects } from '@/data/projects';
 import { faqs } from '@/data/faqs';
-import { servicesHub as hub, getServiceDetail } from '@/data/service-details';
+import { servicesHub as hub } from '@/data/service-details';
 import { servicePageGroups, servicePages, servicePagePath } from '@/data/servicios';
 import { lineLabels } from '@/data/mapa-contenido';
 import { gridFor } from '@/lib/grid';
@@ -68,6 +71,7 @@ const og = await pageOgImage('/servicios/');
   whatsappMessage={hub.whatsappMessage}
 >
   <PageHero
+    asideOnMobile
     eyebrow={hub.heroEyebrow}
     title={hub.heroTitle}
     titleHtml={hub.heroTitleHtml}
@@ -76,14 +80,7 @@ const og = await pageOgImage('/servicios/');
     whatsappMessage={hub.whatsappMessage}
     secondary={{ label: 'Ver portafolio', href: '/portafolio/' }}
   >
-    <ServiceHeroArt
-      slot="aside"
-      items={services.map((sv) => ({
-        icon: sv.icon,
-        title: sv.shortName,
-        points: (getServiceDetail(sv.slug)?.deliverables ?? []).map((x) => x.title),
-      }))}
-    />
+    <ServiceVisual slot="aside" visual={serviceVisuals['desarrollo-de-software-a-medida'].hero} priority />
   </PageHero>
 
   <!-- Las dos líneas de servicio -->
@@ -93,39 +90,7 @@ const og = await pageOgImage('/servicios/');
         {hub.overview.answer}
       </p>
     </Reveal>
-    <div class="mt-14 grid gap-6 lg:grid-cols-2">
-      {
-        services.map((s, i) => (
-          <Card
-            tone={i === 0 ? 'gold' : 'glass'}
-            size="lg"
-            icon={s.icon}
-            eyebrow={s.shortName}
-            title={s.name}
-            text={s.summary}
-            href={s.path}
-            headingLevel="h3"
-            revealDelay={i * 120}
-          >
-            <p class="mt-5 text-lg font-medium text-pearl">{s.headline}</p>
-            <ul class="mt-6 grid gap-2.5 sm:grid-cols-2">
-              {s.capabilities.map((c) => (
-                <li class="flex items-start gap-2.5 text-sm text-mist">
-                  <Icon name="check" size={16} class="mt-0.5 shrink-0 text-gold-400" />
-                  <span>{c.title}</span>
-                </li>
-              ))}
-            </ul>
-            <Fragment slot="footer">
-              <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gold-300" aria-hidden="true">
-                Conocer {s.shortName.toLowerCase()}
-                <Icon name="arrow-right" size={16} class="transition-transform duration-300 group-hover:translate-x-1" />
-              </span>
-            </Fragment>
-          </Card>
-        ))
-      }
-    </div>
+    <div class="mt-14"><ServiceLines /></div>
   </Section>
 
   <!-- ¿Cuál necesitas? -->
@@ -220,7 +185,7 @@ const og = await pageOgImage('/servicios/');
     </ol>
     <Reveal class="mt-12 max-w-3xl">
       <p class="leading-relaxed text-mist">
-        Detrás de ambos servicios está <a href="/jonathan-osorio/" class="link-inline">Jonathan Osorio, CEO y Fundador de Nithios</a>, un alto ejecutivo de tecnología con casi 20 años de experiencia en diferentes sectores y una amplia formación académica.
+        Detrás de ambos servicios está <a href="/jonathan-osorio/" class="link-inline">Jonathan Osorio, CEO y Fundador de Nithios</a>, un alto ejecutivo de tecnología con más de 15 años de experiencia en diferentes sectores y una amplia formación académica.
       </p>
     </Reveal>
   </Section>
@@ -254,23 +219,14 @@ const og = await pageOgImage('/servicios/');
 
   <!-- Cobertura -->
   <Section id="cobertura" eyebrow="Cobertura" title="Servicios de tecnología en toda Colombia" spacing="md">
-    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <Reveal class="mx-auto w-full max-w-xs lg:order-2 lg:col-span-5 lg:max-w-sm" delay={120}>
+        <ColombiaMap />
+      </Reveal>
       <Reveal class="lg:col-span-7">
         <p class="text-lead text-mist">
           {coverage.long} Si buscas consultoría tecnológica o una empresa de desarrollo de software en Bogotá, Medellín o cualquier otra ciudad, trabajamos contigo en línea, con reuniones, revisiones y entregas digitales.
         </p>
-      </Reveal>
-      <Reveal class="lg:col-span-5" delay={120}>
-        <ul class="flex flex-wrap gap-2.5" aria-label="Ciudades donde atendemos de forma remota">
-          {
-            cities.map((c) => (
-              <li class="inline-flex items-center gap-2 rounded-full border border-line bg-ink-850 px-4 py-2 text-sm text-pearl">
-                <Icon name="map-pin" size={15} class="text-gold-400" />
-                {c}
-              </li>
-            ))
-          }
-        </ul>
       </Reveal>
     </div>
   </Section>

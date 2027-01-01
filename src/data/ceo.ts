@@ -3,7 +3,7 @@
  * REGLA ANTI-ALUCINACIÓN: solo datos confirmados. Fuentes: hoja de vida entregada por Jonathan (cargos, logros, formación,
  * habilidades, idiomas) + vista pública de LinkedIn (certificaciones y sameAs).
  * REGLAS DEL USUARIO (prevalecen):
- *  - SIN FECHAS en ninguna parte: ni años, ni periodos, ni duraciones (se conserva solo «casi 20 años» de experiencia total).
+ *  - SIN FECHAS en ninguna parte: ni años, ni periodos, ni duraciones (se conserva solo «más de 15 años» de experiencia total).
  *  - EMPLEADORES ANONIMIZADOS: nunca el nombre de una empresa o institución donde trabajó ni marcas que la identifiquen;
  *    solo los descriptores aprobados. Las instituciones de FORMACIÓN y las entidades certificadoras sí se nombran.
  *  - Sin correo ni teléfono personal (único contacto: WhatsApp de Nithios).
@@ -97,7 +97,7 @@ export interface Ceo {
   jobTitle: string;
   company: string;
   path: string;
-  /** Experiencia expresada tal como está confirmada (no cambiar «casi 20 años»). */
+  /** Experiencia expresada tal como está confirmada (no cambiar «más de 15 años»). */
   experienceSummary: string;
   /** Titular para el hero de la página. */
   headline: string;
@@ -153,12 +153,12 @@ export const ceo: Ceo = {
   jobTitle: 'CEO y Fundador',
   company: 'Nithios',
   path: '/jonathan-osorio/',
-  experienceSummary: 'Casi 20 años de experiencia en diferentes sectores',
+  experienceSummary: 'Más de 15 años de experiencia en diferentes sectores',
   headline: 'Liderazgo tecnológico con visión de negocio.',
   summary:
-    'Jonathan Osorio Correa es el CEO y Fundador de Nithios. Ingeniero de Sistemas y Especialista en Gerencia de TI, es un CTO y líder de innovación con casi 20 años de experiencia en retail, educación y servicios.',
+    'Jonathan Osorio Correa es el CEO y Fundador de Nithios. Ingeniero de Sistemas y Especialista en Gerencia de TI, es un CTO y líder de innovación con más de 15 años de experiencia en retail, educación y servicios.',
   bio: [
-    'Jonathan Osorio Correa es el CEO y Fundador de Nithios. Ingeniero de Sistemas y Especialista en Gerencia de TI, es un CTO, director y líder de innovación y tecnología con casi 20 años de experiencia. Ha liderado la innovación, la estrategia y las plataformas core de organizaciones de retail, educación y servicios, alineando la visión de negocio con una ejecución operativa de alto impacto.',
+    'Jonathan Osorio Correa es el CEO y Fundador de Nithios. Ingeniero de Sistemas y Especialista en Gerencia de TI, es un CTO, director y líder de innovación y tecnología con más de 15 años de experiencia. Ha liderado la innovación, la estrategia y las plataformas core de organizaciones de retail, educación y servicios, alineando la visión de negocio con una ejecución operativa de alto impacto.',
     'Esa trayectoria le permite conectar dos mundos que muchas veces no se hablan: la estrategia de negocio y la ejecución técnica. Por eso fundó Nithios, una empresa de tecnología colombiana que acompaña a las organizaciones desde la decisión de qué tecnología adoptar hasta la construcción del software que la hace realidad.',
     'Su fortaleza está en dirigir equipos multidisciplinarios con delivery ágil para cumplir OKR financieros y técnicos, elevando la productividad y el time-to-value con inteligencia artificial, DevOps, Agile, ITIL, COBIT y TOGAF. Ha dirigido roadmaps de CRM, CDP, MDM, CMS, web, LMS, apps y e-commerce, y ha modernizado infraestructura y tecnología. En sus roles recientes logró eficiencias operativas del 25 al 30 % mediante estandarización, analítica y automatización, optimizando costos y experiencias digitales. También ha participado en el gobierno de la comunidad tecnológica: ha sido miembro de la junta directiva de la Asociación Drupal Colombia.',
     'Está radicado en Medellín, Antioquia, y desde allí dirige Nithios para empresas de toda Colombia, con atención remota. Bajo su liderazgo, Nithios trabaja en dos líneas complementarias: la asesoría y consultoría tecnológica para empresas que quieren mejorar sus procesos, y el desarrollo de aplicativos a la medida con nuevas tecnologías.',
@@ -415,7 +415,7 @@ export const ceo: Ceo = {
   },
   seoTitle: 'Jonathan Osorio: CEO de Nithios y líder en tecnología',
   seoDescription:
-    'Jonathan Osorio, CEO de Nithios: Ingeniero de Sistemas y Especialista en Gerencia de TI con casi 20 años de experiencia en retail, educación y servicios.',
+    'Jonathan Osorio, CEO de Nithios: Ingeniero de Sistemas y Especialista en Gerencia de TI con más de 15 años de experiencia en retail, educación y servicios.',
   whatsappMessage: 'Hola Jonathan, quiero conversar sobre un proyecto de tecnología para mi empresa.',
 };
 
@@ -439,13 +439,13 @@ export interface CeoQa {
 
 export const ceoPage = {
   heroIntro:
-    'CTO, director y líder de innovación y tecnología, con casi 20 años de experiencia en retail, educación y servicios. Desde Medellín dirige Nithios para que las empresas colombianas tomen mejores decisiones tecnológicas y las conviertan en software que funciona.',
+    'CTO, director y líder de innovación y tecnología, con más de 15 años de experiencia en retail, educación y servicios. Desde Medellín dirige Nithios para que las empresas colombianas tomen mejores decisiones tecnológicas y las conviertan en software que funciona.',
   /** Datos de la ficha ejecutiva (solo hechos confirmados). */
   facts: [
     { label: 'Cargo', value: 'CEO y Fundador de Nithios' },
     { label: 'Perfil', value: 'CTO y líder de innovación y tecnología' },
     { label: 'Formación', value: 'Ingeniero de Sistemas · Especialista en Gerencia de TI' },
-    { label: 'Experiencia', value: 'Casi 20 años en retail, educación y servicios' },
+    { label: 'Experiencia', value: 'Más de 15 años en retail, educación y servicios' },
     { label: 'Junta directiva', value: 'Ha sido miembro de la junta de la Asociación Drupal Colombia' },
     { label: 'Ubicación', value: 'Medellín, Antioquia, Colombia' },
     { label: 'Idiomas', value: 'Español · Inglés' },
@@ -582,7 +582,7 @@ export const ceoPage = {
     {
       question: '¿Quién es Jonathan Osorio?',
       answer:
-        'Jonathan Osorio Correa es el CEO y Fundador de Nithios, empresa de tecnología colombiana dirigida desde Medellín. Es Ingeniero de Sistemas y Especialista en Gerencia de TI, y un CTO y líder de innovación con casi 20 años de experiencia en retail, educación y servicios.',
+        'Jonathan Osorio Correa es el CEO y Fundador de Nithios, empresa de tecnología colombiana dirigida desde Medellín. Es Ingeniero de Sistemas y Especialista en Gerencia de TI, y un CTO y líder de innovación con más de 15 años de experiencia en retail, educación y servicios.',
     },
     {
       question: '¿Cuál es la experiencia de Jonathan Osorio?',

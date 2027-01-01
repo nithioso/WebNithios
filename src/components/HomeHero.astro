@@ -1,13 +1,15 @@
 ---
 /**
  * Hero de la página de inicio (contiene el ÚNICO <h1> de la home).
- * Visual 100 % CSS/SVG: eclipse dorado, órbitas, rejilla y partículas sutiles (sin imágenes ni librerías).
+ * Texto a la izquierda y capturas reales del portafolio a la derecha (debajo en el celular), sobre un halo dorado en CSS/SVG.
  * <HomeHero whatsappMessage="Hola Nithios…" />
  */
 import WhatsAppButton from './WhatsAppButton.astro';
 import Button from './Button.astro';
 import { Image } from 'astro:assets';
 import { ceo } from '@/data/ceo';
+import ServiceVisual from './ServiceVisual.astro';
+import { serviceVisuals } from '@/data/visuales';
 
 interface Props {
   whatsappMessage?: string;
@@ -55,13 +57,6 @@ const particles = Array.from({ length: 42 }, () => ({
           <stop offset="45%" stop-color="#a8842f" stop-opacity="0.10"></stop>
           <stop offset="100%" stop-color="#000" stop-opacity="0"></stop>
         </radialGradient>
-        <linearGradient id="hh-rim" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#d4af37" stop-opacity="0"></stop>
-          <stop offset="30%" stop-color="#ead27c" stop-opacity="0.55"></stop>
-          <stop offset="50%" stop-color="#fbf3d9" stop-opacity="0.95"></stop>
-          <stop offset="70%" stop-color="#ead27c" stop-opacity="0.55"></stop>
-          <stop offset="100%" stop-color="#d4af37" stop-opacity="0"></stop>
-        </linearGradient>
         <linearGradient id="hh-orbit" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#f3e2a6" stop-opacity="0.45"></stop>
           <stop offset="50%" stop-color="#d4af37" stop-opacity="0.05"></stop>
@@ -78,16 +73,6 @@ const particles = Array.from({ length: 42 }, () => ({
         <ellipse cx="600" cy="660" rx="760" ry="340" opacity="0.32"></ellipse>
         <ellipse cx="600" cy="660" rx="960" ry="430" opacity="0.18"></ellipse>
       </g>
-
-      <!-- Eclipse: planeta oscuro con borde de luz dorada -->
-      <circle cx="600" cy="1530" r="900" fill="#000"></circle>
-      <path
-        class="hh-rim"
-        d="M 60 810 A 900 900 0 0 1 1140 810"
-        fill="none"
-        stroke="url(#hh-rim)"
-        stroke-width="1.5"
-      ></path>
 
       <!-- Partículas -->
       <g fill="#ead27c">
@@ -107,40 +92,36 @@ const particles = Array.from({ length: 42 }, () => ({
     <div class="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-ink-950"></div>
   </div>
 
-  <div class="container-x flex flex-1 flex-col justify-center">
-    <div class="mx-auto max-w-5xl text-center">
+  <div class="container-x grid flex-1 items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+    <div class="max-lg:text-center">
       <h1 id="inicio-titulo" class="font-semibold">
-        <span class="hero-in mb-6 block">
-          <span class="eyebrow">Consultoría tecnológica y desarrollo de software a medida en Colombia</span>
+        <span class="hero-in mb-5 block">
+          <span class="eyebrow">Consultoría tecnológica y software a medida en Colombia</span>
         </span><span class="sr-only">: </span>
-        <span class="hero-in hero-in-1 block text-display-2xl">
+        <span class="hero-in hero-in-1 block text-display-xl">
           Tecnología con <span class="text-gold-shimmer">visión de negocio</span>.
         </span>
       </h1>
-      <p class="hero-in hero-in-2 mx-auto mt-8 max-w-2xl text-lead text-mist">
-        En Nithios te asesoramos para adoptar la tecnología que de verdad mejora tus procesos y desarrollamos el
-        software a la medida que tu empresa necesita: plataformas web, aplicaciones móviles e inteligencia artificial.
+      <p class="hero-in hero-in-2 mt-6 max-w-xl text-lead text-mist max-lg:mx-auto">
+        Te ayudamos a decidir qué tecnología necesita tu empresa y construimos el software a la medida.
       </p>
-      <div
-        class="hero-in hero-in-3 mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center"
-      >
+      <div class="hero-in hero-in-3 mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center max-lg:justify-center">
         <WhatsAppButton message={whatsappMessage} size="lg" location="hero" />
         <Button href="/portafolio/" variant="glass" size="lg" iconRight="arrow-right">Ver portafolio</Button>
       </div>
+      <!-- Quién responde: cara y trayectoria visibles sin bajar (lleva a #pruebas) -->
+      <a
+        href="#pruebas"
+        class="hero-in hero-in-4 glass mt-8 flex w-fit max-w-full items-center gap-4 rounded-full py-2.5 pr-6 pl-2.5 text-left transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400 max-lg:mx-auto"
+      >
+        {ceo.photo && <Image src={ceo.photo} alt={`Foto de ${ceo.name}`} width={112} height={112} fit="cover" position="top" loading="eager" class="size-14 shrink-0 rounded-full object-cover object-top" />}
+        <span class="min-w-0 text-sm leading-snug">
+          <span class="block font-medium text-pearl">{ceo.name}</span>
+          <span class="mt-0.5 block text-mist">{ceo.jobTitle} · Más de 15 años de experiencia</span>
+        </span>
+      </a>
     </div>
-  </div>
-
-  <div class="hero-in hero-in-4 container-x mt-14">
-    <!-- Quién responde: cara y trayectoria visibles sin bajar (lleva a #pruebas) -->
-    <a
-      href="#pruebas"
-      class="glass mx-auto flex w-fit max-w-full items-center gap-4 rounded-full py-2.5 pr-6 pl-2.5 text-left transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400"
-    >
-      {ceo.photo && <Image src={ceo.photo} alt={`Foto de ${ceo.name}`} width={112} height={112} fit="cover" position="top" loading="eager" class="size-14 shrink-0 rounded-full object-cover object-top" />}
-      <span class="min-w-0 text-sm leading-snug">
-        <span class="block font-medium text-pearl">{ceo.name}</span>
-        <span class="mt-0.5 block text-mist">{ceo.jobTitle} · Casi 20 años de experiencia</span>
-      </span>
-    </a>
+    <!-- Producto real a la vista: capturas del portafolio (src/data/visuales.ts) -->
+    <ServiceVisual class="hero-in hero-in-3 min-w-0" visual={serviceVisuals['desarrollo-de-software-a-medida'].hero} priority />
   </div>
 </section>

@@ -41,7 +41,7 @@ export const faqs: Faq[] = [
     category: 'general',
     question: '¿Quién está detrás de Nithios?',
     answer:
-      'Nithios fue fundada y es liderada por Jonathan Osorio, su CEO y Fundador, un alto ejecutivo de tecnología con casi 20 años de experiencia en diferentes sectores y una amplia formación académica.',
+      'Nithios fue fundada y es liderada por Jonathan Osorio, su CEO y Fundador, un alto ejecutivo de tecnología con más de 15 años de experiencia en diferentes sectores y una amplia formación académica.',
   },
   {
     category: 'consultoria',

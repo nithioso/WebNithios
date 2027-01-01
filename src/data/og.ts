@@ -100,7 +100,7 @@ export const pageSocial = {
   '/guias/como-evaluar-la-tecnologia-de-tu-empresa/lista-para-imprimir/':
     '19 preguntas para saber qué funciona y qué está en riesgo en tu tecnología. Gratis, en PDF y sin dejar tus datos.',
   '/blog/': 'Artículos con fuentes sobre IA, ciberseguridad, costos de tecnología y software para quienes dirigen empresas.',
-  '/jonathan-osorio/': 'CTO y líder de innovación con casi 20 años en retail, educación y servicios. Conoce al CEO y Fundador de Nithios.',
+  '/jonathan-osorio/': 'CTO y líder de innovación con más de 15 años en retail, educación y servicios. Conoce al CEO y Fundador de Nithios.',
   '/contacto/': 'Escríbenos por WhatsApp al +57 305 302 7559 y cuéntanos tu proyecto. Atención remota para empresas de toda Colombia.',
   '/preguntas-frecuentes/': 'Qué hace Nithios, cómo trabaja, cuánto cuesta un proyecto y cómo empezar: respuestas claras antes de escribirnos.',
   '/politica-de-privacidad/': 'Analítica solo con tu permiso: qué datos tratamos, para qué los usamos y cómo ejercer tus derechos.',
