@@ -147,6 +147,7 @@ const error = 'mt-2 hidden text-sm text-red-300';
 
 <script>
   import { waLink } from '@/data/site';
+  import { openWhatsApp } from '@/lib/open-whatsapp';
 
   let controller: AbortController | undefined;
 
@@ -235,20 +236,16 @@ const error = 'mt-2 hidden text-sm text-red-300';
           return;
         }
 
+        // El texto personal nunca va en un href (src/lib/open-whatsapp.ts).
         const url = waLink(compose(form));
-        if (link) link.href = url;
+        if (link)
+          link.onclick = (e) => {
+            e.preventDefault();
+            openWhatsApp(url);
+          };
+        openWhatsApp(url);
 
-        // Enlace temporal: abre en pestaña nueva dentro del gesto del usuario (no lo bloquean los popups).
-        const a = document.createElement('a');
-        a.href = url;
-        a.dataset.waLocation = 'formulario';
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-
-        // Analítica (src/scripts/analytics.ts → contact_form_submit). Solo el servicio elegido: nunca nombre, empresa ni mensaje.
+        // Analítica (src/scripts/analytics.ts → contact_form_submit y whatsapp_click). Solo el servicio elegido: nunca nombre, empresa ni mensaje.
         document.dispatchEvent(
           new CustomEvent('nithios:contact-form-submit', {
             detail: { service: (form.querySelector<HTMLSelectElement>('#cf-servicio')?.value ?? '').trim() },

@@ -163,14 +163,27 @@ if (gtmId && analyticsFile) {
       ['nithios:contact-form-submit', { service: 'consultoria' }],
     ],
   });
-  const last = (name) => [...(ev.dataLayer ?? [])].reverse().find((e) => e?.event === name);
+  // gtag('event', nombre, {…, send_to}): un solo envío por evento y siempre al ID de GA4 del sitio.
+  const ga4Id = siteTs.match(/ga4Id:\s*'([^']*)'/)?.[1] ?? '';
+  if (!/^G-[A-Z0-9]+$/.test(ga4Id)) fail('src/data/site.ts sin ga4Id válido');
+  const last = (name) => {
+    const sent = (ev.dataLayer ?? []).map(args).filter((a) => a?.[0] === 'event' && a[1] === name);
+    if (sent.length !== 1) fail(`${name}: enviado ${sent.length} veces (se espera 1)`);
+    if (sent[0] && sent[0][2]?.send_to !== ga4Id) fail(`${name}: send_to ≠ ${ga4Id}`);
+    return sent[0]?.[2];
+  };
   const qs = last('quote_step');
   if (!qs || qs.quote_step !== 2 || qs.quote_step_name !== 'audience' || !qs.page_path) fail('nithios:quote-step no empuja quote_step {page_path, quote_step, quote_step_name}');
   const qsub = last('quote_submit');
   if (!qsub || qsub.quote_solution !== 'web' || qsub.quote_platforms !== 'web,android') fail('nithios:quote-submit no empuja quote_submit {quote_solution, quote_platforms}');
-  else if (Object.keys(qsub).some((k) => !['event', 'page_path', 'quote_solution', 'quote_platforms'].includes(k)))
+  else if (Object.keys(qsub).some((k) => !['send_to', 'page_path', 'quote_solution', 'quote_platforms'].includes(k)))
     fail('quote_submit lleva campos de más (solo ids fijos)');
   if (!last('contact_form_submit')) fail('nithios:contact-form-submit no empuja contact_form_submit');
+  if (last('whatsapp_click')?.link_location !== 'formulario') fail('el envío del formulario no cuenta su whatsapp_click');
+  // Privacidad: el texto del visitante no puede ir en un href (la medición mejorada de GA4 enviaría la URL completa a Google).
+  for (const f of ['ContactForm', 'QuoteWizard'])
+    if (/\.href\s*=\s*(?:waLink|url)/.test(await readFile(path.join(root, `src/components/${f}.astro`), 'utf8')))
+      fail(`${f}.astro: texto del visitante en un href; usa openWhatsApp()`);
   for (const host of ['localhost', 'nithioso.github.io', 'nithios-preview.example']) {
     const l = await simulate({ hostname: host });
     if (l.dataLayer || l.injected.length) fail(`${host}: no debe crear dataLayer ni cargar GTM`);

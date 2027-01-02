@@ -5,9 +5,9 @@ Motivo: un experto en marketing digital revisó el sitio: mucho texto y poca ima
 | Fase | Alcance | Estado |
 |---|---|---|
 | 1 | Portada, `/servicios/` y diez páginas de servicio: capturas, diagramas, retratos, texto plegado. «Más de 15 años» | PUBLICADA el 2027-01-01 (v7) |
-| 2 | 12 guías y 8 artículos: un diagrama por pieza y tarjetas ilustradas. `/jonathan-osorio/` más corta. Resto de `/servicios/`. Color de acento azul | Hecha en borrador, sin publicar |
-| 3 | Capturas reales de Software ITSM y Krystal (hoy ilustraciones) y recorridos cortos en video de los prototipos | Necesita material de Jona |
-| 4 | Medir: clics a WhatsApp, lectura y consultas por página, contra el punto de partida | Necesita los eventos en GTM |
+| 2 | 12 guías y 8 artículos: un diagrama por pieza y tarjetas ilustradas. `/jonathan-osorio/` más corta. Resto de `/servicios/`. Color de acento azul | PUBLICADA el 2027-01-02 (v8) |
+| 3 | Capturas reales de Software ITSM y Krystal (hoy ilustraciones) y recorridos cortos en video de los prototipos | Descartada por Jona (2027-01-02): se quedan las ilustraciones |
+| 4 | Medir: clics a WhatsApp, lectura y consultas por página, contra el punto de partida | Eventos listos en el código (docs/ANALITICA.md) |
 
 Reglas: capturas sin clientes ni datos personales y marcadas como ejemplo; diagramas sin cifras inventadas; las imágenes de Jonathan hechas con IA no van en el sitio (solo retratos reales);
 la respuesta corta de cada sección queda visible y el resto en `<details>`. Datos y componentes: `src/data/visuales.ts` y docs/DISENO.md.

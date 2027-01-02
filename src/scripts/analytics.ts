@@ -61,6 +61,14 @@ function push(data: Record<string, unknown>): void {
   (window.dataLayer = window.dataLayer || []).push(data);
 }
 
+/**
+ * Envía un evento propio a GA4 con el comando estándar gtag('event'): lo procesa la etiqueta de Google que ya trae el contenedor,
+ * sin crear etiquetas, variables ni activadores en GTM. NO crear además etiquetas de evento con estos nombres: contarían doble.
+ */
+function track(name: string, params: Record<string, unknown>): void {
+  gtag('event', name, { ...params, send_to: site.ga4Id });
+}
+
 /** Solo analítica: los parámetros publicitarios quedan siempre «denied» (el sitio no hace publicidad). */
 function consentState(choice: ConsentChoice) {
   return { analytics_storage: choice, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' } as const;
@@ -120,12 +128,11 @@ function onLinkClick(event: MouseEvent): void {
     return;
   }
   if (a.href.startsWith(WA_PREFIX)) {
-    push({ event: 'whatsapp_click', page_path: location.pathname, link_location: linkLocation(a) });
+    track('whatsapp_click', { page_path: location.pathname, link_location: linkLocation(a) });
     return;
   }
   if (/^https?:$/.test(url.protocol) && url.hostname !== location.hostname) {
-    push({
-      event: 'outbound_click',
+    track('outbound_click', {
       page_path: location.pathname,
       link_url: url.origin + url.pathname,
       link_domain: url.hostname,
@@ -186,17 +193,18 @@ function init(): void {
   document.addEventListener('auxclick', onLinkClick, { capture: true });
   document.addEventListener('nithios:contact-form-submit', (e) => {
     const detail = (e as CustomEvent<{ service?: string }>).detail ?? {};
-    push({ event: 'contact_form_submit', page_path: location.pathname, form_id: 'contact-form', service: detail.service || '(sin especificar)' });
+    // El formulario abre WhatsApp sin enlace (src/lib/open-whatsapp.ts): su whatsapp_click se envía aquí.
+    track('whatsapp_click', { page_path: location.pathname, link_location: 'formulario' });
+    track('contact_form_submit', { page_path: location.pathname, form_id: 'contact-form', service: detail.service || '(sin especificar)' });
   });
   // Cotizador (/cotizador-de-software/, QuoteWizard): solo ids fijos de src/data/cotizador.ts, nunca texto libre.
   document.addEventListener('nithios:quote-step', (e) => {
     const detail = (e as CustomEvent<{ step?: number; step_name?: string }>).detail ?? {};
-    push({ event: 'quote_step', page_path: location.pathname, quote_step: detail.step ?? 0, quote_step_name: detail.step_name || '(sin especificar)' });
+    track('quote_step', { page_path: location.pathname, quote_step: detail.step ?? 0, quote_step_name: detail.step_name || '(sin especificar)' });
   });
   document.addEventListener('nithios:quote-submit', (e) => {
     const detail = (e as CustomEvent<{ solution?: string; platforms?: string }>).detail ?? {};
-    push({
-      event: 'quote_submit',
+    track('quote_submit', {
       page_path: location.pathname,
       quote_solution: detail.solution || '(sin especificar)',
       quote_platforms: detail.platforms || '(sin especificar)',
