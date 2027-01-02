@@ -39,7 +39,7 @@ Astro 7 (output estático, `trailingSlash: 'always'`, `build.format: 'directory'
 - Diagramas de guías y blog: `src/data/visuales-lectura.ts` (obligatorio por pieza). Color: dorado = marca y criterio, azul `accent-*` = software (docs/DISENO.md › «Color de acento»).
 - `src/lib/schema.ts` — builders JSON-LD · `src/lib/icons.ts` — set de íconos (`IconName`).
 - `src/layouts/BaseLayout.astro` — head SEO, header, footer, FAB, banner de cookies, reveal. Todas las páginas lo usan.
-- `src/scripts/analytics.ts` — GTM + Consent Mode v2 + eventos del dataLayer (`page_view`, `whatsapp_click`, `outbound_click`, `contact_form_submit`, `quote_step`, `quote_submit`); enlaces a WhatsApp con `data-wa-location` (prop `location` de `WhatsAppButton`). Textos del banner: `privacy.ts › cookieBanner`. Dominios de Google en la CSP: docs/ANALITICA.md.
+- `src/scripts/analytics.ts` — GTM + Consent Mode v2 + eventos propios a GA4 con `gtag('event')` (sin etiquetas en GTM: duplicarían; texto del visitante SIEMPRE con `openWhatsApp()`, nunca en un `href`) (`page_view`, `whatsapp_click`, `outbound_click`, `contact_form_submit`, `quote_step`, `quote_submit`); enlaces a WhatsApp con `data-wa-location` (prop `location` de `WhatsAppButton`). Textos del banner: `privacy.ts › cookieBanner`. Dominios de Google en la CSP: docs/ANALITICA.md.
 - `src/components/` — ver docs/DISENO.md (props + ejemplos de cada uno).
 - `src/styles/global.css` — tokens y utilidades de marca.
 - `docs/ARQUITECTURA.md` · `docs/DISENO.md` · `docs/SEO-GEO.md` · `docs/CONTENIDO.md` · `docs/ANALITICA.md` · `docs/PENDIENTES.md`.

@@ -5,12 +5,15 @@ Fuentes oficiales consultadas (nov 2026): instalación de Tag Manager (support.g
 modo de consentimiento (developers.google.com/tag-platform/security/guides/consent), CSP de Tag Manager
 (developers.google.com/tag-platform/security/guides/csp) y SPA con GTM (developers.google.com/analytics/devguides/collection/ga4/measure-spa-gtm).
 
-## Estado real del contenedor (visto el 30 dic 2026)
-El sitio empuja todos los eventos al dataLayer, pero **el contenedor publicado solo trae la etiqueta básica de Google (`G-JF8YP2TR0V`)**:
-- `whatsapp_click`, `contact_form_submit`, `quote_step` y `quote_submit` **no llegan a GA4**: faltan variables, activadores y etiquetas (sección B). Hoy no hay medición de contactos ni conversión.
-- Está activa la **detección automática de correo, teléfono y dirección**. La política de privacidad no la contempla: hay que desactivarla (sección A, paso 3).
-- `verify:analytics` revisa el código del sitio, NO el contenedor. Un evento se da por hecho solo cuando se ve en GA4 › DebugView o Tiempo real.
-Actualiza esta sección al publicar la nueva versión del contenedor.
+## Cómo llegan los eventos a GA4 (desde el 2 ene 2027)
+El contenedor publicado solo trae la etiqueta básica de Google (`G-JF8YP2TR0V`), sin etiquetas de evento, y **no hace falta añadirlas**:
+el sitio envía sus eventos con `gtag('event', nombre, {…, send_to: site.ga4Id})` (`analytics.ts › track`) y esa etiqueta los procesa.
+- **NO crear en GTM** etiquetas de evento para `whatsapp_click`, `outbound_click`, `contact_form_submit`, `quote_step` o `quote_submit`: contarían doble.
+- `page_view` y `consent_update` siguen siendo solo del dataLayer; las vistas de página las cuenta la etiqueta de Google (carga + historial).
+- **Privacidad:** la medición mejorada registra cada clic en un enlace externo con su URL COMPLETA. El formulario y el cotizador ponían el texto del visitante en el
+  `href` de wa.me, así que nombre, empresa y mensaje iban a Google (corregido el 2 ene 2027). El texto personal se abre SIEMPRE con `src/lib/open-whatsapp.ts`, nunca en un `href`; lo vigila `verify:analytics`.
+- Probado con el gtm.js real y `dist/` servido como nithios.com, interceptando `/g/collect`: todos los eventos salen una vez, con y sin consentimiento, sin texto personal.
+  Script: `/mnt/project-files/contenido-web/medicion/prueba.cjs` (fuera del repo; requiere permitir www.googletagmanager.com). Un evento se da por hecho solo cuando se ve en GA4 › Tiempo real.
 
 ## Arquitectura
 | Pieza | Qué hace |
@@ -38,11 +41,11 @@ consentimiento → «Requerir consentimiento adicional para que se active la eti
 **Dónde NO se carga:** cualquier host distinto de `nithios.com` / `www.nithios.com` (`site.analyticsHosts`): localhost, `npm run preview`,
 la vista previa de GitHub Pages… Allí no existe `dataLayer` ni se pide gtm.js. En `npm run dev` el banner se muestra (para diseñarlo) pero no se mide.
 
-## Eventos del dataLayer
+## Eventos
 | Evento | Cuándo | Parámetros |
 |---|---|---|
 | `page_view` | Carga inicial y cada navegación del ClientRouter (`astro:page-load` tras `astro:after-swap`; nunca dos veces la carga inicial; atrás/adelante cuenta) | `page_location` (URL absoluta), `page_path`, `page_title` |
-| `whatsapp_click` | Clic (o clic central) en cualquier enlace a `https://wa.me/573053027559…`, incluido el que abre el formulario | `page_path`, `link_location` |
+| `whatsapp_click` | Clic (o clic central) en cualquier enlace a `https://wa.me/573053027559…`, más el envío del formulario (sin enlace: se envía junto a `contact_form_submit`) | `page_path`, `link_location` |
 | `outbound_click` | Clic en enlace `http(s)` a otro dominio que NO sea WhatsApp (p. ej. LinkedIn, Chelato Toons) | `page_path`, `link_url` (sin query), `link_domain`, `link_location` |
 | `contact_form_submit` | Envío VÁLIDO del formulario de `/contacto/` (evento `nithios:contact-form-submit` de `ContactForm`) | `page_path`, `form_id` (`contact-form`), `service` (servicio elegido o `(sin especificar)`). Nunca nombre, empresa ni mensaje. |
 | `quote_step` | Cada paso mostrado del cotizador (`/cotizador-de-software/`, evento `nithios:quote-step` de `QuoteWizard`), desde la primera interacción; atrás y «Editar» también cuentan | `page_path`, `quote_step` (1–7), `quote_step_name` (id fijo: `solucion`, `usuarios`, `funciones`, `plataformas`, `punto-de-partida`, `plazo-y-presupuesto`, `brief`) |
@@ -78,58 +81,23 @@ ampliar la CSP a propósito (y actualizar la política de privacidad).
 La política (`privacy.ts`, sección 4) enumera lo que se mide, incluido el cotizador (`quote_step`/`quote_submit`: paso, tipo de solución y plataformas; nunca texto libre ni monto): todo evento nuevo debe añadirse allí.
 
 ## Configuración paso a paso (el usuario, en las interfaces de Google)
-**Estado detectado (20 nov 2026, descargando el gtm.js publicado):** el contenedor ya trae la configuración de Google Analytics para el ID de
-medición **`G-JF8YP2TR0V`** que se activa en todas las páginas, con Medición mejorada (vistas de página por historial, clics salientes,
-formularios, desplazamiento, búsqueda en el sitio, video, descargas) y **recopilación automática de datos proporcionados por el usuario**
-(correo/teléfono/dirección). Confirma que ese ID es tu propiedad y aplica los pasos de abajo para no duplicar ni recoger datos de más.
-
 ### A. Google Analytics 4 (analytics.google.com → Administrar)
 1. **Propiedad y flujo.** Si `G-JF8YP2TR0V` es tuya: Administrar → Recopilación y modificación de datos → Flujos de datos → el flujo web de
    `https://nithios.com`. Si no existe: Administrar → Crear → Propiedad (zona horaria Colombia, moneda COP) → flujo **Web** `https://nithios.com`
    → copia el **ID de medición `G-…`** y úsalo en todos los pasos de GTM.
-2. **Medición mejorada** (en el flujo → ícono ⚙):
-   - Vistas de página → «Mostrar configuración avanzada» → **desmarca «Cambios de página basados en eventos del historial del navegador»**
-     (el `page_view` lo envía el sitio; si no, cada navegación cuenta doble).
-   - **Desactiva «Clics salientes»** (los cubren `whatsapp_click` y `outbound_click`) e **«Interacciones con formularios»** (lo cubre
-     `contact_form_submit`). Desplazamientos y descargas pueden quedar activos. Guarda.
+2. **Medición mejorada** (en el flujo → ícono ⚙): deja **activas** las vistas de página, incluidos los «Cambios de página basados en eventos del
+   historial» (son las que cuentan la navegación interna). Opcional: desactivar «Clics salientes» e «Interacciones con formularios» (ya los cubren
+   los eventos propios); así tampoco depende del código que una URL con texto llegue a Google.
 3. **Recopilación de datos proporcionados por el usuario** (Administrar → Recopilación de datos): **desactívala**. El sitio no hace publicidad,
    `ad_user_data` siempre va en `denied` y la política no la contempla. **Google Signals**: déjalo desactivado.
 4. **Retención de datos** (Administrar → Recopilación de datos → Retención): elige 2 o 14 meses (decisión tuya; anótala en la política si cambias).
 5. **Dimensiones personalizadas** (Administrar → Definiciones personalizadas → Crear dimensiones personalizadas, alcance **Evento**):
    `link_location` («Ubicación del enlace»), `service` («Servicio del formulario»), `quote_step_name` («Paso del cotizador»), `quote_solution` («Solución cotizada»), `quote_platforms` («Plataformas cotizadas»); métrica personalizada opcional `quote_step` (estándar). (`link_url` y `link_domain` ya existen como dimensiones predefinidas.)
-6. **Evento clave (conversión):** Administrar → Visualización de datos → Eventos clave → **Nuevo evento clave** → `whatsapp_click`
-   (y, si quieres, `contact_form_submit` y `quote_submit`). También puedes marcarlo con la estrella en Administrar → Eventos cuando ya aparezca.
+6. **Evento clave (conversión):** solo `whatsapp_click`. Todo contacto termina en WhatsApp y el formulario y el cotizador ya lo generan:
+   marcar también `contact_form_submit` o `quote_submit` contaría dos veces el mismo contacto. Se distinguen por `link_location`.
 
-### B. Google Tag Manager (tagmanager.google.com → contenedor `GTM-TQBGPNW3`)
-1. **Variables integradas:** Variables → Configurar → activa *Page URL*, *Page Path*, *Page Hostname*, *Event*.
-2. **Variables de capa de datos** (Variables → Nueva → Configuración de la variable → **Variable de capa de datos**, versión 2), una por fila:
-   `DLV - page_location` → `page_location` · `DLV - page_title` → `page_title` · `DLV - page_path` → `page_path` ·
-   `DLV - link_location` → `link_location` · `DLV - link_url` → `link_url` · `DLV - link_domain` → `link_domain` · `DLV - service` → `service` ·
-   `DLV - quote_step` → `quote_step` · `DLV - quote_step_name` → `quote_step_name` · `DLV - quote_solution` → `quote_solution` · `DLV - quote_platforms` → `quote_platforms`.
-3. **Activadores** (Activadores → Nuevo → **Evento personalizado**, «Todos los eventos personalizados»):
-   `CE - page_view` (nombre del evento `page_view`) · `CE - whatsapp_click` · `CE - outbound_click` · `CE - contact_form_submit` · `CE - quote_step` · `CE - quote_submit`.
-   Usa además el integrado **Initialization - All Pages** («Inicialización: todas las páginas»). No uses «Cambio de historial».
-4. **Etiqueta de Google** (Etiquetas): abre la etiqueta de Google existente con `G-JF8YP2TR0V`; si no hay ninguna, Nueva → **Etiqueta de Google**
-   → ID de la etiqueta `G-…`. En «Configuración» añade el parámetro **`send_page_view` = `false`** (evita el page_view automático; lo envía la
-   etiqueta del paso 5). Activador: **Initialization - All Pages**. Consentimiento: «No se requiere consentimiento adicional» (Consent Mode
-   ya gobierna `analytics_storage`).
-5. **Etiquetas de evento** (Nueva → **Google Analytics: evento de GA4**, ID de medición `G-…`):
-   | Etiqueta | Nombre del evento | Parámetros del evento | Activador |
-   |---|---|---|---|
-   | `GA4 - page_view` | `page_view` | `page_location` = `{{DLV - page_location}}`, `page_title` = `{{DLV - page_title}}` | `CE - page_view` |
-   | `GA4 - whatsapp_click` | `whatsapp_click` | `link_location` = `{{DLV - link_location}}` | `CE - whatsapp_click` |
-   | `GA4 - outbound_click` | `outbound_click` | `link_url`, `link_domain`, `link_location` (sus DLV) | `CE - outbound_click` |
-   | `GA4 - contact_form_submit` | `contact_form_submit` | `service` = `{{DLV - service}}` | `CE - contact_form_submit` |
-   | `GA4 - quote_step` | `quote_step` | `quote_step` = `{{DLV - quote_step}}`, `quote_step_name` = `{{DLV - quote_step_name}}` | `CE - quote_step` |
-   | `GA4 - quote_submit` | `quote_submit` | `quote_solution` = `{{DLV - quote_solution}}`, `quote_platforms` = `{{DLV - quote_platforms}}` | `CE - quote_submit` |
-   No crees etiquetas «HTML personalizado» ni variables «JavaScript personalizado» (la CSP las bloquea).
-6. **Vista previa / depuración:** botón **Vista previa** → URL `https://nithios.com/` → Conectar. Comprueba en Tag Assistant:
-   `Consent` con todo en *Denied* al inicio; tras **Aceptar**, `analytics_storage: Granted`; un `page_view` por página al navegar
-   (Servicios → Portafolio → atrás); `whatsapp_click` al pulsar el botón dorado con `link_location`; ninguna etiqueta duplicada.
-   En GA4: Administrar → **DebugView** (la vista previa activa el modo depuración) e Informes → **Tiempo real**.
-   La vista previa solo funciona en nithios.com (en otros hosts el sitio no carga GTM a propósito).
-7. **Publicar:** **Enviar** → nombre de versión (p. ej. «Consent Mode v2 + eventos del sitio») → **Publicar**.
-   Vuelve a GA4 a las 24–48 h para marcar eventos clave que aún no aparecían.
+### B. Google Tag Manager
+Nada que configurar. No crear etiquetas de evento (contarían doble) ni «HTML personalizado» o «JavaScript personalizado» (la CSP los bloquea).
 
 ## Verificación
 - `npm run verify:analytics` (tras el build): módulo presente en todas las páginas, banner y enlace en todas, sin snippet en línea ni

@@ -305,6 +305,7 @@ const fieldsOf = (f: QuoteField[] | undefined) => f ?? [];
 
 <script>
   import { waLink } from '@/data/site';
+  import { openWhatsApp } from '@/lib/open-whatsapp';
 
   let controller: AbortController | undefined;
 
@@ -452,7 +453,6 @@ const fieldsOf = (f: QuoteField[] | undefined) => f ?? [];
         }
         summary.replaceChildren(frag);
       }
-      if (send) send.href = waLink(compose());
     }
 
     /* ---------- navegación ---------- */
@@ -589,8 +589,10 @@ const fieldsOf = (f: QuoteField[] | undefined) => f ?? [];
 
     send?.addEventListener(
       'click',
-      () => {
-        renderSummary(); // asegura el href con lo último escrito
+      (e) => {
+        // El href conserva el mensaje genérico; el brief se abre aparte para que no llegue a Google (src/lib/open-whatsapp.ts).
+        e.preventDefault();
+        openWhatsApp(waLink(compose()));
         const platforms = checkedValues('platforms');
         // Solo ids fijos: nunca texto libre (docs/ANALITICA.md).
         emit(d.submitEvent, { solution: checkedValues('solution')[0] ?? '', platforms: platforms.join(',') });

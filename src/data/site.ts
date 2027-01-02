@@ -26,6 +26,8 @@ export const site = {
    * ni enlace «Preferencias de cookies». Solo se carga en los hosts de `analyticsHosts` (nunca en localhost ni vistas previas).
    */
   gtmId: 'GTM-TQBGPNW3',
+  /** ID de medición de GA4 que carga ese contenedor: destino de los eventos propios (src/scripts/analytics.ts › track). */
+  ga4Id: 'G-JF8YP2TR0V',
   analyticsHosts: ['nithios.com', 'www.nithios.com'],
   founder: 'Jonathan Osorio',
   whatsapp: {

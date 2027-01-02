@@ -133,7 +133,7 @@ La página `/jonathan-osorio/` oculta cada bloque mientras su campo esté vacío
   Mientras no existan, ambos explican factores SIN cifras y el cotizador NO calcula precios (prohibido inventar tarifas).
 - [ ] Reglas de Apple/Google citadas en `como-publicar-y-distribuir-una-app-movil` (pruebas, privacidad, eliminación de cuentas, target API,
   distribución privada): revisar sus enlaces oficiales cada 6 meses; cambian a menudo.
-- [ ] GTM: crear variables, activadores y etiquetas de `quote_step` y `quote_submit` (docs/ANALITICA.md › B) y, si se quiere, marcar `quote_submit` como evento clave.
+- [x] Eventos del cotizador en GA4: los envía el sitio con `gtag('event')`; no se crean etiquetas en GTM (2 ene 2027).
 - [ ] Search Console: revisar a los 30–60 días las consultas de docs/SEO-GEO.md › «Consultas observadas en Search Console (dic 2026)»
   y solicitar indexación de las 4 URL nuevas tras el despliegue.
 - [x] IndexNow (30 dic 2026): clave, script y flujo de GitHub listos. Falta el primer envío (`--all`) tras publicar esta versión.
@@ -154,10 +154,9 @@ La página `/jonathan-osorio/` oculta cada bloque mientras su campo esté vacío
 - [ ] Tras desplegar: confirmar `Cache-Control: … immutable` en `/_astro/*` (`curl -sI`) y las redirecciones de un solo salto.
 
 ### Analítica (GTM `GTM-TQBGPNW3` + GA4, docs/ANALITICA.md)
-- [ ] **Propiedad GA4 e ID de medición:** el contenedor publicado ya apunta a `G-JF8YP2TR0V` (detectado el 20 nov 2026). El usuario debe
-  confirmar que esa propiedad es suya (o crear una y pasar el ID `G-XXXX`) y aplicar la configuración de docs/ANALITICA.md › «Configuración paso a paso»:
-  `send_page_view=false`, desmarcar «Cambios de página basados en eventos del historial», desactivar «Clics salientes» e «Interacciones con
-  formularios», etiquetas de evento GA4, `whatsapp_click` como evento clave, vista previa y publicar.
+- [ ] **GA4 (cuenta del usuario):** confirmar que `G-JF8YP2TR0V` es suya y marcar `whatsapp_click` como único evento clave; crear la dimensión `link_location`. Pasos: docs/ANALITICA.md › A.
+- [ ] **Datos ya recibidos:** hasta publicar la corrección del 2 ene 2027, los clics del formulario y del cotizador enviaban a GA4 el texto del visitante en `link_url`.
+  Evaluar una solicitud de eliminación de datos en GA4 (Administrar → Solicitudes de eliminación de datos) para ese parámetro.
 - [ ] **Desactivar la recopilación automática de datos proporcionados por el usuario** (hoy activa en el contenedor: correo/teléfono/dirección) y mantener Google Signals desactivado.
 - [ ] **Revisión legal del banner y de la sección 4 «Cookies y analítica» de la política** (consentimiento previo, modo avanzado con avisos
   sin cookies, transferencia internacional a Google, plazo de retención de GA4 elegido). Textos: `src/data/privacy.ts` (`privacyPolicy`, `cookieBanner`).
