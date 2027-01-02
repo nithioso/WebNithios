@@ -8,7 +8,7 @@ import Reveal from './Reveal.astro';
 import type { IconName } from '@/lib/icons';
 
 interface Props {
-  items: { title: string; text: string }[];
+  items: { title: string; text: string; icon?: IconName }[];
   icon: IconName;
   /** muted: borde punteado e ícono gris (cuándo NO conviene). */
   tone?: 'gold' | 'muted';
@@ -34,7 +34,7 @@ const { items, icon, tone = 'gold', class: className } = Astro.props;
                 tone === 'muted' ? 'border-line text-smoke' : 'border-line-gold bg-gold-500/8 text-gold-300',
               ]}
             >
-              <Icon name={icon} size={20} />
+              <Icon name={it.icon ?? icon} size={20} />
             </span>
             <h3 class="flex-1 text-lg leading-snug font-semibold tracking-[-0.015em] text-pearl">{it.title}</h3>
             <Icon name="chevron-down" size={20} class="shrink-0 text-gold-400 transition-transform duration-300 group-open/fold:rotate-180" />

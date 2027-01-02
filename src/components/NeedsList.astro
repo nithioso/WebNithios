@@ -6,6 +6,7 @@
 import Icon from './Icon.astro';
 import { needs, needsSection } from '@/data/recorridos';
 import { serviceLink } from '@/lib/enlaces';
+import { isSoftwareService } from '@/data/servicios';
 
 interface Props {
   headingLevel?: 'h2' | 'h3';
@@ -30,9 +31,9 @@ const items = needs.flatMap((n) => {
         <li>
           <a
             href={s.path}
-            class="group flex h-full min-h-16 items-center gap-4 rounded-2xl border border-line bg-ink-900/60 px-5 py-4 transition-colors duration-300 hover:border-line-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+            class:list={['group flex h-full min-h-16 items-center gap-4 rounded-2xl border border-line bg-ink-900/60 px-5 py-3.5 transition-colors duration-300 hover:border-line-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400', isSoftwareService(s.slug) && 'tono-software']}
           >
-            <Icon name={s.icon} size={22} class="shrink-0 text-gold-400" />
+            <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-300"><Icon name={s.icon} size={22} /></span>
             <span class="min-w-0 flex-1">
               <span class="block leading-snug text-mist">{need}</span>
               <span class="mt-1 block font-medium text-pearl transition-colors group-hover:text-gold-200">{s.name}</span>

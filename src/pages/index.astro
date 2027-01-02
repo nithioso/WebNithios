@@ -132,7 +132,7 @@ const reasons: { icon: IconName; title: string; text: string; span: string; tone
   </Section>
 
   <!-- Producto de cerca: capturas ampliadas -->
-  <Section id="de-cerca" eyebrow="De cerca" title="Software que se entiende de un vistazo." intro={sampleNote}>
+  <Section id="de-cerca" tone="color" eyebrow="De cerca" title="Software que se entiende de un vistazo." intro={sampleNote}>
     <ShotStrip items={['planoCargue', 'mapaRutas', 'appConductores']} />
   </Section>
 
@@ -147,12 +147,12 @@ const reasons: { icon: IconName; title: string; text: string; span: string; tone
       {
         steps.map((step, i) => (
           <li
-            class="relative flex flex-col rounded-(--radius-card) hairline bg-ink-850 p-7"
+            class:list={["relative flex flex-col rounded-(--radius-card) hairline bg-ink-850 p-7", i > 1 && "tono-software"]}
             data-reveal
             style={`--reveal-delay:${i * 100}ms`}
           >
             <span
-              class="inline-flex size-11 items-center justify-center rounded-full border border-line-gold font-display text-base font-semibold text-gold-300"
+              class="inline-flex size-11 items-center justify-center rounded-full border border-line-gold bg-gold-500/15 font-display text-base font-semibold text-gold-300"
               aria-hidden="true"
             >
               {i + 1}
@@ -258,6 +258,7 @@ const reasons: { icon: IconName; title: string; text: string; span: string; tone
             icon={r.icon}
             title={r.title}
             text={r.text}
+            accent={i === 1}
             revealDelay={i * 100}
           />
         ))

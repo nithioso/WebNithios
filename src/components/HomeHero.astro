@@ -44,6 +44,8 @@ const particles = Array.from({ length: 42 }, () => ({
   <!-- Fondo decorativo -->
   <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
     <div class="absolute inset-0 glow-gold"></div>
+    <!-- Luz de acento detrás de las capturas -->
+    <div class="absolute top-[38%] left-1/2 h-[60%] w-[130%] -translate-x-1/2 bg-[radial-gradient(closest-side,var(--color-accent-500),transparent)] opacity-45 lg:-top-[10%] lg:left-[72%] lg:h-[110%] lg:w-[80%] lg:opacity-50"></div>
     <div class="absolute inset-0 grid-lines opacity-70"></div>
     <svg
       class="absolute inset-0 size-full"

@@ -16,8 +16,8 @@ interface Props {
   intro?: string;
   headingLevel?: 'h1' | 'h2' | 'h3';
   align?: 'left' | 'center';
-  /** default: fondo negro · raised: carbón con hairline · glow: halo dorado superior */
-  tone?: 'default' | 'raised' | 'glow';
+  /** default: fondo negro · raised: carbón con hairline · glow: halo dorado superior · color: fondo de acento (una por página) */
+  tone?: 'default' | 'raised' | 'glow' | 'color';
   /** Espaciado vertical. */
   spacing?: 'sm' | 'md' | 'lg' | 'none';
   /** Ancho del contenedor. */
@@ -60,6 +60,7 @@ const hasActions = Astro.slots.has('actions');
     pad,
     tone === 'raised' && 'bg-ink-850 hairline-t hairline-b',
     tone === 'glow' && 'glow-gold',
+    tone === 'color' && 'fondo-software tono-software',
     className,
   ]}
   aria-labelledby={(title || titleHtml) && headingId ? headingId : undefined}
@@ -85,7 +86,7 @@ const hasActions = Astro.slots.has('actions');
               </H>
             )
           )}
-          {intro && <p class="mt-6 text-lead text-mist">{intro}</p>}
+          {intro && <p class:list={['mt-6 text-lead', tone === 'color' ? 'text-accent-100' : 'text-mist']}>{intro}</p>}
         </header>
       )
     }

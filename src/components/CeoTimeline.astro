@@ -3,7 +3,7 @@
  * Línea de tiempo de la trayectoria del CEO, SIN fechas (regla del usuario) y con empleadores anonimizados.
  * Orden: del cargo más reciente al más antiguo. El primer nodo (opcional) es su rol en Nithios.
  * <CeoTimeline items={ceo.experience} lead={{ role: 'CEO y Fundador', organization: 'Nithios', text: '…' }} />
- * En ≥md cada hito es una fila de dos columnas: cargo + organización | logros.
+ * Cargo y organización a la vista; los logros, plegados en <details> (el actual, abierto). El texto sigue en el HTML.
  */
 import Icon from './Icon.astro';
 import type { ExperienceItem } from '@/data/ceo';
@@ -52,18 +52,21 @@ const { items, lead, class: className } = Astro.props;
           ]}
           aria-hidden="true"
         />
-        <div class="grid gap-5 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-12">
-          <div>
-            {e.current && (
-              <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-line-gold bg-gold-500/10 px-3 py-1 text-xs font-semibold tracking-[0.08em] text-gold-200 uppercase">
-                <span class="size-1.5 rounded-full bg-gold-400" aria-hidden="true" />
-                Actual
-              </p>
-            )}
-            <h3 class="text-xl font-semibold tracking-[-0.02em] text-pearl md:text-2xl">{e.role}</h3>
-            <p class="mt-2 text-gold-300">{e.organization}</p>
-          </div>
-          <ul class="space-y-3">
+        <details class="group/hito" open={i === 0}>
+          <summary class="flex min-h-11 cursor-pointer list-none items-start gap-4 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400 [&::-webkit-details-marker]:hidden">
+            <span class="min-w-0 flex-1">
+              {e.current && (
+                <span class="mb-2 inline-flex items-center gap-2 rounded-full border border-line-gold bg-gold-500/10 px-3 py-1 text-xs font-semibold tracking-[0.08em] text-gold-200 uppercase">
+                  <span class="size-1.5 rounded-full bg-gold-400" aria-hidden="true" />
+                  Actual
+                </span>
+              )}
+              <h3 class="text-lg leading-snug font-semibold tracking-[-0.02em] text-pearl md:text-xl">{e.role}</h3>
+              <span class="mt-1 block text-gold-300">{e.organization}</span>
+            </span>
+            <Icon name="chevron-down" size={22} class="mt-1 shrink-0 text-gold-400 transition-transform duration-300 group-open/hito:rotate-180" />
+          </summary>
+          <ul class="max-w-3xl space-y-3 pt-5">
             {e.achievements.map((a) => (
               <li class="flex gap-3 leading-relaxed text-mist">
                 <Icon name="check" size={18} class="mt-1 shrink-0 text-gold-400" />
@@ -71,8 +74,8 @@ const { items, lead, class: className } = Astro.props;
               </li>
             ))}
           </ul>
-        </div>
-        {i < items.length - 1 && <span class="my-10 block h-px bg-line md:my-12" aria-hidden="true" />}
+        </details>
+        {i < items.length - 1 && <span class="my-6 block h-px bg-line" aria-hidden="true" />}
       </li>
     ))
   }

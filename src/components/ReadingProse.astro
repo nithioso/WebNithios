@@ -1,0 +1,33 @@
+---
+/**
+ * Prosa de una guía o artículo con su diagrama en el punto indicado (src/data/visuales-lectura.ts).
+ * El cuerpo llega en mitades (splitAtMiddleHeading): cada una dibuja el diagrama solo si contiene su `at`.
+ * <ReadingProse html={bodyStart} visual={visual} first class="mt-12" />
+ */
+import Diagram from './Diagram.astro';
+import { splitAtVisual } from '@/lib/guias';
+import type { ReadingVisual } from '@/data/visuales-lectura';
+
+interface Props {
+  html: string;
+  visual?: ReadingVisual;
+  /** Primera mitad del cuerpo (para `at: 'start'`). */
+  first?: boolean;
+  class?: string;
+}
+
+const { html, visual, first = false, class: className } = Astro.props;
+const cut = visual ? splitAtVisual(html, visual, first) : undefined;
+---
+
+{
+  cut && visual ? (
+    <>
+      <div class:list={['prose-guia', className]} set:html={cut[0]} />
+      <Diagram data={visual.diagram} class:list={['my-10', visual.accent && 'tono-software']} />
+      <div class="prose-guia" set:html={cut[1]} />
+    </>
+  ) : (
+    <div class:list={['prose-guia', className]} set:html={html} />
+  )
+}

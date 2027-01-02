@@ -28,7 +28,7 @@ import { getService, type Service } from '@/data/services';
 import { sortedProjects, getProject } from '@/data/projects';
 import type { ServiceDetail } from '@/data/service-details';
 import type { Crumb } from '@/lib/schema';
-import { servicePagesForLine, servicePagePath } from '@/data/servicios';
+import { servicePagesForLine, servicePagePath, isSoftwareService } from '@/data/servicios';
 import type { LineSlug } from '@/data/mapa-contenido';
 
 interface Props {
@@ -48,6 +48,8 @@ const relatedProjects = d.projectSlugs.length
     : sortedProjects.filter((p) => p.featured);
 
 const visuals = serviceVisuals[s.slug as LineSlug];
+/** Línea de software: detalles en color de acento (docs/DISENO.md). */
+const software = isSoftwareService(s.slug);
 const other = getService(d.crossSell.slug);
 
 /* Servicios específicos de esta línea (src/data/servicios/*.ts con parent = esta línea o 'ambas'). */
@@ -64,6 +66,7 @@ const heroChips = [
 ---
 
 <PageHero
+  light={software}
   eyebrow={d.heroEyebrow}
   title={s.name}
   titleHtml={d.heroTitleHtml}
@@ -84,7 +87,7 @@ const heroChips = [
       ))
     }
   </ul>
-  <ServiceVisual slot="aside" visual={visuals.hero} priority />
+  <ServiceVisual slot="aside" class={software ? 'tono-software' : undefined} visual={visuals.hero} priority />
 </PageHero>
 
 <!-- ¿Qué es? — respuesta directa citable -->
@@ -104,7 +107,7 @@ const heroChips = [
     {
       visuals.explain && (
         <Reveal class="lg:col-span-6" delay={120}>
-          <Diagram data={visuals.explain} />
+          <Diagram data={visuals.explain} class={software ? 'tono-software' : undefined} />
         </Reveal>
       )
     }
@@ -159,7 +162,7 @@ const heroChips = [
 <Section id="problemas" eyebrow="Problemas que resolvemos" title={d.headings.problems}>
   <!-- Móvil: carrusel horizontal con scroll-snap (página más corta); desde sm: rejilla. -->
   <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-5 max-sm:scroll-px-5 max-sm:pb-3 max-sm:[scrollbar-width:thin] max-sm:*:w-[85%] max-sm:*:shrink-0 max-sm:*:snap-start" data-scroller="Problemas que resolvemos (desliza para ver más)">
-    {d.problems.map((p, i) => <Card tone="solid" icon={p.icon} title={p.title} text={p.text} revealDelay={(i % 3) * 90} />)}
+    {d.problems.map((p, i) => <Card accent={software} tone="solid" icon={p.icon} title={p.title} text={p.text} revealDelay={(i % 3) * 90} />)}
   </div>
 </Section>
 
@@ -169,6 +172,7 @@ const heroChips = [
     {
       d.inclusions.map((inc, i) => (
         <Card
+          accent={software}
           class={spans[i] ?? 'md:col-span-2'}
           tone={i === 0 ? 'gold' : 'glass'}
           size={i === 0 ? 'lg' : 'md'}
@@ -204,7 +208,7 @@ const heroChips = [
     >
       <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {specific.map((p, i) => (
-          <Card tone="outline" icon={p.icon} title={p.name} text={p.summary} href={servicePagePath(p.slug)} revealDelay={(i % 3) * 80}>
+          <Card accent={isSoftwareService(p.slug)} tone="outline" icon={p.icon} title={p.name} text={p.summary} href={servicePagePath(p.slug)} revealDelay={(i % 3) * 80}>
             <Fragment slot="footer">
               <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gold-300" aria-hidden="true">
                 Conocer el servicio
@@ -285,7 +289,7 @@ const heroChips = [
 
 <Section id="beneficios" eyebrow="Por qué Nithios" title="Beneficios que se notan en tu operación." tone="raised">
   <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-    {s.benefits.map((b, i) => <Card tone="glass" icon={b.icon} title={b.title} text={b.text} revealDelay={i * 80} />)}
+    {s.benefits.map((b, i) => <Card accent={software} tone="glass" icon={b.icon} title={b.title} text={b.text} revealDelay={i * 80} />)}
   </div>
   {
     s.technologies && s.technologies.length > 0 && (

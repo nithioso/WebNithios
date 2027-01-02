@@ -29,6 +29,21 @@ const { items, class: className } = Astro.props;
           aria-hidden="true"
         />
         <div data-reveal style={`--reveal-delay:${(i % 3) * 80}ms`}>
+        {h.change !== undefined && (
+          <div class="mb-6 flex h-24 items-end gap-3" aria-hidden="true">
+            <span class="w-14 rounded-t-lg bg-ink-500" style={`height:${Math.round(100 / Math.max(1, 1 + h.change / 100))}%`} />
+            <span class="w-14 rounded-t-lg bg-gold" style={`height:${Math.round((100 + h.change) / Math.max(1, 1 + h.change / 100))}%`} />
+            <span class="ml-1 flex flex-col gap-1 self-end text-xs text-smoke">
+              <span class="flex items-center gap-1.5"><span class="size-2 rounded-sm bg-ink-500" />Antes</span>
+              <span class="flex items-center gap-1.5"><span class="size-2 rounded-sm bg-gold" />Después</span>
+            </span>
+          </div>
+        )}
+        {h.count && (
+          <div class="mb-6 grid h-24 w-fit grid-cols-8 content-end gap-2" aria-hidden="true">
+            {Array.from({ length: h.count }, () => <span class="h-5 w-6 rounded bg-gold" />)}
+          </div>
+        )}
         <p>
           <span class="block font-display text-display-lg font-semibold whitespace-nowrap text-gold">{h.value}</span>
           <span class="mt-2 block text-lg font-medium tracking-[-0.01em] text-pearl">{h.label}</span>

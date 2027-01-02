@@ -101,3 +101,24 @@ export function splitAtMiddleHeading(html: string): [string, string] {
   const cut = cuts.reduce((a, b) => (Math.abs(b - html.length / 2) < Math.abs(a - html.length / 2) ? b : a));
   return [html.slice(0, cut), html.slice(cut)];
 }
+
+/** Corta el HTML donde va el diagrama de la lectura; `undefined` si el punto no está en este trozo. */
+export function splitAtVisual(html: string, v: { at: string; replaces?: 'table' | 'ul' | 'ol' }, first: boolean): [string, string] | undefined {
+  if (v.at === 'start') {
+    if (!first) return undefined;
+    const h2 = html.search(/<h2\b/);
+    return h2 < 0 ? undefined : [html.slice(0, h2), html.slice(h2)];
+  }
+  const start = html.indexOf(`<h2 id="${v.at}"`);
+  if (start < 0) return undefined;
+  const endOfSection = html.indexOf('<h2', start + 3);
+  const section = html.slice(start, endOfSection < 0 ? undefined : endOfSection);
+  const rest = html.slice(start + section.length);
+  if (v.replaces) {
+    const block = section.match(new RegExp(`(?:<div[^>]*>\\s*)?<${v.replaces}\\b[\\s\\S]*?</${v.replaces}>(?:\\s*</div>)?`));
+    if (!block || block.index === undefined) throw new Error(`[visuales-lectura] «${v.at}» no tiene <${v.replaces}> que reemplazar.`);
+    return [html.slice(0, start) + section.slice(0, block.index), section.slice(block.index + block[0].length) + rest];
+  }
+  const p = section.indexOf('</p>') + 4;
+  return [html.slice(0, start) + section.slice(0, p), section.slice(p) + rest];
+}

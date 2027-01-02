@@ -62,16 +62,11 @@ const both = education.length > 0 && certifications.length > 0;
         <h3 class="flex items-center gap-3 text-xl font-semibold text-pearl">
           <Icon name="award" class="text-gold-400" /> Certificaciones y cursos
         </h3>
-        <ul class="mt-7 grid gap-3 sm:grid-cols-2">
-          {certifications.map((c, i) => (
-            <li
-              class="glass flex flex-col rounded-2xl p-5 md:p-6"
-              data-reveal
-              style={`--reveal-delay:${(i % 2) * 70 + Math.floor(i / 2) * 50}ms`}
-            >
-              <Icon name="award" size={20} class="text-gold-400" />
-              <p class="mt-4 font-semibold leading-snug tracking-[-0.01em] text-pearl">{c.name}</p>
-              <p class="mt-auto pt-2 text-sm text-gold-300">{c.issuer}</p>
+        <ul class="mt-7 divide-y divide-line rounded-2xl border border-line bg-ink-850 px-5 md:px-6">
+          {certifications.map((c) => (
+            <li class="flex flex-col gap-0.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+              <p class="font-medium leading-snug text-pearl">{c.name}</p>
+              <p class="shrink-0 text-sm text-gold-300">{c.issuer}</p>
             </li>
           ))}
         </ul>

@@ -18,6 +18,8 @@ interface Props {
   /** glass: vidrio sutil · solid: carbón · gold: borde dorado degradado + halo · outline: solo hairline */
   tone?: 'glass' | 'solid' | 'gold' | 'outline';
   headingLevel?: 'h2' | 'h3' | 'h4';
+  /** El ícono y los detalles van en el color de acento (servicios de software). */
+  accent?: boolean;
   size?: 'sm' | 'md' | 'lg';
   /** Retardo de reveal en ms (escalonado). Usa -1 para desactivar el reveal. */
   revealDelay?: number;
@@ -32,6 +34,7 @@ const {
   href,
   tone = 'glass',
   headingLevel: H = 'h3',
+  accent = false,
   size = 'md',
   revealDelay = 0,
   class: className,
@@ -40,7 +43,7 @@ const {
 const tones = {
   glass: 'glass',
   solid: 'bg-ink-800 hairline',
-  gold: 'gold-ring bg-[linear-gradient(160deg,rgb(212_175_55/0.10),rgb(10_10_10/0.9)_45%)]',
+  gold: 'gold-ring bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-gold-500)_12%,transparent),rgb(10_10_10/0.9)_45%)]',
   outline: 'hairline bg-transparent',
 }[tone];
 const pads = { sm: 'p-6', md: 'p-7 md:p-8', lg: 'p-8 md:p-12' }[size];
@@ -52,6 +55,7 @@ const hasFooter = Astro.slots.has('footer');
   class:list={[
     'group relative flex flex-col overflow-hidden rounded-(--radius-card) transition-[transform,border-color,background-color] duration-500 ease-(--ease-apple)',
     tones,
+    accent && 'tono-software',
     pads,
     href && 'hover:-translate-y-1 hover:border-line-strong',
     className,

@@ -42,6 +42,10 @@ export interface CeoHighlight {
   label: string;
   /** Contexto anonimizado. */
   context: string;
+  /** Cambio en % para las barras antes/después (negativo = reducción). Misma cifra que `value`. */
+  change?: number;
+  /** Cantidad para la cuadrícula de puntos. */
+  count?: number;
 }
 
 export interface CeoLanguage {
@@ -205,31 +209,37 @@ export const ceo: Ceo = {
     {
       value: '+45 %',
       label: 'en eficiencia y control',
+      change: 45,
       context: 'Migración del ERP académico y financiero de una universidad pionera en educación virtual.',
     },
     {
       value: '36 %',
       label: 'de reducción mensual en la nube',
+      change: -36,
       context: 'Optimización de Kubernetes con automatización, observabilidad y auto-sizing: eficiencia acumulada del 32 % anual.',
     },
     {
       value: '+40 %',
       label: 'en ventas',
+      change: 40,
       context: 'App móvil B2B para el canal tradicional (tienda a tienda) de una empresa líder en producción alimenticia.',
     },
     {
       value: '35 %',
       label: 'más de ROI',
+      change: 35,
       context: 'Soluciones digitales para la cuenta de un operador líder de telecomunicaciones.',
     },
     {
       value: '+25 %',
       label: 'de reducción en tiempos',
+      change: -25,
       context: 'Capa única de integración para servicios transversales de la empresa líder del retail en Colombia.',
     },
     {
       value: '24',
       label: 'portales corporativos',
+      count: 24,
       context: 'Estandarizados en Drupal con un modelo de gobierno, en la empresa líder del retail en Colombia.',
     },
   ],
@@ -551,29 +561,6 @@ export const ceoPage = {
         icon: 'layers',
         title: 'Desarrollo de software a la medida',
         text: 'Aplicativos web, móviles y plataformas construidos alrededor de los procesos de cada empresa, modulares y pensados para crecer.',
-      },
-    ] satisfies CeoBlock[],
-  },
-  method: {
-    title: 'Así trabaja Nithios con cada empresa.',
-    intro:
-      'En Nithios, cada proyecto sigue un método claro desde la primera conversación. El objetivo es simple: que sepas qué hacer, por qué y cómo se va a construir.',
-    steps: [
-      {
-        title: 'Escuchar el negocio',
-        text: 'Una conversación para entender tus procesos, tus metas y lo que hoy te frena. Sin compromiso y sin jerga técnica.',
-      },
-      {
-        title: 'Diagnosticar con criterio',
-        text: 'Analizar tu situación tecnológica y definir qué conviene adoptar, mejorar o construir, con prioridades claras.',
-      },
-      {
-        title: 'Diseñar la solución',
-        text: 'Proponer el camino: consultoría para tomar decisiones o desarrollo a la medida para construir la herramienta que necesitas.',
-      },
-      {
-        title: 'Acompañar la ejecución',
-        text: 'Cuidar que lo acordado se entregue con calidad, con avances visibles y comunicación directa durante todo el proyecto.',
       },
     ] satisfies CeoBlock[],
   },

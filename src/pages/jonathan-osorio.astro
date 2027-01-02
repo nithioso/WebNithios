@@ -21,6 +21,10 @@ import CeoHighlights from '@/components/CeoHighlights.astro';
 import CeoTimeline from '@/components/CeoTimeline.astro';
 import CeoEducation from '@/components/CeoEducation.astro';
 import CeoCompetencies from '@/components/CeoCompetencies.astro';
+import MoreText from '@/components/MoreText.astro';
+import FoldList from '@/components/FoldList.astro';
+import { Image } from 'astro:assets';
+import { portraits } from '@/data/visuales';
 import { ceo, ceoPage } from '@/data/ceo';
 import { services } from '@/data/services';
 import { leadershipSection, leadershipServices } from '@/data/recorridos';
@@ -37,7 +41,6 @@ const ctaLabel = `Habla con ${ceo.givenName}`;
 const ctaTitle = `Agenda una conversación con ${ceo.givenName}.`;
 const qaItems: Faq[] = ceoPage.qa.map((q) => ({ ...q, category: 'general' as const }));
 const featuredProjects = sortedProjects.slice(0, 2);
-const domainSpans = ['md:col-span-4', 'md:col-span-2', 'md:col-span-2', 'md:col-span-4', 'md:col-span-3', 'md:col-span-3'];
 
 const hasHighlights = ceo.highlights.length > 0;
 const hasExperience = ceo.experience.length > 0;
@@ -53,7 +56,6 @@ const sections = {
   junta: true,
   vision: true,
   dominio: true,
-  metodo: true,
   servicios: true,
   portafolio: featuredProjects.length > 0,
   preguntas: true,
@@ -115,7 +117,10 @@ const og = await pageOgImage('/jonathan-osorio/');
   <Section id="perfil" eyebrow="Perfil ejecutivo" title={ceoPage.profileTitle} tone="raised">
     <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
       <div class="prose-nithios" data-reveal>
-        {ceo.bio.map((p) => <p>{p}</p>)}
+        <p class="text-xl leading-snug font-medium text-pearl md:text-2xl">{ceo.bio[1]}</p>
+        <MoreText label="Leer la biografía completa" class="mt-7">
+          <div class="prose-nithios">{ceo.bio.filter((_, i) => i !== 1).map((p) => <p>{p}</p>)}</div>
+        </MoreText>
         <p>
           Conoce en detalle las dos líneas que lidera:{' '}<a href="/servicios/consultoria-tecnologica/">consultoría tecnológica para empresas</a>{' '}y{' '}<a href="/servicios/desarrollo-de-software-a-medida/">desarrollo de software a medida en Colombia</a>.
         </p>
@@ -191,13 +196,17 @@ const og = await pageOgImage('/jonathan-osorio/');
 
   <!-- JUNTA DIRECTIVA: antecedente confirmado (Asociación Drupal Colombia, en pasado) + disponibilidad (ver ceo.ts › ceoPage.board) -->
   <Section id="junta-directiva" eyebrow={ceoPage.board.eyebrow} title={ceoPage.board.title} tone={tones.junta}>
-    <div class="gold-ring relative overflow-hidden rounded-(--radius-card) bg-ink-850 p-5 sm:p-7 md:p-10" data-reveal>
-      <div class="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
+    <div class="gold-ring relative overflow-hidden rounded-(--radius-card) bg-black lg:grid lg:grid-cols-[22rem_1fr]" data-reveal>
+      <Image
+        src={portraits.frente.src}
+        alt={portraits.frente.alt}
+        widths={[360, 540, 720, 1040]}
+        sizes="(min-width: 1024px) 22rem, 92vw"
+        class="aspect-[4/5] w-full object-cover object-top lg:aspect-auto lg:h-full"
+      />
+      <div class="grid gap-10 p-5 sm:p-7 md:p-10 xl:grid-cols-[1.2fr_1fr]">
         <div>
-          <span class="inline-flex size-12 items-center justify-center rounded-full border border-line-gold text-gold-300">
-            <Icon name="award" size={24} />
-          </span>
-          <p class="mt-6 flex items-start gap-3 text-lg font-medium leading-snug text-gold-200">
+          <p class="flex items-start gap-3 text-lg font-medium leading-snug text-gold-200">
             <Icon name="check-circle" size={22} class="mt-0.5 shrink-0 text-gold-400" />
             <span>{ceoPage.board.experience}</span>
           </p>
@@ -249,21 +258,7 @@ const og = await pageOgImage('/jonathan-osorio/');
 
   <!-- ÁREAS DE DOMINIO -->
   <Section id="dominio" eyebrow="Áreas que lidera" title={ceoPage.domains.title} intro={ceoPage.domains.intro} tone={tones.dominio}>
-    <div class="grid gap-5 sm:grid-cols-2 md:grid-cols-6">
-      {
-        ceoPage.domains.items.map((d, i) => (
-          <Card
-            class={domainSpans[i] ?? 'md:col-span-2'}
-            tone={i === 0 ? 'gold' : 'glass'}
-            size={i === 0 ? 'lg' : 'md'}
-            icon={d.icon}
-            title={d.title}
-            text={d.text}
-            revealDelay={(i % 3) * 80}
-          />
-        ))
-      }
-    </div>
+    <FoldList items={ceoPage.domains.items} icon="target" />
     <Fragment slot="actions">
       {
         services.map((s) => (
@@ -272,26 +267,6 @@ const og = await pageOgImage('/jonathan-osorio/');
           </Button>
         ))
       }
-    </Fragment>
-  </Section>
-
-  <!-- CÓMO TRABAJA CON LOS CLIENTES -->
-  <Section id="metodo" eyebrow="Cómo trabaja" title={ceoPage.method.title} intro={ceoPage.method.intro} tone={tones.metodo}>
-    <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        ceoPage.method.steps.map((s, i) => (
-          <li class="hairline relative flex flex-col rounded-(--radius-card) bg-ink-850 p-7" data-reveal style={`--reveal-delay:${i * 80}ms`}>
-            <span class="font-display text-display-md font-semibold text-gold" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 class="mt-6 text-xl font-semibold tracking-[-0.02em] text-pearl">{s.title}</h3>
-            <p class="mt-3 leading-relaxed text-mist">{s.text}</p>
-          </li>
-        ))
-      }
-    </ol>
-    <Fragment slot="actions">
-      <WhatsAppButton message={ceo.whatsappMessage} label={ctaLabel} />
     </Fragment>
   </Section>
 

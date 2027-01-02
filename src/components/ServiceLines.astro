@@ -19,7 +19,7 @@ const adapt = serviceVisuals['desarrollo-de-software-a-medida'].explain;
     services.map((s, i) => {
       const visual = [decide, adapt][i];
       return (
-        <div class="flex flex-col lg:row-span-2 lg:grid lg:grid-rows-subgrid" data-reveal style={`--reveal-delay:${i * 120}ms`}>
+        <div class:list={["flex flex-col lg:row-span-2 lg:grid lg:grid-rows-subgrid", i === 1 && "tono-software"]} data-reveal style={`--reveal-delay:${i * 120}ms`}>
           {visual && <Diagram data={visual} class="flex-1" />}
           <div class="group relative px-1 pt-6">
             <p class="eyebrow text-[0.75rem]">{s.shortName}</p>

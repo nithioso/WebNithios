@@ -33,6 +33,8 @@ import SocialLinks from '@/components/SocialLinks.astro';
 import { guideOffers } from '@/data/recorridos';
 import type { GuideSlug } from '@/data/mapa-contenido';
 import { gridFor } from '@/lib/grid';
+import ReadingProse from '@/components/ReadingProse.astro';
+import { guideVisuals } from '@/data/visuales-lectura';
 
 export const getStaticPaths = (async () => {
   const guides = await getGuides();
@@ -49,6 +51,9 @@ const path = guidePath(guide.id);
 const { headings } = await render(guide);
 // HTML ya renderizado por el Content Layer (Markdown puro, sin componentes) + mejoras de tablas (data-label, roles).
 const [bodyStart, bodyEnd] = splitAtMiddleHeading(enhanceGuideHtml(guide.rendered?.html ?? ''));
+
+const visual = guideVisuals[guide.id as GuideSlug];
+if (visual.at !== 'start' && !headings.some((h) => h.slug === visual.at)) throw new Error(`[guias] ${guide.id}: el diagrama apunta a un h2 que no existe (${visual.at}).`);
 
 if (headings.some((h) => h.depth === 1))
   throw new Error(`[guias] ${guide.id}.md: no uses «# » (h1) en el cuerpo; el h1 es el title. Empieza en «## ».`);
@@ -172,10 +177,10 @@ const jsonLd = [
           )
         }
 
-        <div class="prose-guia mt-12 md:mt-14" set:html={bodyStart} />
+        <ReadingProse class="mt-12 md:mt-14" html={bodyStart} visual={visual} first />
         <!-- Servicio relacionado a mitad de lectura (src/data/recorridos.ts › guideOffers) -->
         <OfferInline offer={guideOffers[guide.id as GuideSlug]} />
-        <div class="prose-guia" set:html={bodyEnd} />
+        <ReadingProse html={bodyEnd} visual={visual} />
 
         <!-- FAQ propia de la guía -->
         <section class="mt-20 md:mt-24" aria-labelledby="preguntas-titulo">

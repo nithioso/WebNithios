@@ -50,6 +50,17 @@
   --color-gold-800: #7a5f20;
   --color-gold-900: #3d2f10;
 
+  /* Acento (color del software): acompaña al dorado, nunca lo reemplaza en logo ni botones. Ver docs/DISENO.md */
+  --color-accent-100: #e0ebff;
+  --color-accent-200: #bcd4ff;
+  --color-accent-300: #8fb7ff;
+  --color-accent-400: #5f97ff;
+  --color-accent-500: #2f6dff;
+  --color-accent-600: #2257d6;
+  --color-accent-700: #1a43a6;
+  --color-accent-800: #122c6b;
+  --color-accent-900: #0a1a40;
+
   /* Líneas hairline */
   --color-line: rgb(255 255 255 / 0.09);
   --color-line-strong: rgb(255 255 255 / 0.16);
@@ -281,13 +292,44 @@
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(140deg, rgb(243 226 166 / 0.7), rgb(212 175 55 / 0.15) 35%, rgb(255 255 255 / 0.04) 60%, rgb(212 175 55 / 0.45));
+    background: linear-gradient(140deg, color-mix(in srgb, var(--ring-a, #f3e2a6) 70%, transparent), color-mix(in srgb, var(--ring-b, #d4af37) 15%, transparent) 35%, rgb(255 255 255 / 0.04) 60%, color-mix(in srgb, var(--ring-b, #d4af37) 45%, transparent));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
     z-index: -1;
   }
+}
+
+/* Zona de software: dentro, todo lo dorado (íconos, líneas, diagramas) pasa al color de acento.
+   `tono-marca` lo devuelve al dorado (botones principales). */
+@utility tono-software {
+  --color-gold-100: var(--color-accent-100);
+  --color-gold-200: var(--color-accent-200);
+  --color-gold-300: var(--color-accent-300);
+  --color-gold-400: var(--color-accent-400);
+  --color-gold-500: var(--color-accent-500);
+  --color-gold-600: var(--color-accent-600);
+  --color-gold-700: var(--color-accent-700);
+  --color-line-gold: color-mix(in oklab, var(--color-accent-400) 45%, transparent);
+  --shadow-gold: 0 10px 40px -12px color-mix(in oklab, var(--color-accent-500) 60%, transparent);
+  --gold-gradient: linear-gradient(135deg, var(--color-accent-300), var(--color-accent-400) 55%, var(--color-accent-300));
+  --ring-a: var(--color-accent-300);
+  --ring-b: var(--color-accent-500);
+}
+@utility tono-marca {
+  --gold-gradient: linear-gradient(135deg, #f3e2a6 0%, #d4af37 38%, #a8842f 62%, #ead27c 100%);
+  --shadow-gold: 0 10px 40px -12px rgb(212 175 55 / 0.45);
+  --color-gold-300: #ead27c;
+  --color-gold-400: #e0c05a;
+}
+
+/* Fondo de color de una sección destacada (una por página). */
+@utility fondo-software {
+  background:
+    radial-gradient(70% 80% at 85% 0%, color-mix(in oklab, var(--color-accent-500) 55%, transparent), transparent 70%),
+    radial-gradient(60% 70% at 0% 100%, color-mix(in oklab, var(--color-accent-600) 40%, transparent), transparent 70%),
+    var(--color-accent-900);
 }
 
 /* Halo dorado radial para fondos de hero/secciones */

@@ -9,9 +9,17 @@ tipografía grande y ajustada (Inter Variable), hairlines, vidrio sutil, reveals
 | Negros | `ink-950` #000 · `ink-900` #050505 · `ink-850` #0a0a0a · `ink-800` #111 · `ink-700` #161616 · `ink-600` #1d1d1f · `ink-500` #2a2a2c |
 | Texto | `pearl` #f5f1e8 (principal) · `mist` #b3ada3 (secundario, 8.4:1) · `smoke` #8f8a82 (terciario, 5.6:1) |
 | Dorado | `gold-100…900` (base `gold-500` #d4af37, `gold-600` #c9a24b). Texto dorado legible: `gold-300/400` |
+| Acento (software) | `accent-100…900` (base `accent-500`, texto `accent-300/400`). Ver «Color de acento» |
 | Líneas | `line` (blanco 9%) · `line-strong` (16%) · `line-gold` (dorado 35%) → `border-line`, `divide-line`… |
 | Tipo display | `text-display-2xl` · `-xl` · `-lg` · `-md` · `-sm` (fluidos, tracking negativo) · `text-lead` |
 | Otros | `rounded-(--radius-card)` (1.75rem) · `shadow-gold` · `shadow-soft` · `ease-(--ease-apple)` · `animate-shimmer/float/glow` · `font-display` |
+
+## Color de acento (azul)
+Dorado = marca, criterio y dirección. Azul = software construido. No mezclar por gusto: el color dice de qué línea es el contenido.
+- `tono-software` en un contenedor: todo lo dorado de dentro pasa a azul. `tono-marca`: vuelve al dorado (ya incluido en `Button variant="gold"`; los botones principales NUNCA son azules).
+- `isSoftwareService(slug)` (`src/data/servicios/index.ts`) decide la línea de un servicio; no escribirlo a mano.
+- `Card accent` (ícono y detalles en azul) · `PageHero light` (luz azul; páginas de software, portafolio y cotizador) · `Section tone="color"` (fondo azul, máx. una por página).
+- El perfil de Jonathan, la consultoría y los sobretítulos de sección siguen en dorado.
 
 ## Utilidades de marca
 `container-x` (max 80rem, gutter 20px) · `container-narrow` (52rem) · `text-gold` (texto degradado metálico) ·
@@ -184,6 +192,10 @@ Nota Button: en móvil (<sm) el texto puede partir en dos líneas (`text-balance
 botones lg ≤ ~24 caracteres para que quepan en una línea a 390 px (p. ej. «Habla con Jonathan», «Abrir WhatsApp directo»). Botones de formulario: `<Button type="submit">`, nunca copiar clases.
 FAB móvil: `html { scroll-padding-bottom: 6rem }` y `<summary>` de FaqList con `max-md:pr-14` para no quedar bajo el botón.
 Carruseles móviles: atributo `data-scroller="<etiqueta>"` + `<ScrollerSync />` en el componente; su script les pone `tabindex/role=region/aria-label` solo si desplazan.
+
+- **Diagram** — tipos añadidos en la fase 2: `paths`, `levels`, `tiles`, `buckets`, `iceberg` y ejes en `matrix` (tipos en `src/data/visuales.ts`).
+- **ReadingProse** — cuerpo de guía o artículo con su diagrama intercalado (`visuales-lectura.ts`: `at`, `replaces`, `accent`, `diagram`). **CardArt** — miniatura de ese diagrama en `GuideCard` y `PostCard`.
+- **CeoHighlights** — `change` dibuja barras antes/después y `count` dibuja puntos; solo con cifras ya confirmadas en `ceo.ts`. **FoldList** acepta `icon` por ítem.
 
 ## Patrones recomendados
 - Hero de home: `text-display-2xl`, palabra clave con `text-gold`, `glow-gold` + `grid-lines` de fondo, CTA dorado + glass.
